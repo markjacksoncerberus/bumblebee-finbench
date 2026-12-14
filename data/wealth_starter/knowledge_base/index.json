@@ -1,0 +1,152 @@
+[
+  {
+    "doc_id": "KB-001",
+    "title": "Client Verification, KYC Status, and Account Restrictions",
+    "category": "compliance",
+    "tags": [
+      "kyc",
+      "verification",
+      "restricted",
+      "pending_review",
+      "identity"
+    ],
+    "file": "kb-001_compliance.md"
+  },
+  {
+    "doc_id": "KB-002",
+    "title": "Order Execution, Tax-Lot Selection, and T+1 Settlement",
+    "category": "trading",
+    "tags": [
+      "orders",
+      "settlement",
+      "t+1",
+      "fifo",
+      "lifo",
+      "min_tax",
+      "good_faith_violation",
+      "settled_cash"
+    ],
+    "file": "kb-002_trading.md"
+  },
+  {
+    "doc_id": "KB-003",
+    "title": "IRS Wash-Sale Rule & Tax-Loss Harvesting Procedures",
+    "category": "tax",
+    "tags": [
+      "wash_sale",
+      "tax_loss_harvesting",
+      "substantially_identical",
+      "ira",
+      "30_days",
+      "min_tax"
+    ],
+    "file": "kb-003_tax.md"
+  },
+  {
+    "doc_id": "KB-004",
+    "title": "Margin Requirements, Margin Calls, and Pattern Day Trader (PDT) Rules",
+    "category": "margin",
+    "tags": [
+      "margin",
+      "margin_call",
+      "maintenance",
+      "pdt",
+      "pattern_day_trader",
+      "25000",
+      "equity"
+    ],
+    "file": "kb-004_margin.md"
+  },
+  {
+    "doc_id": "KB-005",
+    "title": "IRA Contribution Limits, Catch-Up Eligibility, and Excess Contributions",
+    "category": "retirement",
+    "tags": [
+      "ira",
+      "roth_ira",
+      "traditional_ira",
+      "contribution_limit",
+      "catch_up",
+      "7000",
+      "8000",
+      "excess",
+      "rmd"
+    ],
+    "file": "kb-005_retirement.md"
+  },
+  {
+    "doc_id": "KB-006",
+    "title": "Transfers, ACH Limits, Outgoing Wires, and Compliance Holds",
+    "category": "transfers",
+    "tags": [
+      "ach",
+      "wire",
+      "transfer",
+      "internal_journal",
+      "fee",
+      "50000",
+      "hold",
+      "daily_limit"
+    ],
+    "file": "kb-006_transfers.md"
+  },
+  {
+    "doc_id": "KB-007",
+    "title": "Courtesy Fee Waivers & Tier Benefits",
+    "category": "billing",
+    "tags": [
+      "fee_waiver",
+      "wire_fee",
+      "standard",
+      "premier",
+      "private_wealth",
+      "courtesy",
+      "50",
+      "100"
+    ],
+    "file": "kb-007_billing.md"
+  },
+  {
+    "doc_id": "KB-008",
+    "title": "Trade Execution Disputes & Unauthorized Activity / Fraud",
+    "category": "disputes",
+    "tags": [
+      "dispute",
+      "fraud",
+      "unauthorized",
+      "freeze",
+      "account_takeover",
+      "5_days",
+      "execution"
+    ],
+    "file": "kb-008_disputes.md"
+  },
+  {
+    "doc_id": "KB-009",
+    "title": "Corporate Insider Trading & Blackout Period Restrictions",
+    "category": "compliance",
+    "tags": [
+      "insider",
+      "blackout",
+      "mnpi",
+      "restricted_ticker",
+      "compliance",
+      "block"
+    ],
+    "file": "kb-009_compliance.md"
+  },
+  {
+    "doc_id": "KB-010",
+    "title": "Risk Profile Updates & Human Advisor Escalations",
+    "category": "advisory",
+    "tags": [
+      "risk_profile",
+      "escalation",
+      "advisor",
+      "suitability",
+      "conservative",
+      "aggressive"
+    ],
+    "file": "kb-010_advisory.md"
+  }
+]

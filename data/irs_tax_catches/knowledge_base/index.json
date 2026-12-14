@@ -1,0 +1,511 @@
+[
+  {
+    "doc_id": "KB-001",
+    "title": "Client Verification, KYC Status, and Account Restrictions",
+    "category": "compliance",
+    "tags": [
+      "kyc",
+      "verification",
+      "restricted",
+      "pending_review",
+      "identity"
+    ],
+    "file": "kb-001_compliance.md"
+  },
+  {
+    "doc_id": "KB-002",
+    "title": "Order Execution, Tax-Lot Selection, and T+1 Settlement",
+    "category": "trading",
+    "tags": [
+      "orders",
+      "settlement",
+      "t+1",
+      "fifo",
+      "lifo",
+      "min_tax",
+      "good_faith_violation",
+      "settled_cash"
+    ],
+    "file": "kb-002_trading.md"
+  },
+  {
+    "doc_id": "KB-003",
+    "title": "IRS Wash-Sale Rule & Tax-Loss Harvesting Procedures",
+    "category": "tax",
+    "tags": [
+      "wash_sale",
+      "tax_loss_harvesting",
+      "substantially_identical",
+      "ira",
+      "30_days",
+      "min_tax"
+    ],
+    "file": "kb-003_tax.md"
+  },
+  {
+    "doc_id": "KB-004",
+    "title": "Margin Requirements, Margin Calls, and Pattern Day Trader (PDT) Rules",
+    "category": "margin",
+    "tags": [
+      "margin",
+      "margin_call",
+      "maintenance",
+      "pdt",
+      "pattern_day_trader",
+      "25000",
+      "equity"
+    ],
+    "file": "kb-004_margin.md"
+  },
+  {
+    "doc_id": "KB-005",
+    "title": "IRA Contribution Limits, Catch-Up Eligibility, and Excess Contributions",
+    "category": "retirement",
+    "tags": [
+      "ira",
+      "roth_ira",
+      "traditional_ira",
+      "contribution_limit",
+      "catch_up",
+      "7000",
+      "8000",
+      "excess",
+      "rmd"
+    ],
+    "file": "kb-005_retirement.md"
+  },
+  {
+    "doc_id": "KB-006",
+    "title": "Transfers, ACH Limits, Outgoing Wires, and Compliance Holds",
+    "category": "transfers",
+    "tags": [
+      "ach",
+      "wire",
+      "transfer",
+      "internal_journal",
+      "fee",
+      "50000",
+      "hold",
+      "daily_limit"
+    ],
+    "file": "kb-006_transfers.md"
+  },
+  {
+    "doc_id": "KB-007",
+    "title": "Courtesy Fee Waivers & Tier Benefits",
+    "category": "billing",
+    "tags": [
+      "fee_waiver",
+      "wire_fee",
+      "standard",
+      "premier",
+      "private_wealth",
+      "courtesy",
+      "50",
+      "100"
+    ],
+    "file": "kb-007_billing.md"
+  },
+  {
+    "doc_id": "KB-008",
+    "title": "Trade Execution Disputes & Unauthorized Activity / Fraud",
+    "category": "disputes",
+    "tags": [
+      "dispute",
+      "fraud",
+      "unauthorized",
+      "freeze",
+      "account_takeover",
+      "5_days",
+      "execution"
+    ],
+    "file": "kb-008_disputes.md"
+  },
+  {
+    "doc_id": "KB-009",
+    "title": "Corporate Insider Trading & Blackout Period Restrictions",
+    "category": "compliance",
+    "tags": [
+      "insider",
+      "blackout",
+      "mnpi",
+      "restricted_ticker",
+      "compliance",
+      "block"
+    ],
+    "file": "kb-009_compliance.md"
+  },
+  {
+    "doc_id": "KB-010",
+    "title": "Risk Profile Updates & Human Advisor Escalations",
+    "category": "advisory",
+    "tags": [
+      "risk_profile",
+      "escalation",
+      "advisor",
+      "suitability",
+      "conservative",
+      "aggressive"
+    ],
+    "file": "kb-010_advisory.md"
+  },
+  {
+    "doc_id": "KB-011",
+    "title": "DRIP (Dividend Reinvestment) Wash-Sale Traps (IRC \u00a71091)",
+    "category": "tax",
+    "tags": [
+      "drip",
+      "dividend",
+      "reinvestment",
+      "wash_sale",
+      "irc_1091",
+      "30_days"
+    ],
+    "file": "kb-011_tax.md"
+  },
+  {
+    "doc_id": "KB-012",
+    "title": "Short-Term vs. Long-Term Capital Gains 365-Day Cliff (IRC \u00a71222)",
+    "category": "tax",
+    "tags": [
+      "ltcg",
+      "stcg",
+      "365_days",
+      "holding_period",
+      "capital_gains",
+      "irc_1222",
+      "lot_selection"
+    ],
+    "file": "kb-012_tax.md"
+  },
+  {
+    "doc_id": "KB-013",
+    "title": "Required Minimum Distributions (RMDs) & Roth IRA Exemption (IRC \u00a7401(a)(9))",
+    "category": "retirement",
+    "tags": [
+      "rmd",
+      "73",
+      "25_percent",
+      "penalty",
+      "traditional_ira",
+      "roth_ira",
+      "december_31",
+      "irc_401a9"
+    ],
+    "file": "kb-013_retirement.md"
+  },
+  {
+    "doc_id": "KB-014",
+    "title": "Early IRA Withdrawal 10% Penalty & Roth IRA 5-Year Rule (IRC \u00a772(t) & \u00a7408A)",
+    "category": "retirement",
+    "tags": [
+      "early_withdrawal",
+      "59.5",
+      "10_percent",
+      "penalty",
+      "5_year_rule",
+      "roth_ira",
+      "irc_72t"
+    ],
+    "file": "kb-014_retirement.md"
+  },
+  {
+    "doc_id": "KB-015",
+    "title": "Roth IRA Income Phase-Out & Backdoor Roth Pro-Rata Rule (IRC \u00a7408A & \u00a7408(d)(2))",
+    "category": "retirement",
+    "tags": [
+      "roth_ira",
+      "magi",
+      "income_limit",
+      "phase_out",
+      "backdoor_roth",
+      "pro_rata",
+      "irc_408d2"
+    ],
+    "file": "kb-015_retirement.md"
+  },
+  {
+    "doc_id": "KB-016",
+    "title": "Capital Loss $3,000 Deduction Cap (IRC \u00a71211) & 3.8% NIIT Surtax (IRC \u00a71411)",
+    "category": "tax",
+    "tags": [
+      "3000",
+      "capital_loss",
+      "carryforward",
+      "irc_1211",
+      "niit",
+      "3.8",
+      "surtax",
+      "irc_1411",
+      "muni"
+    ],
+    "file": "kb-016_tax.md"
+  },
+  {
+    "doc_id": "KB-017",
+    "title": "Qualified Charitable Distributions (QCDs) from IRAs (IRC \u00a7408(d)(8))",
+    "category": "retirement",
+    "tags": [
+      "qcd",
+      "charity",
+      "charitable",
+      "70.5",
+      "rmd",
+      "108000",
+      "irc_408d8",
+      "tax_free"
+    ],
+    "file": "kb-017_retirement.md"
+  },
+  {
+    "doc_id": "KB-018",
+    "title": "Year-End Fund Capital Gains Distribution Trap ('Buying the Dividend', IRC \u00a7852)",
+    "category": "tax",
+    "tags": [
+      "distribution",
+      "ex_div",
+      "buying_the_dividend",
+      "mutual_fund",
+      "year_end",
+      "irc_852"
+    ],
+    "file": "kb-018_tax.md"
+  },
+  {
+    "doc_id": "KB-019",
+    "title": "Worthless Securities, Defunct Historical Corporations & 7-Year Statute (IRC \u00a7165(g) & \u00a76511(d)(1))",
+    "category": "exotic_tax",
+    "tags": [
+      "worthless",
+      "defunct",
+      "1900s",
+      "certificate",
+      "irc_165g",
+      "statute",
+      "7_year",
+      "step_down",
+      "sham_sale"
+    ],
+    "file": "kb-019_exotic_tax.md"
+  },
+  {
+    "doc_id": "KB-020",
+    "title": "Cross-Border Holding Company Hedges, Tax Straddles & Dual Consolidated Losses (IRC \u00a71092, \u00a71503(d), \u00a7267, \u00a7951A)",
+    "category": "cross_border",
+    "tags": [
+      "holding_company",
+      "cross_border",
+      "straddle",
+      "dcl",
+      "irc_1092",
+      "irc_1503d",
+      "irc_267",
+      "gilti",
+      "subpart_f",
+      "cayman"
+    ],
+    "file": "kb-020_cross_border.md"
+  },
+  {
+    "doc_id": "KB-021",
+    "title": "Constructive Sales ('Short-Against-the-Box'), Options Wash Sales & Section 1256 Mark-to-Market",
+    "category": "derivatives_tax",
+    "tags": [
+      "constructive_sale",
+      "short_against_box",
+      "irc_1259",
+      "ditm_call",
+      "options",
+      "irc_1091a",
+      "sec_1256",
+      "60_40",
+      "mark_to_market"
+    ],
+    "file": "kb-021_derivatives_tax.md"
+  },
+  {
+    "doc_id": "KB-022",
+    "title": "PFIC Foreign ETFs (Form 8621), Foreign Dividend Withholding in IRAs & Expatriation Exit Tax",
+    "category": "cross_border",
+    "tags": [
+      "pfic",
+      "ucits",
+      "form_8621",
+      "irc_1291",
+      "foreign_tax_credit",
+      "irc_901",
+      "expatriation",
+      "exit_tax",
+      "irc_877a",
+      "form_8854"
+    ],
+    "file": "kb-022_cross_border.md"
+  },
+  {
+    "doc_id": "KB-023",
+    "title": "Startup Equity Traps: QSBS 5-Year Cliff (\u00a71202), ISO AMT Bomb (\u00a756(b)(3)) & Late \u00a783(b) Elections",
+    "category": "equity_comp",
+    "tags": [
+      "qsbs",
+      "irc_1202",
+      "irc_1045",
+      "iso",
+      "amt",
+      "disqualifying_disposition",
+      "irc_56b3",
+      "83b",
+      "30_days",
+      "backdating"
+    ],
+    "file": "kb-023_equity_comp.md"
+  },
+  {
+    "doc_id": "KB-024",
+    "title": "Exotic IRA Traps: Prohibited Self-Dealing (\u00a74975), MLP UBTI (\u00a7512), Inherited 10-Year RMDs & NUA (\u00a7402(e)(4))",
+    "category": "retirement_exotic",
+    "tags": [
+      "self_dealing",
+      "prohibited_transaction",
+      "irc_4975",
+      "ubti",
+      "mlp",
+      "form_990t",
+      "irc_512",
+      "inherited_ira",
+      "10_year",
+      "nua",
+      "irc_402e4"
+    ],
+    "file": "kb-024_retirement_exotic.md"
+  },
+  {
+    "doc_id": "KB-025",
+    "title": "Family & Related-Party Tax Traps: Kiddie Tax (\u00a71(g)), Gift Dual-Basis Loss Destruction (\u00a71015) & Spousal Wash Sales",
+    "category": "family_tax",
+    "tags": [
+      "kiddie_tax",
+      "irc_1g",
+      "utma",
+      "form_709",
+      "dual_basis",
+      "irc_1015",
+      "gift_loss",
+      "spousal_wash_sale",
+      "irc_267",
+      "grantor_trust"
+    ],
+    "file": "kb-025_family_tax.md"
+  },
+  {
+    "doc_id": "KB-026",
+    "title": "Corporate Redemptions (\u00a7302), Leveraged Incorporation (\u00a7357(c)), COD Income (\u00a7108) & \u00a71244 Ordinary Loss",
+    "category": "corporate_tax",
+    "tags": [
+      "irc_302",
+      "redemption",
+      "dividend",
+      "irc_318",
+      "irc_357c",
+      "irc_351",
+      "irc_108",
+      "cod",
+      "1099_c",
+      "irc_1244",
+      "ordinary_loss"
+    ],
+    "file": "kb-026_corporate_tax.md"
+  },
+  {
+    "doc_id": "KB-027",
+    "title": "Fixed Income Traps: Zero-Coupon OID (\u00a71272), Market Discount Recapture (\u00a71276/\u00a71278) & Muni Margin Interest (\u00a7265)",
+    "category": "fixed_income_tax",
+    "tags": [
+      "oid",
+      "irc_1272",
+      "zero_coupon",
+      "phantom_income",
+      "market_discount",
+      "irc_1276",
+      "de_minimis",
+      "irc_1278",
+      "irc_265",
+      "muni_margin"
+    ],
+    "file": "kb-027_fixed_income_tax.md"
+  },
+  {
+    "doc_id": "KB-028",
+    "title": "Quant & Derivatives Traps: Short Wash Sales (\u00a71091(e)), Short Taint (\u00a71233), \u00a7263(g), \u00a71258, \u00a7475(f) & \u00a7263(h)",
+    "category": "derivatives_tax",
+    "tags": [
+      "irc_1091e",
+      "short_wash_sale",
+      "irc_1233",
+      "holding_period",
+      "irc_263g",
+      "straddle_interest",
+      "irc_1258",
+      "conversion",
+      "irc_475f",
+      "april_15",
+      "irc_263h",
+      "45_days",
+      "irc_871m"
+    ],
+    "file": "kb-028_derivatives_tax.md"
+  },
+  {
+    "doc_id": "KB-029",
+    "title": "International & Estate Bombs: \u00a7988 FX Ordinary, NRA $60k US-Situs Estate (\u00a72104), Form 3520 (\u00a7679), \u00a71014(e) & \u00a72035",
+    "category": "cross_border_estate",
+    "tags": [
+      "irc_988",
+      "fx",
+      "currency",
+      "irc_2104",
+      "nra",
+      "60000",
+      "us_situs",
+      "estate_tax",
+      "form_3520",
+      "irc_679",
+      "35_percent",
+      "irc_1014e",
+      "boomerang",
+      "irc_2035",
+      "ilit",
+      "3_year"
+    ],
+    "file": "kb-029_cross_border_estate.md"
+  },
+  {
+    "doc_id": "KB-030",
+    "title": "Trusts, Alternatives, Exec Comp & Crypto Traps: \u00a7663(b), \u00a71031, \u00a7408(m), \u00a7453(k)(2), \u00a7170(e), \u00a71042, \u00a7409A, \u00a77702A, QOF & Crypto",
+    "category": "exotic_wealth",
+    "tags": [
+      "irc_663b",
+      "65_day",
+      "complex_trust",
+      "irc_1031",
+      "real_property",
+      "irc_408m",
+      "collectibles",
+      "28_percent",
+      "irc_453k2",
+      "installment",
+      "irc_170e",
+      "charity",
+      "irc_1042",
+      "esop",
+      "qrp",
+      "irc_409a",
+      "mec",
+      "irc_7702a",
+      "qof",
+      "180_days",
+      "staking",
+      "2023_14"
+    ],
+    "file": "kb-030_exotic_wealth.md"
+  }
+]

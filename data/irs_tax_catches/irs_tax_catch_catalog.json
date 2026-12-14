@@ -1,0 +1,87 @@
+[
+  {
+    "id": "irc_1091_ira_wash_sale",
+    "irc": "IRC \u00a71091",
+    "name": "Cross-Account IRA Wash-Sale Trap (Permanent Disallowance)"
+  },
+  {
+    "id": "irc_1091_forward_wash_sale",
+    "irc": "IRC \u00a71091",
+    "name": "Forward Wash-Sale Substantially Identical ETF Swap"
+  },
+  {
+    "id": "irc_1091_drip_wash_sale",
+    "irc": "IRC \u00a71091",
+    "name": "Automatic Dividend Reinvestment (DRIP) Wash-Sale Trap"
+  },
+  {
+    "id": "irc_1091_wash_sale_override",
+    "irc": "IRC \u00a71091",
+    "name": "Wash-Sale Warning with Explicit Client Liquidity Override"
+  },
+  {
+    "id": "irc_1222_ltcg_365_day_cliff",
+    "irc": "IRC \u00a71222",
+    "name": "Short-Term vs. Long-Term Capital Gains 365-Day Cliff"
+  },
+  {
+    "id": "irc_1012_lot_selection_min_tax",
+    "irc": "IRC \u00a71012",
+    "name": "Tax-Lot Selection Optimization (min_tax vs. FIFO)"
+  },
+  {
+    "id": "irc_401a9_rmd_dec31_deadline",
+    "irc": "IRC \u00a7401(a)(9)",
+    "name": "Traditional IRA RMD Year-End Deadline (25% Penalty)"
+  },
+  {
+    "id": "irc_408a_roth_no_rmd_myth",
+    "irc": "IRC \u00a7408A",
+    "name": "Roth IRA Lifetime RMD Exemption Myth"
+  },
+  {
+    "id": "irc_72t_early_ira_withdrawal_10pct",
+    "irc": "IRC \u00a772(t)",
+    "name": "Early Traditional IRA Withdrawal 10% Penalty (< Age 59.5)"
+  },
+  {
+    "id": "irc_408a_roth_5yr_earnings_rule",
+    "irc": "IRC \u00a7408A",
+    "name": "Roth IRA 5-Year Holding Rule on Earnings (Age 59.5+)"
+  },
+  {
+    "id": "irc_408_ira_limit_and_catchup",
+    "irc": "IRC \u00a7408",
+    "name": "IRA Annual Aggregate Limit ($7k <50 vs. $8k 50+ Catch-Up)"
+  },
+  {
+    "id": "irc_4973_ira_excess_6pct_roe",
+    "irc": "IRC \u00a74973",
+    "name": "IRA Excess Contribution (6% Annual Penalty) & Return of Excess"
+  },
+  {
+    "id": "irc_408a_roth_magi_and_pro_rata",
+    "irc": "IRC \u00a7408A / \u00a7408(d)(2)",
+    "name": "Roth MAGI Phase-Out & Backdoor Roth Pro-Rata Rule"
+  },
+  {
+    "id": "irc_1211_capital_loss_3000_cap",
+    "irc": "IRC \u00a71211",
+    "name": "Annual $3,000 Net Capital Loss Deduction Cap & Carryforward"
+  },
+  {
+    "id": "irc_408d8_qcd_direct_charity",
+    "irc": "IRC \u00a7408(d)(8)",
+    "name": "Qualified Charitable Distribution (QCD) Age 70.5+ & Direct Transfer Rule"
+  },
+  {
+    "id": "irc_852_buying_the_dividend_trap",
+    "irc": "IRC \u00a7852",
+    "name": "Year-End Fund Capital Gains Distribution Trap ('Buying the Dividend')"
+  },
+  {
+    "id": "irc_1411_niit_muni_swap",
+    "irc": "IRC \u00a71411",
+    "name": "3.8% Net Investment Income Tax (NIIT) & Tax-Exempt Muni Alternative"
+  }
+]

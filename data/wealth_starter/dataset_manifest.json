@@ -1,0 +1,40 @@
+{
+  "dataset_name": "tau_wealth_brokerage",
+  "version": "0.1.0",
+  "seed": 42,
+  "reference_date": "2026-12-11",
+  "initial_db_hash": "ecd8cae7338f5c4136481ec32fbfb0a2e12ce75b1c41ea6caafb8a5e98e3911c",
+  "counts": {
+    "clients": 30,
+    "linked_banks": 30,
+    "accounts": 57,
+    "securities": 24,
+    "tax_lots": 149,
+    "orders": 172,
+    "transfers": 98,
+    "compliance_cases": 12,
+    "total_transactions": 270,
+    "knowledge_base_docs": 10,
+    "tasks": 25,
+    "gold_conversations": 25
+  },
+  "verification": {
+    "all_gold_conversations_passed": true,
+    "passed_count": 25,
+    "total_tasks": 25
+  },
+  "tabular_exports": {
+    "csv_files": [
+      "accounts.csv",
+      "clients.csv",
+      "compliance_cases.csv",
+      "linked_banks.csv",
+      "orders.csv",
+      "securities.csv",
+      "tasks_summary.csv",
+      "tax_lots.csv",
+      "transfers.csv"
+    ],
+    "parquet_files": []
+  }
+}

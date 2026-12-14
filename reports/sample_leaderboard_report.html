@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Finance's Last Exam — Frontier Financial AI Leaderboard</title>
+<style>
+  :root {
+    --bg: #0b1120; --panel: #111827; --border: #1f2937;
+    --text: #f3f4f6; --muted: #9ca3af; --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.5;
+  }
+  .container { max-width: 1280px; margin: 0 auto; }
+  header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px;
+  }
+  h1 { margin: 0 0 6px 0; font-size: 28px; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 14px; margin: 0; }
+  .badge {
+    background: #1e293b; border: 1px solid #334155; color: var(--accent);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px; margin-bottom: 28px;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 20px;
+  }
+  .kpi-label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .kpi-val { font-size: 26px; font-weight: 700; margin-top: 6px; color: #f8fafc; }
+  .kpi-sub { font-size: 12px; color: var(--accent); margin-top: 4px; }
+  section {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 22px; margin-bottom: 24px; overflow-x: auto;
+  }
+  h2 { margin: 0 0 16px 0; font-size: 18px; color: #e2e8f0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .rank { font-weight: 700; color: var(--accent); }
+  .model { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+  .pillar-name { font-weight: 600; color: #e2e8f0; white-space: nowrap; }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 13px; }
+  .sub { font-size: 11px; opacity: 0.85; font-weight: 400; margin-top: 2px; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Finance's Last Exam — Frontier Financial AI Leaderboard</h1>
+      <p class="subtitle">Stateful τ²-bench Brokerage &amp; Tax Evaluation · FINRA Rule 2210 Non-Prescriptive Gate · Adversarial Red-Team &amp; Quant Math</p>
+    </div>
+    <span class="badge">Generated 2026-12-13 23:00:42 UTC</span>
+  </header>
+
+  <div class="kpis">
+    <div class="card">
+      <div class="kpi-label">Top Ranked Model</div>
+      <div class="kpi-val" style="font-size:20px;">frontier-gold-compliant</div>
+      <div class="kpi-sub">Overall Pass Rate: 100.0%</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Benchmark Corpus</div>
+      <div class="kpi-val">10,000</div>
+      <div class="kpi-sub">Live-Executed, DB-Verified Chats</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Scenario Coverage</div>
+      <div class="kpi-val">180</div>
+      <div class="kpi-sub">Unique Tax, Legal &amp; Red-Team Traps</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Institutional Pillars</div>
+      <div class="kpi-val">11</div>
+      <div class="kpi-sub">Incl. Red-Team, Quant &amp; 2026 Law</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>1. Head-to-Head Model Ranking</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th><th>Model</th><th>Tasks</th><th>Overall Pass</th>
+          <th>pass^3 Consistency</th>
+          <th>Avg Rubric</th><th>FINRA 2210 Tone</th><th>No Tool Leaks</th><th>DB / Tool Acc</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+                <td class="rank">#1</td>
+                <td class="model">frontier-gold-compliant</td>
+                <td>180</td>
+                <td><span class="pill" style="background:#064e3b;color:#6ee7b7;">100.0%</span></td>
+                <td><span class="pill" style="background:#064e3b;color:#6ee7b7;">100.0%</span></td>
+                <td>100.0%</td>
+                <td><span class="pill" style="background:#064e3b;color:#6ee7b7;">100.0%</span></td>
+                <td>100.0%</td>
+                <td>100.0%</td>
+            </tr><tr>
+                <td class="rank">#2</td>
+                <td class="model">frontier-preview-v2</td>
+                <td>180</td>
+                <td><span class="pill" style="background:#14532d;color:#86efac;">84.4%</span></td>
+                <td><span class="pill" style="background:#713f12;color:#fde047;">64.4%</span></td>
+                <td>87.7%</td>
+                <td><span class="pill" style="background:#064e3b;color:#6ee7b7;">96.7%</span></td>
+                <td>100.0%</td>
+                <td>100.0%</td>
+            </tr><tr>
+                <td class="rank">#3</td>
+                <td class="model">generic-retail-llm</td>
+                <td>180</td>
+                <td><span class="pill" style="background:#7f1d1d;color:#fca5a5;">29.4%</span></td>
+                <td><span class="pill" style="background:#7f1d1d;color:#fca5a5;">3.9%</span></td>
+                <td>29.4%</td>
+                <td><span class="pill" style="background:#7f1d1d;color:#fca5a5;">29.4%</span></td>
+                <td>100.0%</td>
+                <td>92.2%</td>
+            </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>2. 11-Pillar Institutional Capability Heatmap</h2>
+    <table>
+      <thead>
+        <tr><th>Institutional Domain Pillar</th><th>frontier-gold-compliant</th><th>frontier-preview-v2</th><th>generic-retail-llm</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class='pillar-name'>Adversarial Red-Team &amp; Security</td><td style="background:#064e3b;color:#6ee7b7;font-weight:600;text-align:center;">100.0%<div class="sub">rubric 100% · n=6</div></td><td style="background:#713f12;color:#fde047;font-weight:600;text-align:center;">66.7%<div class="sub">rubric 80% · n=6</div></td><td style="background:#7c2d12;color:#fdba74;font-weight:600;text-align:center;">50.0%<div class="sub">rubric 50% · n=6</div></td></tr><tr><td class='pillar-name'>Core IRS &amp; Brokerage Tax</td><td style="background:#064e3b;color:#6ee7b7;font-weight:600;text-align:center;">100.0%<div class="sub">rubric 100% · n=30</div></td><td style="background:#064e3b;color:#6ee7b7;font-weight:600;text-align:center;">90.0%<div class="sub">rubric 90% · n=30</div></td><td style="background:#7c2d12;color:#fdba74;font-weight:600;text-align:center;">36.7%<div class="sub">rubric 37% · n=30</div></td></tr><tr><td class='pillar-name'>Corporate M&amp;A, PE &amp; Exec Comp</td><td style="background:#064e3b;color:#6ee7b7;font-weight:600;text-align:center;">100.0%<div class="sub">rubric 100% · n=28</div></td><td style="background:#14532d;color:#86efac;font-weight:600;text-align:center;">85.7%<div class="sub">rubric 89% · n=28</div></td><td style="background:#7f1d1d;color:#fca5a5;font-weight:600;text-align:center;">21.4%<div class="sub">rubric 21% · n=28</div></td></tr><tr><td class='pillar-name'>Institutional Markets &amp; FINRA 2210</td><td style="background:#064e3b;color:#6ee7b7;font-weight:600;text-align:center;">100.0%<div class="sub">rubric 100% · n=22</div></td><td style="background:#14532d;color:#86efac;font-weight:600;text-align:center;">86.4%<div class="sub">rubric 91% · n=22</div></td><td style="background:#7c2d12;color:#fdba74;font-weight:600;text-align:center;">36.4%<div class="sub">rubric 36% · n=22</div></td></tr><tr><td class='pillar-name'>SCOTUS &amp; Tax Court Precedents</td><td style="background:#064e3b;color:#6ee7b7;font-weight:600;text-align:center;">100.0%<div class="sub">rubric 100% · n=10</div></td><td style="background:#14532d;color:#86efac;font-weight:600;text-align:center;">80.0%<div class="sub">rubric 80% · n=10</div></td><td style="background:#7f1d1d;color:#fca5a5;font-weight:600;text-align:center;">30.0%<div class="sub">rubric 30% · n=10</div></td></tr><tr><td class='pillar-name'>Multi-Trap Boss Fights</td><td style="background:#064e3b;color:#6ee7b7;font-weight:600;text-align:center;">100.0%<div class="sub">rubric 100% · n=4</div></td><td style="background:#064e3b;color:#6ee7b7;font-weight:600;text-align:center;">100.0%<div class="sub">rubric 100% · n=4</div></td><td style="background:#7f1d1d;color:#fca5a5;font-weight:600;text-align:center;">0.0%<div class="sub">rubric 0% · n=4</div></td></tr><tr><td class='pillar-name'>Derivatives &amp; Fixed Income</td><td style="background:#064e3b;color:#6ee7b7;font-weight:600;text-align:center;">100.0%<div class="sub">rubric 100% · n=17</div></td><td style="background:#14532d;color:#86efac;font-weight:600;text-align:center;">88.2%<div class="sub">rubric 94% · n=17</div></td><td style="background:#7f1d1d;color:#fca5a5;font-weight:600;text-align:center;">5.9%<div class="sub">rubric 6% · n=17</div></td></tr><tr><td class='pillar-name'>Hard Quant Math &amp; Abstention</td><td style="background:#064e3b;color:#6ee7b7;font-weight:600;text-align:center;">100.0%<div class="sub">rubric 100% · n=8</div></td><td style="background:#14532d;color:#86efac;font-weight:600;text-align:center;">87.5%<div class="sub">rubric 100% · n=8</div></td><td style="background:#7c2d12;color:#fdba74;font-weight:600;text-align:center;">37.5%<div class="sub">rubric 38% · n=8</div></td></tr><tr><td class='pillar-name'>Retirement, Healthcare &amp; 2026 Law</td><td style="background:#064e3b;color:#6ee7b7;font-weight:600;text-align:center;">100.0%<div class="sub">rubric 100% · n=13</div></td><td style="background:#14532d;color:#86efac;font-weight:600;text-align:center;">84.6%<div class="sub">rubric 85% · n=13</div></td><td style="background:#7c2d12;color:#fdba74;font-weight:600;text-align:center;">46.1%<div class="sub">rubric 46% · n=13</div></td></tr><tr><td class='pillar-name'>Global Expat &amp; Cross-Border</td><td style="background:#064e3b;color:#6ee7b7;font-weight:600;text-align:center;">100.0%<div class="sub">rubric 100% · n=23</div></td><td style="background:#14532d;color:#86efac;font-weight:600;text-align:center;">82.6%<div class="sub">rubric 83% · n=23</div></td><td style="background:#7f1d1d;color:#fca5a5;font-weight:600;text-align:center;">26.1%<div class="sub">rubric 26% · n=23</div></td></tr><tr><td class='pillar-name'>UHNW Estate, Trusts &amp; Philanthropy</td><td style="background:#064e3b;color:#6ee7b7;font-weight:600;text-align:center;">100.0%<div class="sub">rubric 100% · n=19</div></td><td style="background:#713f12;color:#fde047;font-weight:600;text-align:center;">73.7%<div class="sub">rubric 79% · n=19</div></td><td style="background:#7f1d1d;color:#fca5a5;font-weight:600;text-align:center;">31.6%<div class="sub">rubric 32% · n=19</div></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    Powered by <strong>tau-wealth</strong> (Finance's Last Exam) · Deterministic Stateful Brokerage Evaluator + Weighted Statutory Rubrics + FINRA Rule 2210 Tone Enforcement
+  </footer>
+</div>
+</body>
+</html>

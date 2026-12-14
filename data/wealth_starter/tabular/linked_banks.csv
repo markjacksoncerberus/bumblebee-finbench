@@ -1,0 +1,31 @@
+bank_id,client_id,bank_name,last4,verified,ach_daily_limit
+BNK_0001,CLI_0001,First Republic National,4582,True,50000.0
+BNK_0002,CLI_0002,Harborview Bank & Trust,6155,True,25000.0
+BNK_0003,CLI_0003,First Republic National,6947,True,100000.0
+BNK_0004,CLI_0004,First Republic National,2588,True,50000.0
+BNK_0005,CLI_0005,Summit Trust Checking,9238,True,50000.0
+BNK_0006,CLI_0006,Pinnacle Federal Bank,3546,True,50000.0
+BNK_0007,CLI_0007,Summit Trust Checking,1634,True,50000.0
+BNK_0008,CLI_0008,Harborview Bank & Trust,1006,True,25000.0
+BNK_0009,CLI_0009,Summit Trust Checking,3607,True,50000.0
+BNK_0010,CLI_0010,Atlantic Commerce Bank,4467,True,25000.0
+BNK_0011,CLI_0011,First Republic National,1672,True,100000.0
+BNK_0012,CLI_0012,Harborview Bank & Trust,6632,True,50000.0
+BNK_0013,CLI_0013,Summit Trust Checking,4697,True,50000.0
+BNK_0014,CLI_0014,Summit Trust Checking,9502,True,100000.0
+BNK_0015,CLI_0015,Pacific Crest Bank,7284,True,25000.0
+BNK_0016,CLI_0016,Atlantic Commerce Bank,6546,True,25000.0
+BNK_0017,CLI_0017,Pacific Crest Bank,7248,True,25000.0
+BNK_0018,CLI_0018,Harborview Bank & Trust,3024,True,100000.0
+BNK_0019,CLI_0019,Pinnacle Federal Bank,1349,True,25000.0
+BNK_0020,CLI_0020,Summit Trust Checking,7984,True,50000.0
+BNK_0021,CLI_0021,Atlantic Commerce Bank,2697,True,25000.0
+BNK_0022,CLI_0022,Summit Trust Checking,7785,True,50000.0
+BNK_0023,CLI_0023,Pacific Crest Bank,8138,True,50000.0
+BNK_0024,CLI_0024,Atlantic Commerce Bank,8792,True,50000.0
+BNK_0025,CLI_0025,Pacific Crest Bank,6598,True,25000.0
+BNK_0026,CLI_0026,First Republic National,4637,True,50000.0
+BNK_0027,CLI_0027,Summit Trust Checking,4068,True,25000.0
+BNK_0028,CLI_0028,Summit Trust Checking,6554,True,25000.0
+BNK_0029,CLI_0029,Pinnacle Federal Bank,4048,True,25000.0
+BNK_0030,CLI_0030,First Republic National,3053,True,100000.0

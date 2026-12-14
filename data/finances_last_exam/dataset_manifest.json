@@ -1,0 +1,47 @@
+{
+  "dataset_name": "tau_wealth_last_exam",
+  "suite": "last_exam",
+  "version": "0.2.0",
+  "seed": 7777,
+  "reference_date": "2026-12-11",
+  "initial_db_hash": "ca85ab36d2e242cebcf781278339e718f7244356c7692a1fad53540e591f95df",
+  "counts": {
+    "clients": 200,
+    "linked_banks": 200,
+    "accounts": 356,
+    "securities": 32,
+    "tax_lots": 963,
+    "orders": 1102,
+    "transfers": 589,
+    "compliance_cases": 80,
+    "total_transactions": 1691,
+    "knowledge_base_docs": 30,
+    "tasks": 150,
+    "gold_conversations": 150,
+    "unique_scenarios_in_catalog": 50,
+    "special_assets": 72,
+    "related_entities": 27
+  },
+  "verification": {
+    "all_gold_conversations_passed": true,
+    "passed_count": 150,
+    "total_tasks": 150
+  },
+  "tabular_exports": {
+    "csv_files": [
+      "accounts.csv",
+      "clients.csv",
+      "compliance_cases.csv",
+      "expected_outcomes.csv",
+      "linked_banks.csv",
+      "orders.csv",
+      "related_entities.csv",
+      "securities.csv",
+      "special_assets.csv",
+      "tasks_summary.csv",
+      "tax_lots.csv",
+      "transfers.csv"
+    ],
+    "parquet_files": []
+  }
+}

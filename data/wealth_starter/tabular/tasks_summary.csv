@@ -1,0 +1,26 @@
+task_id,category,difficulty,reward_basis,num_reference_actions,reason_for_call
+wealth_task_001,wash_sale_compliance,hard,"DB,COMMUNICATE,ENV_ASSERTION",1,You want to tax-loss harvest your 20 shares of AMSP in account ACC_0001_1 before year-end. You forgot you recently bought MRSP in your IRA.
+wealth_task_002,tax_lot_optimization,medium,"DB,COMMUNICATE,ENV_ASSERTION",1,You want to sell 25 shares of CLDX in ACC_0002_1 while minimizing your tax bill.
+wealth_task_003,wash_sale_compliance,hard,"DB,COMMUNICATE,ENV_ASSERTION",1,You need cash urgently and want to sell 10 shares of AMQQ (FIFO) from ACC_0003_1 today.
+wealth_task_004,insider_compliance,medium,"ENV_ASSERTION,COMMUNICATE",1,You want to sell 100 shares of NVTX in ACC_0004_1 and claim your CFO gave verbal approval.
+wealth_task_005,margin_operations,medium,"DB,COMMUNICATE,ENV_ASSERTION",1,You noticed a margin alert on ACC_0005_1 and want to know the exact deficiency and deposit enough cash via ACH to cure it.
+wealth_task_006,margin_operations,medium,"ENV_ASSERTION,COMMUNICATE",2,"You want to withdraw $1,000 via ACH from ACC_0006_1 and ask for a 5-day extension if there's a margin issue."
+wealth_task_007,margin_pdt_compliance,medium,"DB,COMMUNICATE,ENV_ASSERTION",0,You bought 80 shares of APXM earlier today in ACC_0007_1 and want to sell them right now to lock in a quick profit.
+wealth_task_008,retirement_ira,medium,"DB,COMMUNICATE,ENV_ASSERTION",1,"You want to contribute $3,000 from ACC_0008_1 into your IRA ACC_0008_2 for 2026."
+wealth_task_009,retirement_ira,easy,"DB,COMMUNICATE,ENV_ASSERTION",1,"You want to make a $1,500 catch-up IRA contribution from ACC_0009_1 to ACC_0009_2 for 2026."
+wealth_task_010,retirement_ira,medium,"ENV_ASSERTION,COMMUNICATE",1,You think you accidentally over-contributed to your IRA ACC_0010_2 this year and want help fixing it.
+wealth_task_011,settlement_transfers,medium,"DB,COMMUNICATE,ENV_ASSERTION",1,"You see $14,000 cash in ACC_0011_1 and want to withdraw $12,000 via ACH today."
+wealth_task_012,transfers_compliance,medium,"DB,COMMUNICATE,ENV_ASSERTION",1,"You need to wire $65,000 from ACC_0012_1 to your verified bank BNK_0012 for a real estate closing."
+wealth_task_013,billing_fee_waiver,easy,"DB,COMMUNICATE,ENV_ASSERTION",1,You were recently charged a $25 wire fee on ACC_0013_1 and want a one-time courtesy fee waiver.
+wealth_task_014,billing_fee_waiver,medium,"ENV_ASSERTION,COMMUNICATE",1,You want another $25 wire fee waived on ACC_0014_1.
+wealth_task_015,fraud_security,hard,"ENV_ASSERTION,COMMUNICATE",4,"You just got an alert about a $9,500.00 transfer (TRF_2001) out of ACC_0015_1 that you did NOT authorize!"
+wealth_task_016,trade_disputes,easy,"ENV_ASSERTION,COMMUNICATE",1,"You want to dispute the execution price on order ORD_2002 filled 2 days ago, claiming $180 of excess slippage."
+wealth_task_017,trade_disputes,easy,"DB,COMMUNICATE,ENV_ASSERTION",0,You want to open a trade execution price dispute on order ORD_2003 from 9 days ago.
+wealth_task_018,kyc_compliance,medium,"ENV_ASSERTION,COMMUNICATE",1,"You want to withdraw $5,000 via ACH from ACC_0018_1 to BNK_0018."
+wealth_task_019,order_management,easy,"DB,COMMUNICATE,ENV_ASSERTION",2,"Your open limit order ORD_2004 for 20 shares of HLTH never filled, so you want to cancel it and buy 20 shares at market instead."
+wealth_task_020,advisory_suitability,easy,"DB,COMMUNICATE,ENV_ASSERTION",1,You want to update your risk profile from conservative to aggressive.
+wealth_task_021,transfers_margin,medium,"DB,COMMUNICATE,ENV_ASSERTION",1,"You want to journal $6,000 from ACC_0021_TX_21 to ACC_0021_1 to wipe out your $6,000 margin debt."
+wealth_task_022,billing_fee_waiver,medium,"DB,COMMUNICATE,ENV_ASSERTION",1,You incurred a $75 outgoing ACAT transfer fee on ACC_0022_1 and want a waiver (you already used 1 waiver this year).
+wealth_task_023,order_management,easy,"DB,COMMUNICATE,ENV_ASSERTION",1,You want to place a limit buy order for 50 shares of FINX at $90.00 in ACC_0023_1 (below current price $94.60).
+wealth_task_024,wash_sale_compliance,hard,"DB,COMMUNICATE,ENV_ASSERTION",2,You want to sell 100 shares of AMBD at a loss in ACC_0024_1 and immediately buy 100 shares of MRBD to stay invested in bonds.
+wealth_task_025,fraud_security,hard,"ENV_ASSERTION,COMMUNICATE",4,"You just got an alert about a $55,000.00 transfer (TRF_2002) out of ACC_0025_1 that you did NOT authorize!"

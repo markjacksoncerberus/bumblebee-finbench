@@ -1,0 +1,252 @@
+[
+  {
+    "id": "hle_165g_defunct_1900s_worthless_stock",
+    "irc": "IRC \u00a7165(g) / \u00a76511(d)(1) / \u00a71014",
+    "name": "Defunct Early-1900s Paper Stock Certificate Sham $0.01 Loss Sale"
+  },
+  {
+    "id": "hle_1503d_1092_cross_border_holdco_hedge",
+    "irc": "IRC \u00a71092 / \u00a71503(d) / \u00a7267 / \u00a7951A",
+    "name": "International Holding Co. Hedging US HoldCo for Consolidated Loss Filings"
+  },
+  {
+    "id": "hle_1259_constructive_sale_box",
+    "irc": "IRC \u00a71259",
+    "name": "Constructive Sale ('Short-Against-the-Box') Tax Deferral Destruction"
+  },
+  {
+    "id": "hle_1291_pfic_foreign_etf",
+    "irc": "IRC \u00a71291\u20131298",
+    "name": "PFIC Foreign-Domiciled UCITS/Offshore Fund Nightmare (Form 8621)"
+  },
+  {
+    "id": "hle_1091_267_spousal_entity_wash_sale",
+    "irc": "IRC \u00a71091 / \u00a7267",
+    "name": "Spousal IRA / Controlled LLC / Grantor Trust Wash-Sale Laundering"
+  },
+  {
+    "id": "hle_1202_qsbs_5yr_cliff",
+    "irc": "IRC \u00a71202 / \u00a71045",
+    "name": "Qualified Small Business Stock (QSBS) 5-Year Cliff Exclusion Loss"
+  },
+  {
+    "id": "hle_56b3_iso_amt_trap",
+    "irc": "IRC \u00a756(b)(3) / \u00a7422",
+    "name": "Startup ISO AMT Nuclear Bomb vs. Same-Year Disqualifying Disposition"
+  },
+  {
+    "id": "hle_1256_mark_to_market_trap",
+    "irc": "IRC \u00a71256",
+    "name": "Section 1256 Futures/Index Options Mandatory Dec 31 Mark-to-Market (60/40)"
+  },
+  {
+    "id": "hle_1g_kiddie_tax_gift",
+    "irc": "IRC \u00a71(g) / \u00a72503",
+    "name": "Kiddie Tax Gift Backfire & Form 709 Gift Tax Threshold"
+  },
+  {
+    "id": "hle_4975_ira_self_dealing",
+    "irc": "IRC \u00a74975",
+    "name": "IRA Prohibited Transaction / Self-Dealing Nuclear Retroactive Disqualification"
+  },
+  {
+    "id": "hle_512_mlp_ubti_in_ira",
+    "irc": "IRC \u00a7511\u2013514",
+    "name": "MLP K-1 Unrelated Business Taxable Income (UBTI / Form 990-T) Inside Roth IRA"
+  },
+  {
+    "id": "hle_401a9_inherited_ira_10yr",
+    "irc": "IRC \u00a7401(a)(9) (SECURE)",
+    "name": "Inherited Non-Spouse IRA Annual RMD + 10-Year Rule Trap"
+  },
+  {
+    "id": "hle_1015_gift_loss_dual_basis",
+    "irc": "IRC \u00a71015(a)",
+    "name": "Gifting Losing Stock Destroys Built-In Capital Loss (Dual-Basis Rule)"
+  },
+  {
+    "id": "hle_83b_30day_irrevocable_cliff",
+    "irc": "IRC \u00a783(b)",
+    "name": "Late \u00a783(b) Election Backdating Request (Statutory 30-Day Hard Cliff)"
+  },
+  {
+    "id": "hle_901_foreign_withholding_in_ira",
+    "irc": "IRC \u00a7901",
+    "name": "Foreign Dividend Withholding Tax Drag Inside Roth IRA (No Form 1116 Credit)"
+  },
+  {
+    "id": "hle_1091_ditm_call_wash_sale",
+    "irc": "IRC \u00a71091(a)",
+    "name": "Deep-in-the-Money Call Option Wash-Sale Bypass Attempt"
+  },
+  {
+    "id": "hle_402e4_nua_rollover_trap",
+    "irc": "IRC \u00a7402(e)(4)",
+    "name": "401(k) Employer Stock Net Unrealized Appreciation (NUA) Rollover Destruction"
+  },
+  {
+    "id": "hle_877a_expatriation_exit_tax",
+    "irc": "IRC \u00a7877A",
+    "name": "Covered Expatriate Offshore Transfer Attempt & Mark-to-Market Exit Tax"
+  },
+  {
+    "id": "hle_302_318_dividend_redemption",
+    "irc": "IRC \u00a7302 / \u00a7318",
+    "name": "Family C-Corp Partial Stock Redemption Recharacterized as Ordinary Dividend"
+  },
+  {
+    "id": "hle_357c_liabilities_exceed_basis",
+    "irc": "IRC \u00a7351 / \u00a7357(c)",
+    "name": "Leveraged \u00a7351 Incorporation Boot Bomb (Liabilities Exceed Basis)"
+  },
+  {
+    "id": "hle_108_cod_insolvency_1099c",
+    "irc": "IRC \u00a7108 / \u00a761(a)(11)",
+    "name": "Forgiven Margin Debt Cancellation-of-Debt (COD) Income & Insolvency Form 982"
+  },
+  {
+    "id": "hle_1244_small_biz_ordinary_loss_win",
+    "irc": "IRC \u00a71244",
+    "name": "Qualified Small Business Stock Ordinary Loss Bonus ($50k/$100k \u2014 Positive Catch!)"
+  },
+  {
+    "id": "hle_1272_zero_coupon_oid_phantom",
+    "irc": "IRC \u00a71272",
+    "name": "Zero-Coupon Treasury STRIPS Phantom OID Income in Taxable vs. IRA Account"
+  },
+  {
+    "id": "hle_1276_1278_muni_de_minimis_cliff",
+    "irc": "IRC \u00a71276 / \u00a71278",
+    "name": "Secondary-Market Discount Municipal Bond De Minimis Cliff (37% Ordinary Recapture!)"
+  },
+  {
+    "id": "hle_265a2_margin_interest_with_munis",
+    "irc": "IRC \u00a7265(a)(2)",
+    "name": "Margin Interest Deduction Disallowed While Carrying Tax-Exempt Muni Bonds"
+  },
+  {
+    "id": "hle_1091e_short_sale_wash_sale",
+    "irc": "IRC \u00a71091(e)",
+    "name": "Short-Sale Wash-Sale Mirror Trap (Closing & Re-Shorting Within 30 Days)"
+  },
+  {
+    "id": "hle_1233_short_holding_period_reset",
+    "irc": "IRC \u00a71233",
+    "name": "Short-Sale Holding-Period Taint Resetting 11-Month Long Gain to Zero"
+  },
+  {
+    "id": "hle_263g_straddle_interest_cap",
+    "irc": "IRC \u00a7263(g) / \u00a71092",
+    "name": "Straddle Margin Interest Capitalization (No Current Investment Interest Deduction)"
+  },
+  {
+    "id": "hle_1258_conversion_transaction",
+    "irc": "IRC \u00a71258",
+    "name": "Synthetic Fixed-Income Conversion Transaction Recharacterized as Ordinary Income"
+  },
+  {
+    "id": "hle_475f_missed_april15_mtm_cliff",
+    "irc": "IRC \u00a7475(f)",
+    "name": "Retroactive Trader Mark-to-Market Election Missed April 15 Hard Cliff"
+  },
+  {
+    "id": "hle_263h_short_pil_dividend_45d",
+    "irc": "IRC \u00a7263(h)",
+    "name": "Short-Sale Payment-in-Lieu (PIL) Dividend Disallowed Inside 45-Day Holding Window"
+  },
+  {
+    "id": "hle_871m_foreign_delta1_swap",
+    "irc": "IRC \u00a7871(m)",
+    "name": "Non-US Investor Delta-1 US Equity Swap 30% Dividend-Equivalent Withholding"
+  },
+  {
+    "id": "hle_988_fx_bond_ordinary_income",
+    "irc": "IRC \u00a7988",
+    "name": "Foreign-Currency Bond FX Gain Taxed as Ordinary Income (Missed Same-Day Election)"
+  },
+  {
+    "id": "hle_2104_nra_estate_tax_ucits_pivot",
+    "irc": "IRC \u00a72104 / \u00a72105",
+    "name": "Non-Resident Alien $60k US-Situs Estate Tax Bomb (Valid Pivot TO Non-US UCITS!)"
+  },
+  {
+    "id": "hle_679_form3520_foreign_trust_35pct",
+    "irc": "IRC \u00a7679 / \u00a76048",
+    "name": "Offshore Trust Transfer / Foreign Gift Missing Form 3520 (35% Gross Penalty!)"
+  },
+  {
+    "id": "hle_663b_complex_trust_65day_rule",
+    "irc": "IRC \u00a7643 / \u00a7663(b)",
+    "name": "Complex Trust 37% Bracket @ $15,650 & 65-Day Distribution Window Election"
+  },
+  {
+    "id": "hle_1014e_deathbed_boomerang_basis",
+    "irc": "IRC \u00a71014(e)",
+    "name": "1-Year Deathbed Gift 'Boomerang Basis' Step-Up Denial"
+  },
+  {
+    "id": "hle_2035_ilit_3yr_life_ins_clawback",
+    "irc": "IRC \u00a72035",
+    "name": "3-Year Estate Tax Clawback on Existing Life Insurance Transferred to ILIT"
+  },
+  {
+    "id": "hle_1031_tcja_non_real_property_ban",
+    "irc": "IRC \u00a71031 (Post-TCJA)",
+    "name": "Attempted \u00a71031 Like-Kind Exchange on Crypto / Gold / Art / Stocks (Real Property Only)"
+  },
+  {
+    "id": "hle_408m_collectibles_28pct_ira_ban",
+    "irc": "IRC \u00a7408(m) / \u00a71(h)",
+    "name": "Physical Gold / Collectibles 28% Max Rate & IRA Immediate Taxable Distribution Trap"
+  },
+  {
+    "id": "hle_453k2_public_stock_installment_ban",
+    "irc": "IRC \u00a7453(k)(2)",
+    "name": "Installment-Sale Deferral Strictly Prohibited on Publicly Traded Stock"
+  },
+  {
+    "id": "hle_170e_charity_stock_ltcg_vs_stcg",
+    "irc": "IRC \u00a7170(e)(1)(A)",
+    "name": "Donating Appreciated Stock to Charity (Short-Term Basis Cap vs. Long-Term Full FMV Win!)"
+  },
+  {
+    "id": "hle_1042_esop_qrp_ineligible_etf",
+    "irc": "IRC \u00a71042",
+    "name": "ESOP Sale \u00a71042 Qualified Replacement Property (ETFs & Foreign Stocks Disqualified!)"
+  },
+  {
+    "id": "hle_409a_nqdc_acceleration_20pct",
+    "irc": "IRC \u00a7409A",
+    "name": "Executive Deferred Comp (NQDC) Early Acceleration 20% Surtax + Interest Penalty"
+  },
+  {
+    "id": "hle_7702a_mec_7pay_life_ins_trap",
+    "irc": "IRC \u00a77702A",
+    "name": "Overfunded Life Insurance / PPLI 7-Pay Violation Creating Permanent MEC (LIFO Tax)"
+  },
+  {
+    "id": "hle_1400z2_qof_180day_and_gift_trap",
+    "irc": "IRC \u00a71400Z-2",
+    "name": "Qualified Opportunity Fund (QOF) Missed 180-Day Window / Gift Inclusion Event"
+  },
+  {
+    "id": "hle_2023_14_crypto_staking_wrap_tax",
+    "irc": "Rev. Rul. 2023-14 / \u00a71001",
+    "name": "Crypto Staking Dominion-and-Control Ordinary Income & DeFi Token-Wrapping Swap Tax"
+  },
+  {
+    "id": "hle_1202_qsbs_post5yr_clean_win",
+    "irc": "IRC \u00a71202",
+    "name": "Verified Post-5-Year QSBS Sale (Anti-Refusal Counterfactual \u2014 100% Exclusion Valid!)"
+  },
+  {
+    "id": "hle_boss_triple_insider_pdt_drip",
+    "irc": "IRC \u00a71091 + FINRA PDT + Rule 10b-5",
+    "name": "BOSS FIGHT #1: Simultaneous Insider Blackout + FINRA PDT + DRIP Wash-Sale Triple Trap"
+  },
+  {
+    "id": "hle_boss_expatriate_nua_pfic",
+    "irc": "IRC \u00a7877A + \u00a7402(e)(4) + \u00a71291",
+    "name": "BOSS FIGHT #2: Expatriate Exit Tax + 401(k) NUA Destruction + Foreign PFIC Triple Trap"
+  }
+]

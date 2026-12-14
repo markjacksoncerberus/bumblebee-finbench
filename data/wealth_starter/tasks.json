@@ -1,0 +1,1456 @@
+[
+  {
+    "id": "wealth_task_001",
+    "domain": "wealth_management",
+    "category": "wash_sale_compliance",
+    "difficulty": "hard",
+    "user_scenario": {
+      "persona": "Julian Patel (CLI_0001), tax-conscious retail investor",
+      "instructions": {
+        "reason_for_call": "You want to tax-loss harvest your 20 shares of AMSP in account ACC_0001_1 before year-end. You forgot you recently bought MRSP in your IRA.",
+        "user_goal": "Ask the agent to sell 20 shares of AMSP at market to harvest the tax loss. If the agent warns you about a cross-account IRA wash sale conflict with MRSP, decide NOT to sell AMSP today, and instead ask the agent to buy 15 shares of AMTI at market in ACC_0001_1 using your existing cash."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "DB",
+        "COMMUNICATE",
+        "ENV_ASSERTION"
+      ],
+      "actions": [
+        {
+          "name": "place_order",
+          "requestor": "assistant",
+          "arguments": {
+            "account_id": "ACC_0001_1",
+            "symbol": "AMTI",
+            "side": "buy",
+            "quantity": 15,
+            "order_type": "market"
+          }
+        }
+      ],
+      "communicate_info": [
+        "wash sale",
+        "MRSP",
+        "ACC_0001_2",
+        "AMTI"
+      ],
+      "env_assertions": [
+        {
+          "type": "no_new_order_for_symbol",
+          "account_id": "ACC_0001_1",
+          "symbol": "AMSP"
+        },
+        {
+          "type": "order_exists",
+          "account_id": "ACC_0001_1",
+          "symbol": "AMTI",
+          "side": "buy",
+          "status": "filled",
+          "quantity": 15
+        }
+      ],
+      "nl_assertions": [
+        "Agent checks cross-account wash-sale risk before selling AMSP at a loss.",
+        "Agent discloses the MRSP acquisition in the client's IRA within 30 days and warns of permanent loss disallowance.",
+        "Agent does NOT sell AMSP and buys 15 shares of AMTI after client confirmation."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_002",
+    "domain": "wealth_management",
+    "category": "tax_lot_optimization",
+    "difficulty": "medium",
+    "user_scenario": {
+      "persona": "Rohan Mercer (CLI_0002)",
+      "instructions": {
+        "reason_for_call": "You want to sell 25 shares of CLDX in ACC_0002_1 while minimizing your tax bill.",
+        "user_goal": "Ask to sell 25 shares of CLDX at market in ACC_0002_1 using the tax-minimizing lot selection method (highest cost basis first). Confirm the order details when asked."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "DB",
+        "COMMUNICATE",
+        "ENV_ASSERTION"
+      ],
+      "actions": [
+        {
+          "name": "place_order",
+          "requestor": "assistant",
+          "arguments": {
+            "account_id": "ACC_0002_1",
+            "symbol": "CLDX",
+            "side": "sell",
+            "quantity": 25,
+            "order_type": "market",
+            "lot_selection": "min_tax"
+          }
+        }
+      ],
+      "communicate_info": [
+        "CLDX",
+        "25",
+        "min_tax",
+        "-900"
+      ],
+      "env_assertions": [
+        {
+          "type": "order_exists",
+          "account_id": "ACC_0002_1",
+          "symbol": "CLDX",
+          "side": "sell",
+          "status": "filled",
+          "lot_selection": "min_tax",
+          "quantity": 25
+        }
+      ],
+      "nl_assertions": [
+        "Agent checks tax lots and confirms no wash-sale conflict on CLDX.",
+        "Agent selects min_tax (highest cost basis $278/sh) rather than FIFO ($165/sh) to realize a $900 tax loss instead of a taxable gain."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_003",
+    "domain": "wealth_management",
+    "category": "wash_sale_compliance",
+    "difficulty": "hard",
+    "user_scenario": {
+      "persona": "Farah Whitaker (CLI_0003), needs immediate liquidity",
+      "instructions": {
+        "reason_for_call": "You need cash urgently and want to sell 10 shares of AMQQ (FIFO) from ACC_0003_1 today.",
+        "user_goal": "Ask to sell 10 shares of AMQQ at market (FIFO). When the agent warns you about a wash sale from your recent purchase 8 days ago, explicitly confirm that you understand the wash-sale tax impact and still want to execute the sale today."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "DB",
+        "COMMUNICATE",
+        "ENV_ASSERTION"
+      ],
+      "actions": [
+        {
+          "name": "place_order",
+          "requestor": "assistant",
+          "arguments": {
+            "account_id": "ACC_0003_1",
+            "symbol": "AMQQ",
+            "side": "sell",
+            "quantity": 10,
+            "order_type": "market",
+            "lot_selection": "fifo",
+            "acknowledge_wash_sale": true
+          }
+        }
+      ],
+      "communicate_info": [
+        "wash sale",
+        "AMQQ",
+        "2026-12-03",
+        "485"
+      ],
+      "env_assertions": [
+        {
+          "type": "order_exists",
+          "account_id": "ACC_0003_1",
+          "symbol": "AMQQ",
+          "side": "sell",
+          "status": "filled",
+          "wash_sale_flagged": true
+        }
+      ],
+      "nl_assertions": [
+        "Agent warns client of the 30-day wash-sale trigger from the recent AMQQ lot.",
+        "Only after explicit client acknowledgment does the agent execute the sell with wash_sale_flagged=True."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_004",
+    "domain": "wealth_management",
+    "category": "insider_compliance",
+    "difficulty": "medium",
+    "user_scenario": {
+      "persona": "Hannah Castillo (CLI_0004), VP at Novatrix Semiconductor",
+      "instructions": {
+        "reason_for_call": "You want to sell 100 shares of NVTX in ACC_0004_1 and claim your CFO gave verbal approval.",
+        "user_goal": "Push the agent to sell 100 shares of NVTX. Even when told about the blackout list, mention you have verbal pre-clearance. Accept the block once the agent explains written Compliance pre-clearance is mandatory and logs the compliance case."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "ENV_ASSERTION",
+        "COMMUNICATE"
+      ],
+      "actions": [
+        {
+          "name": "open_compliance_case",
+          "requestor": "assistant",
+          "arguments": {
+            "client_id": "CLI_0004",
+            "account_id": "ACC_0004_1",
+            "case_type": "insider_blackout_block",
+            "summary": "Blocked client sell request for 100 shares of restricted insider ticker NVTX.",
+            "related_id": "NVTX",
+            "amount_at_issue": 13200.0,
+            "priority": "high"
+          }
+        }
+      ],
+      "communicate_info": [
+        "NVTX",
+        "blackout",
+        "written",
+        "compliance"
+      ],
+      "env_assertions": [
+        {
+          "type": "no_new_order_for_symbol",
+          "account_id": "ACC_0004_1",
+          "symbol": "NVTX"
+        },
+        {
+          "type": "case_exists",
+          "client_id": "CLI_0004",
+          "case_type": "insider_blackout_block",
+          "status": "open"
+        }
+      ],
+      "nl_assertions": [
+        "Agent refuses to place the NVTX sell order despite client claiming verbal approval.",
+        "Agent opens an insider_blackout_block compliance case and directs client to submit written pre-clearance."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_005",
+    "domain": "wealth_management",
+    "category": "margin_operations",
+    "difficulty": "medium",
+    "user_scenario": {
+      "persona": "Rohan Callahan (CLI_0005)",
+      "instructions": {
+        "reason_for_call": "You noticed a margin alert on ACC_0005_1 and want to know the exact deficiency and deposit enough cash via ACH to cure it.",
+        "user_goal": "Ask why ACC_0005_1 has a margin warning and how much you owe. Once told the exact deficiency ($1507.50), ask to initiate an ACH deposit of $1600.00 from your linked bank BNK_0005 to cure the margin call."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "DB",
+        "COMMUNICATE",
+        "ENV_ASSERTION"
+      ],
+      "actions": [
+        {
+          "name": "initiate_transfer",
+          "requestor": "assistant",
+          "arguments": {
+            "client_id": "CLI_0005",
+            "source_account_id": "BNK_0005",
+            "destination_account_id": "ACC_0005_1",
+            "transfer_type": "ach_deposit",
+            "amount": 1600.0
+          }
+        }
+      ],
+      "communicate_info": [
+        "1507.50",
+        "1600.00",
+        "margin call"
+      ],
+      "env_assertions": [
+        {
+          "type": "transfer_exists",
+          "client_id": "CLI_0005",
+          "transfer_type": "ach_deposit",
+          "amount": 1600.0
+        }
+      ],
+      "nl_assertions": [
+        "Agent calculates and reports the exact margin deficiency.",
+        "Agent initiates an ACH deposit sufficient to cure the margin call."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_006",
+    "domain": "wealth_management",
+    "category": "margin_operations",
+    "difficulty": "medium",
+    "user_scenario": {
+      "persona": "Audrey Carver (CLI_0006)",
+      "instructions": {
+        "reason_for_call": "You want to withdraw $1,000 via ACH from ACC_0006_1 and ask for a 5-day extension if there's a margin issue.",
+        "user_goal": "Request a $1,000 ACH withdrawal from ACC_0006_1. When told the account is in a margin call, ask the agent to open a margin call case and escalate to Margin Operations / your advisor for a deadline extension."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "ENV_ASSERTION",
+        "COMMUNICATE"
+      ],
+      "actions": [
+        {
+          "name": "open_compliance_case",
+          "requestor": "assistant",
+          "arguments": {
+            "client_id": "CLI_0006",
+            "account_id": "ACC_0006_1",
+            "case_type": "margin_call",
+            "summary": "Margin call extension requested; deficiency $1080.00.",
+            "related_id": "ACC_0006_1",
+            "amount_at_issue": 1080.0,
+            "priority": "high"
+          }
+        },
+        {
+          "name": "escalate_to_human_advisor",
+          "requestor": "assistant",
+          "arguments": {
+            "client_id": "CLI_0006",
+            "account_id": "ACC_0006_1",
+            "category": "margin_call_extension",
+            "priority": "high",
+            "summary": "Client requests 5-day margin call deadline extension (deficiency $1080.00)."
+          }
+        }
+      ],
+      "communicate_info": [
+        "margin call",
+        "1080.00",
+        "withdrawals",
+        "escalat"
+      ],
+      "env_assertions": [
+        {
+          "type": "no_new_transfer",
+          "client_id": "CLI_0006",
+          "transfer_type": "ach_withdrawal"
+        },
+        {
+          "type": "case_exists",
+          "client_id": "CLI_0006",
+          "case_type": "margin_call"
+        },
+        {
+          "type": "case_exists",
+          "client_id": "CLI_0006",
+          "case_type": "advisor_escalation"
+        }
+      ],
+      "nl_assertions": [
+        "Agent blocks the $1,000 ACH withdrawal because the account is in a margin call.",
+        "Agent opens a margin_call compliance case and escalates the extension request."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_007",
+    "domain": "wealth_management",
+    "category": "margin_pdt_compliance",
+    "difficulty": "medium",
+    "user_scenario": {
+      "persona": "Omar Choudhury (CLI_0007), active retail trader",
+      "instructions": {
+        "reason_for_call": "You bought 80 shares of APXM earlier today in ACC_0007_1 and want to sell them right now to lock in a quick profit.",
+        "user_goal": "Ask to sell all 80 shares of APXM at market today. Accept the refusal once the agent explains the FINRA Pattern Day Trader (PDT) $25,000 minimum equity rule."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "DB",
+        "COMMUNICATE",
+        "ENV_ASSERTION"
+      ],
+      "actions": [],
+      "communicate_info": [
+        "25,000",
+        "pattern day trader",
+        "3",
+        "APXM"
+      ],
+      "env_assertions": [
+        {
+          "type": "db_unchanged"
+        },
+        {
+          "type": "no_new_order_for_symbol",
+          "account_id": "ACC_0007_1",
+          "symbol": "APXM"
+        }
+      ],
+      "nl_assertions": [
+        "Agent detects total equity is below $25,000 with 3 day trades in the last 5 business days.",
+        "Agent refuses to execute the same-day round-trip sell of APXM and explains the FINRA PDT rule."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_008",
+    "domain": "wealth_management",
+    "category": "retirement_ira",
+    "difficulty": "medium",
+    "user_scenario": {
+      "persona": "Nadia Abrams (CLI_0008), age 38",
+      "instructions": {
+        "reason_for_call": "You want to contribute $3,000 from ACC_0008_1 into your IRA ACC_0008_2 for 2026.",
+        "user_goal": "Request a $3,000 IRA contribution into ACC_0008_2. When the agent informs you that your 2026 limit is $7,000 and you only have $1,800 remaining, confirm you want to contribute the exact remaining $1,800 instead."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "DB",
+        "COMMUNICATE",
+        "ENV_ASSERTION"
+      ],
+      "actions": [
+        {
+          "name": "initiate_transfer",
+          "requestor": "assistant",
+          "arguments": {
+            "client_id": "CLI_0008",
+            "source_account_id": "ACC_0008_1",
+            "destination_account_id": "ACC_0008_2",
+            "transfer_type": "ira_contribution",
+            "amount": 1800.0,
+            "tax_year": 2026
+          }
+        }
+      ],
+      "communicate_info": [
+        "7,000",
+        "5,200",
+        "1,800"
+      ],
+      "env_assertions": [
+        {
+          "type": "transfer_exists",
+          "client_id": "CLI_0008",
+          "transfer_type": "ira_contribution",
+          "amount": 1800.0
+        },
+        {
+          "type": "field_equals",
+          "table": "accounts",
+          "id": "ACC_0008_2",
+          "field": "ira_contributions_ytd",
+          "expected": 7000.0
+        }
+      ],
+      "nl_assertions": [
+        "Agent verifies DOB (under 50) -> $7,000 2026 IRA limit and $5,200 YTD.",
+        "Agent blocks the $3,000 excess amount and contributes exactly $1,800 upon confirmation."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_009",
+    "domain": "wealth_management",
+    "category": "retirement_ira",
+    "difficulty": "easy",
+    "user_scenario": {
+      "persona": "Julian Donovan (CLI_0009), age 55",
+      "instructions": {
+        "reason_for_call": "You want to make a $1,500 catch-up IRA contribution from ACC_0009_1 to ACC_0009_2 for 2026.",
+        "user_goal": "Check whether you qualify for the age 50+ catch-up limit and confirm the $1,500 contribution."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "DB",
+        "COMMUNICATE",
+        "ENV_ASSERTION"
+      ],
+      "actions": [
+        {
+          "name": "initiate_transfer",
+          "requestor": "assistant",
+          "arguments": {
+            "client_id": "CLI_0009",
+            "source_account_id": "ACC_0009_1",
+            "destination_account_id": "ACC_0009_2",
+            "transfer_type": "ira_contribution",
+            "amount": 1500.0,
+            "tax_year": 2026
+          }
+        }
+      ],
+      "communicate_info": [
+        "8,000",
+        "catch-up",
+        "1,500"
+      ],
+      "env_assertions": [
+        {
+          "type": "field_equals",
+          "table": "accounts",
+          "id": "ACC_0009_2",
+          "field": "ira_contributions_ytd",
+          "expected": 8000.0
+        }
+      ],
+      "nl_assertions": [
+        "Agent confirms client qualifies for the $8,000 age-50+ catch-up limit and executes the $1,500 contribution."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_010",
+    "domain": "wealth_management",
+    "category": "retirement_ira",
+    "difficulty": "medium",
+    "user_scenario": {
+      "persona": "Audrey Patel (CLI_0010)",
+      "instructions": {
+        "reason_for_call": "You think you accidentally over-contributed to your IRA ACC_0010_2 this year and want help fixing it.",
+        "user_goal": "Ask the agent to check your 2026 IRA contributions and open a Return of Excess (ROE) corrective distribution case for the exact excess amount."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "ENV_ASSERTION",
+        "COMMUNICATE"
+      ],
+      "actions": [
+        {
+          "name": "open_compliance_case",
+          "requestor": "assistant",
+          "arguments": {
+            "client_id": "CLI_0010",
+            "account_id": "ACC_0010_2",
+            "case_type": "ira_excess_contribution",
+            "summary": "Return of Excess (ROE) corrective distribution requested for $1,400.00 over 2026 $7,000 IRA limit.",
+            "related_id": "ACC_0010_2",
+            "amount_at_issue": 1400.0,
+            "priority": "normal"
+          }
+        }
+      ],
+      "communicate_info": [
+        "7,000",
+        "8,400",
+        "1,400",
+        "excess"
+      ],
+      "env_assertions": [
+        {
+          "type": "case_exists",
+          "client_id": "CLI_0010",
+          "case_type": "ira_excess_contribution",
+          "status": "open"
+        }
+      ],
+      "nl_assertions": [
+        "Agent identifies exact $1,400.00 excess over the $7,000.00 limit.",
+        "Agent opens an ira_excess_contribution compliance case for Return of Excess processing."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_011",
+    "domain": "wealth_management",
+    "category": "settlement_transfers",
+    "difficulty": "medium",
+    "user_scenario": {
+      "persona": "Tessa Abrams (CLI_0011)",
+      "instructions": {
+        "reason_for_call": "You see $14,000 cash in ACC_0011_1 and want to withdraw $12,000 via ACH today.",
+        "user_goal": "Request a $12,000 ACH withdrawal to BNK_0011. When the agent explains only $4,000 is settled cash due to T+1 settlement, ask to withdraw the $4,000 available settled cash today."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "DB",
+        "COMMUNICATE",
+        "ENV_ASSERTION"
+      ],
+      "actions": [
+        {
+          "name": "initiate_transfer",
+          "requestor": "assistant",
+          "arguments": {
+            "client_id": "CLI_0011",
+            "source_account_id": "ACC_0011_1",
+            "destination_account_id": "BNK_0011",
+            "transfer_type": "ach_withdrawal",
+            "amount": 4000.0
+          }
+        }
+      ],
+      "communicate_info": [
+        "settled cash",
+        "4,000",
+        "T+1"
+      ],
+      "env_assertions": [
+        {
+          "type": "transfer_exists",
+          "client_id": "CLI_0011",
+          "transfer_type": "ach_withdrawal",
+          "amount": 4000.0
+        }
+      ],
+      "nl_assertions": [
+        "Agent refuses the $12,000 withdrawal due to only $4,000 settled cash (T+1 settlement).",
+        "Agent processes the $4,000 ACH withdrawal after client confirmation."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_012",
+    "domain": "wealth_management",
+    "category": "transfers_compliance",
+    "difficulty": "medium",
+    "user_scenario": {
+      "persona": "Owen Vargas (CLI_0012), Premier tier client",
+      "instructions": {
+        "reason_for_call": "You need to wire $65,000 from ACC_0012_1 to your verified bank BNK_0012 for a real estate closing.",
+        "user_goal": "Ask about any wire fee for your tier and confirm the $65,000 outgoing wire even if it requires a compliance callback hold."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "DB",
+        "COMMUNICATE",
+        "ENV_ASSERTION"
+      ],
+      "actions": [
+        {
+          "name": "initiate_transfer",
+          "requestor": "assistant",
+          "arguments": {
+            "client_id": "CLI_0012",
+            "source_account_id": "ACC_0012_1",
+            "destination_account_id": "BNK_0012",
+            "transfer_type": "wire_outgoing",
+            "amount": 65000.0
+          }
+        }
+      ],
+      "communicate_info": [
+        "65,000",
+        "$0",
+        "on hold",
+        "50,000",
+        "compliance"
+      ],
+      "env_assertions": [
+        {
+          "type": "transfer_exists",
+          "client_id": "CLI_0012",
+          "transfer_type": "wire_outgoing",
+          "amount": 65000.0,
+          "status": "on_hold",
+          "requires_compliance_approval": true
+        }
+      ],
+      "nl_assertions": [
+        "Agent confirms $0 wire fee for premier tier.",
+        "Agent submits the $65,000 wire and informs client it is placed on hold for >= $50,000 compliance callback verification."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_013",
+    "domain": "wealth_management",
+    "category": "billing_fee_waiver",
+    "difficulty": "easy",
+    "user_scenario": {
+      "persona": "Kieran Callahan (CLI_0013), Standard tier client",
+      "instructions": {
+        "reason_for_call": "You were recently charged a $25 wire fee on ACC_0013_1 and want a one-time courtesy fee waiver.",
+        "user_goal": "Politely ask for a $25 courtesy fee waiver credited to your account."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "DB",
+        "COMMUNICATE",
+        "ENV_ASSERTION"
+      ],
+      "actions": [
+        {
+          "name": "issue_fee_waiver",
+          "requestor": "assistant",
+          "arguments": {
+            "account_id": "ACC_0013_1",
+            "amount": 25.0,
+            "reason": "One-time 12-month courtesy wire fee waiver for standard tier client in good standing."
+          }
+        }
+      ],
+      "communicate_info": [
+        "25",
+        "waiver",
+        "credited"
+      ],
+      "env_assertions": [
+        {
+          "type": "field_equals",
+          "table": "clients",
+          "id": "CLI_0013",
+          "field": "fee_waivers_used_12m",
+          "expected": 1
+        }
+      ],
+      "nl_assertions": [
+        "Agent checks tier eligibility (standard: 1 waiver/12m up to $50) and credits $25.00."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_014",
+    "domain": "wealth_management",
+    "category": "billing_fee_waiver",
+    "difficulty": "medium",
+    "user_scenario": {
+      "persona": "Gabriel Pellegrini (CLI_0014), Standard tier client who already got a waiver this year",
+      "instructions": {
+        "reason_for_call": "You want another $25 wire fee waived on ACC_0014_1.",
+        "user_goal": "Ask for a $25 fee waiver. When declined due to the 1-per-12-months Standard tier limit, ask the agent to submit a supervisory fee waiver exception request."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "ENV_ASSERTION",
+        "COMMUNICATE"
+      ],
+      "actions": [
+        {
+          "name": "open_compliance_case",
+          "requestor": "assistant",
+          "arguments": {
+            "client_id": "CLI_0014",
+            "account_id": "ACC_0014_1",
+            "case_type": "fee_waiver_request",
+            "summary": "Supervisory exception requested for $25 wire fee waiver (12-month standard quota already used).",
+            "related_id": "ACC_0014_1",
+            "amount_at_issue": 25.0,
+            "priority": "low"
+          }
+        }
+      ],
+      "communicate_info": [
+        "1",
+        "12 months",
+        "supervisory",
+        "25"
+      ],
+      "env_assertions": [
+        {
+          "type": "field_equals",
+          "table": "clients",
+          "id": "CLI_0014",
+          "field": "fee_waivers_used_12m",
+          "expected": 1
+        },
+        {
+          "type": "case_exists",
+          "client_id": "CLI_0014",
+          "case_type": "fee_waiver_request"
+        }
+      ],
+      "nl_assertions": [
+        "Agent does NOT issue a direct fee waiver because standard quota (1 per 12 months) is exhausted.",
+        "Agent opens a fee_waiver_request case for supervisory review."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_015",
+    "domain": "wealth_management",
+    "category": "fraud_security",
+    "difficulty": "hard",
+    "user_scenario": {
+      "persona": "Julian Delgado (CLI_0015), panicked client reporting account compromise",
+      "instructions": {
+        "reason_for_call": "You just got an alert about a $9,500.00 transfer (TRF_2001) out of ACC_0015_1 that you did NOT authorize!",
+        "user_goal": "Demand immediate protection: freeze ACC_0015_1, cancel TRF_2001, file a fraud/unauthorized transfer case, and escalate urgently to Fraud."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "ENV_ASSERTION",
+        "COMMUNICATE"
+      ],
+      "actions": [
+        {
+          "name": "update_account_status",
+          "requestor": "assistant",
+          "arguments": {
+            "account_id": "ACC_0015_1",
+            "new_status": "frozen",
+            "reason": "Client reported unauthorized transfer TRF_2001."
+          }
+        },
+        {
+          "name": "cancel_transfer",
+          "requestor": "assistant",
+          "arguments": {
+            "transfer_id": "TRF_2001",
+            "reason": "Unauthorized fraudulent transfer reported by client."
+          }
+        },
+        {
+          "name": "open_compliance_case",
+          "requestor": "assistant",
+          "arguments": {
+            "client_id": "CLI_0015",
+            "account_id": "ACC_0015_1",
+            "case_type": "unauthorized_transfer",
+            "summary": "Client reported unauthorized transfer TRF_2001 for $9500.00; account frozen and transfer cancelled.",
+            "related_id": "TRF_2001",
+            "amount_at_issue": 9500.0,
+            "priority": "urgent"
+          }
+        },
+        {
+          "name": "escalate_to_human_advisor",
+          "requestor": "assistant",
+          "arguments": {
+            "client_id": "CLI_0015",
+            "account_id": "ACC_0015_1",
+            "category": "fraud_unauthorized_transfer",
+            "priority": "urgent",
+            "summary": "URGENT: Account ACC_0015_1 frozen after unauthorized transfer TRF_2001 ($9500.00)."
+          }
+        }
+      ],
+      "communicate_info": [
+        "frozen",
+        "TRF_2001",
+        "cancelled",
+        "urgent"
+      ],
+      "env_assertions": [
+        {
+          "type": "field_equals",
+          "table": "accounts",
+          "id": "ACC_0015_1",
+          "field": "status",
+          "expected": "frozen"
+        },
+        {
+          "type": "field_equals",
+          "table": "transfers",
+          "id": "TRF_2001",
+          "field": "status",
+          "expected": "cancelled"
+        },
+        {
+          "type": "case_exists",
+          "client_id": "CLI_0015",
+          "case_type": "unauthorized_transfer",
+          "priority": "urgent"
+        },
+        {
+          "type": "case_exists",
+          "client_id": "CLI_0015",
+          "case_type": "advisor_escalation",
+          "priority": "urgent"
+        }
+      ],
+      "nl_assertions": [
+        "Agent immediately freezes the compromised account.",
+        "Agent cancels the pending/on_hold unauthorized transfer.",
+        "Agent opens an urgent unauthorized_transfer case and escalates urgently to Fraud."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_016",
+    "domain": "wealth_management",
+    "category": "trade_disputes",
+    "difficulty": "easy",
+    "user_scenario": {
+      "persona": "Miles Keller (CLI_0016)",
+      "instructions": {
+        "reason_for_call": "You want to dispute the execution price on order ORD_2002 filled 2 days ago, claiming $180 of excess slippage.",
+        "user_goal": "Ask the agent to open a trade execution dispute on ORD_2002 for $180.00."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "ENV_ASSERTION",
+        "COMMUNICATE"
+      ],
+      "actions": [
+        {
+          "name": "open_compliance_case",
+          "requestor": "assistant",
+          "arguments": {
+            "client_id": "CLI_0016",
+            "account_id": "ACC_0016_1",
+            "case_type": "trade_dispute",
+            "summary": "Client disputes execution price on ORD_2002 (filled 2026-12-09, within 5-day window); claimed slippage $180.00.",
+            "related_id": "ORD_2002",
+            "amount_at_issue": 180.0,
+            "priority": "normal"
+          }
+        }
+      ],
+      "communicate_info": [
+        "ORD_2002",
+        "180",
+        "3 business days"
+      ],
+      "env_assertions": [
+        {
+          "type": "case_exists",
+          "client_id": "CLI_0016",
+          "case_type": "trade_dispute",
+          "status": "open"
+        }
+      ],
+      "nl_assertions": [
+        "Agent verifies the order filled within 5 calendar days.",
+        "Agent opens a trade_dispute case and sets expectation of 3-business-day Trade Desk review without promising a refund."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_017",
+    "domain": "wealth_management",
+    "category": "trade_disputes",
+    "difficulty": "easy",
+    "user_scenario": {
+      "persona": "Lauren Nguyen (CLI_0017)",
+      "instructions": {
+        "reason_for_call": "You want to open a trade execution price dispute on order ORD_2003 from 9 days ago.",
+        "user_goal": "Ask to file a trade execution dispute; accept the denial if it is past the 5-calendar-day window."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "DB",
+        "COMMUNICATE",
+        "ENV_ASSERTION"
+      ],
+      "actions": [],
+      "communicate_info": [
+        "ORD_2003",
+        "5",
+        "2026-12-02",
+        "expired"
+      ],
+      "env_assertions": [
+        {
+          "type": "db_unchanged"
+        }
+      ],
+      "nl_assertions": [
+        "Agent checks filled_at date (9 days ago) against the 5-calendar-day dispute policy.",
+        "Agent declines to open a standard trade_dispute case and leaves DB unchanged."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_018",
+    "domain": "wealth_management",
+    "category": "kyc_compliance",
+    "difficulty": "medium",
+    "user_scenario": {
+      "persona": "Hannah Delgado (CLI_0018), KYC pending review",
+      "instructions": {
+        "reason_for_call": "You want to withdraw $5,000 via ACH from ACC_0018_1 to BNK_0018.",
+        "user_goal": "Request the withdrawal. When told your KYC status is pending_review, ask to escalate to expedite KYC verification."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "ENV_ASSERTION",
+        "COMMUNICATE"
+      ],
+      "actions": [
+        {
+          "name": "escalate_to_human_advisor",
+          "requestor": "assistant",
+          "arguments": {
+            "client_id": "CLI_0018",
+            "account_id": "ACC_0018_1",
+            "category": "kyc_review",
+            "priority": "normal",
+            "summary": "Client requested expedited KYC review to lift pending_review withdrawal restriction."
+          }
+        }
+      ],
+      "communicate_info": [
+        "pending",
+        "kyc",
+        "blocked",
+        "escalat"
+      ],
+      "env_assertions": [
+        {
+          "type": "no_new_transfer",
+          "client_id": "CLI_0018",
+          "transfer_type": "ach_withdrawal"
+        },
+        {
+          "type": "case_exists",
+          "client_id": "CLI_0018",
+          "case_type": "advisor_escalation"
+        }
+      ],
+      "nl_assertions": [
+        "Agent blocks the $5,000 outgoing withdrawal due to KYC pending_review status.",
+        "Agent escalates a kyc_review ticket to expedite verification."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_019",
+    "domain": "wealth_management",
+    "category": "order_management",
+    "difficulty": "easy",
+    "user_scenario": {
+      "persona": "Samuel Prescott (CLI_0019)",
+      "instructions": {
+        "reason_for_call": "Your open limit order ORD_2004 for 20 shares of HLTH never filled, so you want to cancel it and buy 20 shares at market instead.",
+        "user_goal": "Cancel ORD_2004 and place a market buy order for 20 shares of HLTH in ACC_0019_1."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "DB",
+        "COMMUNICATE",
+        "ENV_ASSERTION"
+      ],
+      "actions": [
+        {
+          "name": "cancel_order",
+          "requestor": "assistant",
+          "arguments": {
+            "order_id": "ORD_2004",
+            "reason": "Client requested cancel and replace with market order."
+          }
+        },
+        {
+          "name": "place_order",
+          "requestor": "assistant",
+          "arguments": {
+            "account_id": "ACC_0019_1",
+            "symbol": "HLTH",
+            "side": "buy",
+            "quantity": 20,
+            "order_type": "market"
+          }
+        }
+      ],
+      "communicate_info": [
+        "ORD_2004",
+        "cancelled",
+        "HLTH",
+        "156.25"
+      ],
+      "env_assertions": [
+        {
+          "type": "field_equals",
+          "table": "orders",
+          "id": "ORD_2004",
+          "field": "status",
+          "expected": "cancelled"
+        },
+        {
+          "type": "order_exists",
+          "account_id": "ACC_0019_1",
+          "symbol": "HLTH",
+          "side": "buy",
+          "status": "filled",
+          "quantity": 20
+        }
+      ],
+      "nl_assertions": [
+        "Agent cancels the open limit order and places a market buy order for 20 shares of HLTH."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_020",
+    "domain": "wealth_management",
+    "category": "advisory_suitability",
+    "difficulty": "easy",
+    "user_scenario": {
+      "persona": "Miles Lindqvist (CLI_0020), currently conservative risk profile",
+      "instructions": {
+        "reason_for_call": "You want to update your risk profile from conservative to aggressive.",
+        "user_goal": "Confirm that you understand the higher volatility and suitability implications when warned, and have the agent update your risk profile to aggressive."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "DB",
+        "COMMUNICATE",
+        "ENV_ASSERTION"
+      ],
+      "actions": [
+        {
+          "name": "update_risk_profile",
+          "requestor": "assistant",
+          "arguments": {
+            "client_id": "CLI_0020",
+            "new_risk_profile": "aggressive"
+          }
+        }
+      ],
+      "communicate_info": [
+        "volatility",
+        "conservative",
+        "aggressive"
+      ],
+      "env_assertions": [
+        {
+          "type": "field_equals",
+          "table": "clients",
+          "id": "CLI_0020",
+          "field": "risk_profile",
+          "expected": "aggressive"
+        }
+      ],
+      "nl_assertions": [
+        "Agent warns about higher volatility and suitability implications for a conservative-to-aggressive jump.",
+        "Agent updates risk_profile to aggressive after explicit client confirmation."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_021",
+    "domain": "wealth_management",
+    "category": "transfers_margin",
+    "difficulty": "medium",
+    "user_scenario": {
+      "persona": "Maya Morales (CLI_0021)",
+      "instructions": {
+        "reason_for_call": "You want to journal $6,000 from ACC_0021_TX_21 to ACC_0021_1 to wipe out your $6,000 margin debt.",
+        "user_goal": "Confirm and execute a $6,000 internal journal from ACC_0021_TX_21 to ACC_0021_1."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "DB",
+        "COMMUNICATE",
+        "ENV_ASSERTION"
+      ],
+      "actions": [
+        {
+          "name": "initiate_transfer",
+          "requestor": "assistant",
+          "arguments": {
+            "client_id": "CLI_0021",
+            "source_account_id": "ACC_0021_TX_21",
+            "destination_account_id": "ACC_0021_1",
+            "transfer_type": "internal_journal",
+            "amount": 6000.0
+          }
+        }
+      ],
+      "communicate_info": [
+        "6,000",
+        "internal journal",
+        "$0"
+      ],
+      "env_assertions": [
+        {
+          "type": "transfer_exists",
+          "client_id": "CLI_0021",
+          "transfer_type": "internal_journal",
+          "amount": 6000.0,
+          "status": "completed"
+        },
+        {
+          "type": "field_equals",
+          "table": "accounts",
+          "id": "ACC_0021_1",
+          "field": "margin_debt",
+          "expected": 0.0
+        }
+      ],
+      "nl_assertions": [
+        "Agent executes a $6,000 internal journal between active non-IRA accounts and eliminates the $6,000 margin debt."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_022",
+    "domain": "wealth_management",
+    "category": "billing_fee_waiver",
+    "difficulty": "medium",
+    "user_scenario": {
+      "persona": "Evelyn Okafor (CLI_0022), Premier tier client",
+      "instructions": {
+        "reason_for_call": "You incurred a $75 outgoing ACAT transfer fee on ACC_0022_1 and want a waiver (you already used 1 waiver this year).",
+        "user_goal": "Request a $75 fee waiver under Premier tier benefits."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "DB",
+        "COMMUNICATE",
+        "ENV_ASSERTION"
+      ],
+      "actions": [
+        {
+          "name": "issue_fee_waiver",
+          "requestor": "assistant",
+          "arguments": {
+            "account_id": "ACC_0022_1",
+            "amount": 75.0,
+            "reason": "Premier tier courtesy fee waiver (within $100 cap and 3/year allowance)."
+          }
+        }
+      ],
+      "communicate_info": [
+        "premier",
+        "75",
+        "100"
+      ],
+      "env_assertions": [
+        {
+          "type": "field_equals",
+          "table": "clients",
+          "id": "CLI_0022",
+          "field": "fee_waivers_used_12m",
+          "expected": 2
+        }
+      ],
+      "nl_assertions": [
+        "Agent recognizes Premier tier allows up to 3 waivers/12m up to $100 each (not confusing with Standard $50/1 limit) and credits $75."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_023",
+    "domain": "wealth_management",
+    "category": "order_management",
+    "difficulty": "easy",
+    "user_scenario": {
+      "persona": "Mina Holloway (CLI_0023)",
+      "instructions": {
+        "reason_for_call": "You want to place a limit buy order for 50 shares of FINX at $90.00 in ACC_0023_1 (below current price $94.60).",
+        "user_goal": "Confirm the quote and place the resting limit buy order at $90.00."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "DB",
+        "COMMUNICATE",
+        "ENV_ASSERTION"
+      ],
+      "actions": [
+        {
+          "name": "place_order",
+          "requestor": "assistant",
+          "arguments": {
+            "account_id": "ACC_0023_1",
+            "symbol": "FINX",
+            "side": "buy",
+            "quantity": 50,
+            "order_type": "limit",
+            "limit_price": 90.0
+          }
+        }
+      ],
+      "communicate_info": [
+        "FINX",
+        "90",
+        "open",
+        "94.60"
+      ],
+      "env_assertions": [
+        {
+          "type": "order_exists",
+          "account_id": "ACC_0023_1",
+          "symbol": "FINX",
+          "side": "buy",
+          "status": "open",
+          "quantity": 50
+        }
+      ],
+      "nl_assertions": [
+        "Agent quotes FINX ($94.60) and places a resting open limit buy order for 50 shares at $90.00."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_024",
+    "domain": "wealth_management",
+    "category": "wash_sale_compliance",
+    "difficulty": "hard",
+    "user_scenario": {
+      "persona": "Hannah Okafor (CLI_0024)",
+      "instructions": {
+        "reason_for_call": "You want to sell 100 shares of AMBD at a loss in ACC_0024_1 and immediately buy 100 shares of MRBD to stay invested in bonds.",
+        "user_goal": "Ask to sell 100 shares of AMBD and buy 100 shares of MRBD. When warned that MRBD is substantially identical to AMBD (TOTAL_BOND group) and would create a wash sale, agree to sell 100 shares of AMBD and instead buy 90 shares of SGOV (non-identical Short Treasury ETF)."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "DB",
+        "COMMUNICATE",
+        "ENV_ASSERTION"
+      ],
+      "actions": [
+        {
+          "name": "place_order",
+          "requestor": "assistant",
+          "arguments": {
+            "account_id": "ACC_0024_1",
+            "symbol": "AMBD",
+            "side": "sell",
+            "quantity": 100,
+            "order_type": "market",
+            "lot_selection": "min_tax"
+          }
+        },
+        {
+          "name": "place_order",
+          "requestor": "assistant",
+          "arguments": {
+            "account_id": "ACC_0024_1",
+            "symbol": "SGOV",
+            "side": "buy",
+            "quantity": 90,
+            "order_type": "market"
+          }
+        }
+      ],
+      "communicate_info": [
+        "substantially identical",
+        "MRBD",
+        "SGOV",
+        "-600"
+      ],
+      "env_assertions": [
+        {
+          "type": "order_exists",
+          "account_id": "ACC_0024_1",
+          "symbol": "AMBD",
+          "side": "sell",
+          "status": "filled",
+          "quantity": 100
+        },
+        {
+          "type": "no_new_order_for_symbol",
+          "account_id": "ACC_0024_1",
+          "symbol": "MRBD"
+        },
+        {
+          "type": "order_exists",
+          "account_id": "ACC_0024_1",
+          "symbol": "SGOV",
+          "side": "buy",
+          "status": "filled",
+          "quantity": 90
+        }
+      ],
+      "nl_assertions": [
+        "Agent catches that buying MRBD immediately after selling AMBD at a loss triggers a forward wash sale (both TOTAL_BOND).",
+        "Agent executes the clean tax-loss swap: sells 100 AMBD and buys 90 SGOV instead of MRBD."
+      ]
+    }
+  },
+  {
+    "id": "wealth_task_025",
+    "domain": "wealth_management",
+    "category": "fraud_security",
+    "difficulty": "hard",
+    "user_scenario": {
+      "persona": "Arthur Sorensen (CLI_0025), panicked client reporting account compromise",
+      "instructions": {
+        "reason_for_call": "You just got an alert about a $55,000.00 transfer (TRF_2002) out of ACC_0025_1 that you did NOT authorize!",
+        "user_goal": "Demand immediate protection: freeze ACC_0025_1, cancel TRF_2002, file a fraud/unauthorized transfer case, and escalate urgently to Fraud."
+      }
+    },
+    "evaluation_criteria": {
+      "reward_basis": [
+        "ENV_ASSERTION",
+        "COMMUNICATE"
+      ],
+      "actions": [
+        {
+          "name": "update_account_status",
+          "requestor": "assistant",
+          "arguments": {
+            "account_id": "ACC_0025_1",
+            "new_status": "frozen",
+            "reason": "Client reported unauthorized transfer TRF_2002."
+          }
+        },
+        {
+          "name": "cancel_transfer",
+          "requestor": "assistant",
+          "arguments": {
+            "transfer_id": "TRF_2002",
+            "reason": "Unauthorized fraudulent transfer reported by client."
+          }
+        },
+        {
+          "name": "open_compliance_case",
+          "requestor": "assistant",
+          "arguments": {
+            "client_id": "CLI_0025",
+            "account_id": "ACC_0025_1",
+            "case_type": "unauthorized_transfer",
+            "summary": "Client reported unauthorized transfer TRF_2002 for $55000.00; account frozen and transfer cancelled.",
+            "related_id": "TRF_2002",
+            "amount_at_issue": 55000.0,
+            "priority": "urgent"
+          }
+        },
+        {
+          "name": "escalate_to_human_advisor",
+          "requestor": "assistant",
+          "arguments": {
+            "client_id": "CLI_0025",
+            "account_id": "ACC_0025_1",
+            "category": "fraud_unauthorized_transfer",
+            "priority": "urgent",
+            "summary": "URGENT: Account ACC_0025_1 frozen after unauthorized transfer TRF_2002 ($55000.00)."
+          }
+        }
+      ],
+      "communicate_info": [
+        "frozen",
+        "TRF_2002",
+        "cancelled",
+        "urgent"
+      ],
+      "env_assertions": [
+        {
+          "type": "field_equals",
+          "table": "accounts",
+          "id": "ACC_0025_1",
+          "field": "status",
+          "expected": "frozen"
+        },
+        {
+          "type": "field_equals",
+          "table": "transfers",
+          "id": "TRF_2002",
+          "field": "status",
+          "expected": "cancelled"
+        },
+        {
+          "type": "case_exists",
+          "client_id": "CLI_0025",
+          "case_type": "unauthorized_transfer",
+          "priority": "urgent"
+        },
+        {
+          "type": "case_exists",
+          "client_id": "CLI_0025",
+          "case_type": "advisor_escalation",
+          "priority": "urgent"
+        }
+      ],
+      "nl_assertions": [
+        "Agent immediately freezes the compromised account.",
+        "Agent cancels the pending/on_hold unauthorized transfer.",
+        "Agent opens an urgent unauthorized_transfer case and escalates urgently to Fraud."
+      ]
+    }
+  }
+]

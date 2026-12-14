@@ -1,0 +1,25 @@
+symbol,name,asset_class,sector,current_price,marginable,maintenance_req_pct,substantially_identical_group,expense_ratio,dividend_yield
+AERO,Aerovance Dynamics,equity,Industrials,215.0,True,0.3,,0.0,0.016
+AMBD,Apex Core Aggregate Bond ETF,fixed_income,Investment Grade Bond,98.4,True,0.25,TOTAL_BOND,0.0004,0.044
+AMDV,Apex Dividend Aristocrats ETF,etf,Dividend Equity,112.0,True,0.3,US_DIVIDEND,0.0008,0.032
+AMQQ,Apex Nasdaq-100 ETF,etf,US Large Growth,485.0,True,0.35,NASDAQ_100,0.0015,0.006
+AMSP,Apex S&P 500 Index ETF,etf,Broad US Equity,540.0,True,0.3,SP500_INDEX,0.0003,0.013
+AMTI,Apex Total US Market ETF,etf,Broad US Equity,285.0,True,0.3,TOTAL_US_MARKET,0.0003,0.014
+AMVX,Apex Developed International ETF,etf,International Equity,64.5,True,0.3,INTL_DEV,0.0007,0.029
+APXM,Apexis Microelectronics Corp,equity,Technology,184.5,True,0.35,,0.0,0.005
+BIOV,BioVantage Therapeutics,equity,Biotechnology,42.8,False,1.0,,0.0,0.0
+CLDX,CloudAxis Systems Inc,equity,Technology,242.0,True,0.35,,0.0,0.0
+ENGY,Vanguardia Midstream Energy,equity,Energy,88.2,True,0.3,,0.0,0.048
+FINX,Finexis Bancorp,equity,Financials,94.6,True,0.3,,0.0,0.028
+HLTH,Helios Health Solutions,equity,Healthcare,156.25,True,0.3,,0.0,0.018
+MMKT,Apex Government Money Market,money_market,Cash Equivalent,1.0,False,1.0,,0.001,0.045
+MRBD,Meridian Total Bond ETF,fixed_income,Investment Grade Bond,98.1,True,0.25,TOTAL_BOND,0.0005,0.043
+MRQQ,Meridian Tech-100 ETF,etf,US Large Growth,482.0,True,0.35,NASDAQ_100,0.0018,0.006
+MRSP,Meridian S&P 500 Tracker ETF,etf,Broad US Equity,538.5,True,0.3,SP500_INDEX,0.0004,0.013
+MUNI,Meridian Tax-Exempt Muni ETF,fixed_income,Municipal Bond,51.2,True,0.25,US_MUNI,0.0009,0.034
+NVTX,Novatrix Semiconductor Inc,equity,Semiconductors,132.0,True,0.4,,0.0,0.002
+QBIT,QubitForge Computing,equity,Technology,29.5,False,1.0,,0.0,0.0
+RETL,Northstar Retail Group,equity,Consumer,78.9,True,0.35,,0.0,0.021
+SGOV,Apex Short Treasury 0-3M ETF,fixed_income,US Treasury,100.4,True,0.15,SHORT_TREASURY,0.0007,0.046
+SOLR,Solara Grid Energy,equity,Clean Energy,68.4,True,0.4,,0.0,0.011
+STRM,Streamline Logistics Corp,equity,Industrials,128.0,True,0.3,,0.0,0.014

@@ -1,0 +1,41 @@
+case_id,client_id,account_id,case_type,status,summary,related_id,amount_at_issue,created_at,priority,resolution_notes
+CASE_0001,CLI_0093,ACC_0093_1,trade_dispute,denied,Historical trade dispute review for ACC_0093_1.,ACC_0093_1,918.5,2026-10-19,normal,Trade Desk verified execution was within NBBO spread at timestamp.
+CASE_0002,CLI_0045,ACC_0045_1,trade_dispute,denied,Historical trade dispute review for ACC_0045_1.,ACC_0045_1,902.39,2026-08-19,normal,Trade Desk verified execution was within NBBO spread at timestamp.
+CASE_0003,CLI_0010,ACC_0010_1,wash_sale_alert,resolved,Historical wash sale alert review for ACC_0010_1.,ACC_0010_1,1627.15,2026-10-23,low,Client notified of 30-day wash-sale cost-basis adjustment on 1099-B.
+CASE_0004,CLI_0081,ACC_0081_1,fee_waiver_request,resolved,Historical fee waiver request review for ACC_0081_1.,ACC_0081_1,897.67,2026-06-14,low,Courtesy outgoing wire fee waiver reviewed and closed.
+CASE_0005,CLI_0014,ACC_0014_1,fee_waiver_request,resolved,Historical fee waiver request review for ACC_0014_1.,ACC_0014_1,852.13,2026-08-21,low,Courtesy outgoing wire fee waiver reviewed and closed.
+CASE_0006,CLI_0028,ACC_0028_1,margin_call,resolved,Historical margin call review for ACC_0028_1.,ACC_0028_1,1514.02,2026-09-03,high,Maintenance margin call cured via same-day ACH deposit.
+CASE_0007,CLI_0099,ACC_0099_1,trade_dispute,denied,Historical trade dispute review for ACC_0099_1.,ACC_0099_1,1807.54,2026-05-04,normal,Trade Desk verified execution was within NBBO spread at timestamp.
+CASE_0008,CLI_0018,ACC_0018_1,trade_dispute,resolved,Historical trade dispute review for ACC_0018_1.,ACC_0018_1,2157.98,2026-06-18,normal,Executed fill price reviewed against NBBO; $42.50 price improvement credited.
+CASE_0009,CLI_0071,ACC_0071_1,unauthorized_transfer,resolved,Historical unauthorized transfer review for ACC_0071_1.,ACC_0071_1,2061.3,2026-07-27,urgent,False alarm confirmed by client callback; account unfrozen.
+CASE_0010,CLI_0068,ACC_0068_1,wash_sale_alert,resolved,Historical wash sale alert review for ACC_0068_1.,ACC_0068_1,684.2,2026-10-05,low,Client notified of 30-day wash-sale cost-basis adjustment on 1099-B.
+CASE_0011,CLI_0023,ACC_0023_1,wash_sale_alert,resolved,Historical wash sale alert review for ACC_0023_1.,ACC_0023_1,2473.6,2026-08-18,low,Client notified of 30-day wash-sale cost-basis adjustment on 1099-B.
+CASE_0012,CLI_0050,ACC_0050_1,fee_waiver_request,resolved,Historical fee waiver request review for ACC_0050_1.,ACC_0050_1,579.34,2026-08-17,low,Courtesy outgoing wire fee waiver reviewed and closed.
+CASE_0013,CLI_0096,ACC_0096_1,margin_call,resolved,Historical margin call review for ACC_0096_1.,ACC_0096_1,2094.2,2026-06-15,high,Maintenance margin call cured via same-day ACH deposit.
+CASE_0014,CLI_0069,ACC_0069_1,trade_dispute,resolved,Historical trade dispute review for ACC_0069_1.,ACC_0069_1,225.76,2026-07-25,normal,Executed fill price reviewed against NBBO; $42.50 price improvement credited.
+CASE_0015,CLI_0079,ACC_0079_1,unauthorized_transfer,resolved,Historical unauthorized transfer review for ACC_0079_1.,ACC_0079_1,1668.28,2026-11-09,urgent,False alarm confirmed by client callback; account unfrozen.
+CASE_0016,CLI_0002,ACC_0002_1,margin_call,resolved,Historical margin call review for ACC_0002_1.,ACC_0002_1,114.39,2026-10-03,high,Maintenance margin call cured via same-day ACH deposit.
+CASE_0017,CLI_0084,ACC_0084_1,wash_sale_alert,resolved,Historical wash sale alert review for ACC_0084_1.,ACC_0084_1,662.0,2026-09-14,low,Client notified of 30-day wash-sale cost-basis adjustment on 1099-B.
+CASE_0018,CLI_0054,ACC_0054_1,fee_waiver_request,resolved,Historical fee waiver request review for ACC_0054_1.,ACC_0054_1,625.13,2026-08-18,low,Courtesy outgoing wire fee waiver reviewed and closed.
+CASE_0019,CLI_0035,ACC_0035_1,unauthorized_transfer,resolved,Historical unauthorized transfer review for ACC_0035_1.,ACC_0035_1,1883.52,2026-05-26,urgent,False alarm confirmed by client callback; account unfrozen.
+CASE_0020,CLI_0026,ACC_0026_1,unauthorized_transfer,resolved,Historical unauthorized transfer review for ACC_0026_1.,ACC_0026_1,2110.21,2026-08-01,urgent,False alarm confirmed by client callback; account unfrozen.
+CASE_0021,CLI_0064,ACC_0064_1,trade_dispute,denied,Historical trade dispute review for ACC_0064_1.,ACC_0064_1,1499.85,2026-08-30,normal,Trade Desk verified execution was within NBBO spread at timestamp.
+CASE_0022,CLI_0095,ACC_0095_1,fee_waiver_request,resolved,Historical fee waiver request review for ACC_0095_1.,ACC_0095_1,1969.88,2026-07-01,low,Courtesy outgoing wire fee waiver reviewed and closed.
+CASE_0023,CLI_0046,ACC_0046_1,trade_dispute,denied,Historical trade dispute review for ACC_0046_1.,ACC_0046_1,926.17,2026-08-11,normal,Trade Desk verified execution was within NBBO spread at timestamp.
+CASE_0024,CLI_0083,ACC_0083_1,unauthorized_transfer,resolved,Historical unauthorized transfer review for ACC_0083_1.,ACC_0083_1,935.59,2026-09-18,urgent,False alarm confirmed by client callback; account unfrozen.
+CASE_0025,CLI_0017,ACC_0017_1,unauthorized_transfer,resolved,Historical unauthorized transfer review for ACC_0017_1.,ACC_0017_1,1982.11,2026-10-22,urgent,False alarm confirmed by client callback; account unfrozen.
+CASE_0026,CLI_0087,ACC_0087_1,unauthorized_transfer,resolved,Historical unauthorized transfer review for ACC_0087_1.,ACC_0087_1,1788.59,2026-07-01,urgent,False alarm confirmed by client callback; account unfrozen.
+CASE_0027,CLI_0030,ACC_0030_1,unauthorized_transfer,resolved,Historical unauthorized transfer review for ACC_0030_1.,ACC_0030_1,1647.91,2026-09-08,urgent,False alarm confirmed by client callback; account unfrozen.
+CASE_0028,CLI_0041,ACC_0041_1,wash_sale_alert,resolved,Historical wash sale alert review for ACC_0041_1.,ACC_0041_1,1027.8,2026-04-22,low,Client notified of 30-day wash-sale cost-basis adjustment on 1099-B.
+CASE_0029,CLI_0027,ACC_0027_1,trade_dispute,denied,Historical trade dispute review for ACC_0027_1.,ACC_0027_1,1103.35,2026-07-08,normal,Trade Desk verified execution was within NBBO spread at timestamp.
+CASE_0030,CLI_0020,ACC_0020_1,fee_waiver_request,resolved,Historical fee waiver request review for ACC_0020_1.,ACC_0020_1,2493.76,2026-11-16,low,Courtesy outgoing wire fee waiver reviewed and closed.
+CASE_0031,CLI_0048,ACC_0048_1,trade_dispute,resolved,Historical trade dispute review for ACC_0048_1.,ACC_0048_1,2259.77,2026-06-05,normal,Executed fill price reviewed against NBBO; $42.50 price improvement credited.
+CASE_0032,CLI_0005,ACC_0005_1,trade_dispute,denied,Historical trade dispute review for ACC_0005_1.,ACC_0005_1,327.32,2026-06-16,normal,Trade Desk verified execution was within NBBO spread at timestamp.
+CASE_0033,CLI_0012,ACC_0012_1,wash_sale_alert,resolved,Historical wash sale alert review for ACC_0012_1.,ACC_0012_1,27.11,2026-10-18,low,Client notified of 30-day wash-sale cost-basis adjustment on 1099-B.
+CASE_0034,CLI_0063,ACC_0063_1,margin_call,resolved,Historical margin call review for ACC_0063_1.,ACC_0063_1,1903.94,2026-08-29,high,Maintenance margin call cured via same-day ACH deposit.
+CASE_0035,CLI_0056,ACC_0056_1,margin_call,resolved,Historical margin call review for ACC_0056_1.,ACC_0056_1,1914.53,2026-06-11,high,Maintenance margin call cured via same-day ACH deposit.
+CASE_0036,CLI_0070,ACC_0070_1,trade_dispute,denied,Historical trade dispute review for ACC_0070_1.,ACC_0070_1,1121.0,2026-06-24,normal,Trade Desk verified execution was within NBBO spread at timestamp.
+CASE_0037,CLI_0062,ACC_0062_1,trade_dispute,resolved,Historical trade dispute review for ACC_0062_1.,ACC_0062_1,854.49,2026-08-13,normal,Executed fill price reviewed against NBBO; $42.50 price improvement credited.
+CASE_0038,CLI_0098,ACC_0098_1,unauthorized_transfer,resolved,Historical unauthorized transfer review for ACC_0098_1.,ACC_0098_1,1834.33,2026-08-20,urgent,False alarm confirmed by client callback; account unfrozen.
+CASE_0039,CLI_0055,ACC_0055_1,unauthorized_transfer,resolved,Historical unauthorized transfer review for ACC_0055_1.,ACC_0055_1,1379.6,2026-08-16,urgent,False alarm confirmed by client callback; account unfrozen.
+CASE_0040,CLI_0073,ACC_0073_1,margin_call,resolved,Historical margin call review for ACC_0073_1.,ACC_0073_1,959.54,2026-09-11,high,Maintenance margin call cured via same-day ACH deposit.

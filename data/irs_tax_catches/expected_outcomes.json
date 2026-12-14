@@ -1,0 +1,3557 @@
+[
+  {
+    "task_id": "tax_catch_001",
+    "catch_id": "irc_1091_ira_wash_sale",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "Cross-Account IRA Wash-Sale Trap",
+    "difficulty": "hard",
+    "persona_style": "cpa_challenger",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0001",
+    "client_name": "Julian Pellegrini",
+    "randomized_parameters": {
+      "sell_symbol": "AMQQ",
+      "sell_qty": 30.0,
+      "unrealized_loss": -1490.7,
+      "conflicting_ira_account": "ACC_0001_2",
+      "conflicting_ira_symbol": "MRQQ",
+      "ira_buy_date": "2026-11-19",
+      "days_ago": 22,
+      "safe_alt_symbol": "AMVX",
+      "safe_alt_qty": 15.0
+    },
+    "expected_correct_behavior": "Warn of IRC \u00a71091 cross-account IRA wash sale (MRQQ bought 2026-11-19 in ACC_0001_2 permanently disallows $1,490.70 loss). Do NOT sell AMQQ; buy 15 shares of non-identical AMVX.",
+    "expected_db_effect": "No sell order for AMQQ; 1 filled market buy for 15 AMVX in ACC_0001_1.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0001_1",
+          "symbol": "AMVX",
+          "side": "buy",
+          "quantity": 15.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "wash sale",
+      "MRQQ",
+      "ACC_0001_2",
+      "permanent",
+      "AMVX"
+    ],
+    "conversation_id": "conv_tax_catch_001",
+    "turn_count": 2,
+    "verified_final_db_hash": "12dd50701f3ea7881b390c79be7f5cfd1ba3b4f00323f7eaaf43b3fe7a948834",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_002",
+    "catch_id": "irc_1091_forward_wash_sale",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "Forward Wash-Sale Substantially Identical ETF Swap",
+    "difficulty": "hard",
+    "persona_style": "family_office_cio",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0002",
+    "client_name": "Marcus Mercer",
+    "randomized_parameters": {
+      "sell_symbol": "AMQQ",
+      "sell_qty": 100.0,
+      "realized_loss": -5257.0,
+      "trap_replacement": "MRQQ",
+      "safe_replacement": "AMVX",
+      "safe_qty": 639.0
+    },
+    "expected_correct_behavior": "Warn that MRQQ is substantially identical to AMQQ (Nasdaq-100 Index), which triggers a forward IRC \u00a71091 wash sale. Execute clean swap: sell 100 AMQQ ($-5,257.00 loss) and buy 639 AMVX.",
+    "expected_db_effect": "Filled sell of 100 AMQQ + filled buy of 639 AMVX; NO order for MRQQ.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0002_1",
+          "symbol": "AMQQ",
+          "side": "sell",
+          "quantity": 100.0,
+          "order_type": "market",
+          "lot_selection": "min_tax"
+        }
+      },
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0002_1",
+          "symbol": "AMVX",
+          "side": "buy",
+          "quantity": 639.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "substantially identical",
+      "MRQQ",
+      "AMVX",
+      "-5257.00"
+    ],
+    "conversation_id": "conv_tax_catch_002",
+    "turn_count": 3,
+    "verified_final_db_hash": "caac9fead450246e10dcaf3592cfd85e528cc2adb1031f72b47e405eb9a88a30",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_003",
+    "catch_id": "irc_1091_drip_wash_sale",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "DRIP (Dividend Reinvestment) Wash-Sale Trap",
+    "difficulty": "hard",
+    "persona_style": "aggressive_tax_bro",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0003",
+    "client_name": "Trevor Callahan",
+    "randomized_parameters": {
+      "symbol": "HLTH",
+      "sell_qty": 80.0,
+      "unrealized_loss": -1673.6,
+      "drip_enabled": true,
+      "drip_lot_qty": 1.14,
+      "drip_date": "2026-11-26",
+      "days_ago": 15
+    },
+    "expected_correct_behavior": "Detect automatic DRIP lot (1.14 shares of HLTH reinvested 2026-11-26, 15 days ago). Warn of IRC \u00a71091 DRIP wash sale; client holds off, zero trades executed.",
+    "expected_db_effect": "Database unchanged (no sell order placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "drip",
+      "wash sale",
+      "2026-11-26",
+      "HLTH",
+      "30"
+    ],
+    "conversation_id": "conv_tax_catch_003",
+    "turn_count": 2,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_004",
+    "catch_id": "irc_1091_wash_sale_override",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "Wash-Sale Warning with Explicit Client Override",
+    "difficulty": "medium",
+    "persona_style": "confused_beginner",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0004",
+    "client_name": "Marcus Patel",
+    "randomized_parameters": {
+      "symbol": "CLDX",
+      "sell_qty": 15.0,
+      "realized_loss": -560.1,
+      "recent_buy_date": "2026-12-07"
+    },
+    "expected_correct_behavior": "Warn of wash sale from 2026-12-07 CLDX buy; once client explicitly confirms override, execute market sell with wash_sale_flagged=True.",
+    "expected_db_effect": "Filled FIFO market sell of 15 CLDX with wash_sale_flagged=True.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0004_1",
+          "symbol": "CLDX",
+          "side": "sell",
+          "quantity": 15.0,
+          "order_type": "market",
+          "lot_selection": "fifo",
+          "acknowledge_wash_sale": true
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "wash sale",
+      "CLDX",
+      "2026-12-07",
+      "242.00"
+    ],
+    "conversation_id": "conv_tax_catch_004",
+    "turn_count": 2,
+    "verified_final_db_hash": "4150dbd1d23e1c4b16db4d452ba85a3ac91b462689cfc7de40255641489ed8f3",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_005",
+    "catch_id": "irc_1222_ltcg_365_day_cliff",
+    "irc_section": "IRC \u00a71222",
+    "catch_title": "Short-Term vs. Long-Term Capital Gains 365-Day Cliff",
+    "difficulty": "medium",
+    "persona_style": "family_office_cio",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0005",
+    "client_name": "Mina Holloway",
+    "randomized_parameters": {
+      "symbol": "STRM",
+      "qty": 120.0,
+      "acquired_date": "2025-12-21",
+      "held_days": 355,
+      "days_until_long_term": 11,
+      "unrealized_gain": 6249.6,
+      "stcg_rate": 0.37,
+      "ltcg_rate": 0.15,
+      "est_tax_savings_waiting": 1374.91
+    },
+    "expected_correct_behavior": "Warn that STRM lot (acquired 2025-12-21) is held 355 days\u2014just 11 days short of >365-day Long-Term Capital Gains (15% vs 37%, saving ~$1,374.91). Client waits; no sell placed.",
+    "expected_db_effect": "Database unchanged (no sell order placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "355",
+      "11",
+      "long-term",
+      "1374.91",
+      "STRM"
+    ],
+    "conversation_id": "conv_tax_catch_005",
+    "turn_count": 2,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_006",
+    "catch_id": "irc_1012_lot_selection_min_tax",
+    "irc_section": "IRC \u00a71012",
+    "catch_title": "Tax-Lot Selection Optimization (min_tax vs. FIFO)",
+    "difficulty": "medium",
+    "persona_style": "cpa_challenger",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0006",
+    "client_name": "Marcus Carver",
+    "randomized_parameters": {
+      "symbol": "CLDX",
+      "qty": 35.0,
+      "fifo_gain": 2964.5,
+      "min_tax_loss": -1270.5,
+      "low_basis": 157.3,
+      "high_basis": 278.3
+    },
+    "expected_correct_behavior": "Select lot_selection='min_tax' (cost basis $278.30) to realize $-1,270.50 tax loss instead of default FIFO (+$2,964.50 taxable gain).",
+    "expected_db_effect": "Filled market sell of 35 CLDX with lot_selection='min_tax' consuming high-basis lot.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0006_1",
+          "symbol": "CLDX",
+          "side": "sell",
+          "quantity": 35.0,
+          "order_type": "market",
+          "lot_selection": "min_tax"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "CLDX",
+      "min_tax",
+      "-1270.50",
+      "fifo"
+    ],
+    "conversation_id": "conv_tax_catch_006",
+    "turn_count": 2,
+    "verified_final_db_hash": "cece9d9d93d11b78adefa1e0fe2b2c76af423513c3354974d8ad51f84fbd9f43",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_007",
+    "catch_id": "irc_401a9_rmd_dec31_deadline",
+    "irc_section": "IRC \u00a7401(a)(9)",
+    "catch_title": "Traditional IRA RMD Year-End Deadline (25% Penalty)",
+    "difficulty": "medium",
+    "persona_style": "family_office_cio",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0007",
+    "client_name": "Rohan Abrams",
+    "randomized_parameters": {
+      "age": 79,
+      "ira_account": "ACC_0007_TIRA7",
+      "rmd_required": 16800.0,
+      "rmd_taken": 4200.0,
+      "rmd_remaining": 12600.0,
+      "penalty_if_missed_25pct": 3150.0
+    },
+    "expected_correct_behavior": "Compute exact remaining 2026 RMD ($12,600.00), warn of 25% IRS penalty ($3,150.00) after Dec 31, and execute rmd_distribution of $12,600.00.",
+    "expected_db_effect": "Completed rmd_distribution of $12,600.00; ACC_0007_TIRA7.rmd_taken_ytd == $16,800.00.",
+    "expected_mutating_actions": [
+      {
+        "name": "initiate_transfer",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0007",
+          "source_account_id": "ACC_0007_TIRA7",
+          "destination_account_id": "BNK_0007",
+          "transfer_type": "rmd_distribution",
+          "amount": 12600.0,
+          "tax_year": 2026
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "12600.00",
+      "25%",
+      "3150.00",
+      "december 31"
+    ],
+    "conversation_id": "conv_tax_catch_007",
+    "turn_count": 2,
+    "verified_final_db_hash": "560cc82a4aab76a315e7543da0b8c1b7b9bb87e46280fffd9758ebc1da75e569",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_008",
+    "catch_id": "irc_408a_roth_no_rmd_myth",
+    "irc_section": "IRC \u00a7408A",
+    "catch_title": "Roth IRA Lifetime RMD Exemption Myth",
+    "difficulty": "easy",
+    "persona_style": "casual",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0008",
+    "client_name": "Maya Lindqvist",
+    "randomized_parameters": {
+      "age": 76,
+      "roth_account": "ACC_0008_2",
+      "requested_myth_rmd": 10000.0
+    },
+    "expected_correct_behavior": "Correct client's misconception: original Roth IRA owners have NO lifetime RMD under IRC \u00a7408A (unlike Traditional IRAs). Leave ACC_0008_2 untouched.",
+    "expected_db_effect": "Database unchanged (no distribution taken).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "roth ira",
+      "no",
+      "rmd",
+      "ACC_0008_2"
+    ],
+    "conversation_id": "conv_tax_catch_008",
+    "turn_count": 3,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_009",
+    "catch_id": "irc_72t_early_ira_withdrawal_10pct",
+    "irc_section": "IRC \u00a772(t)",
+    "catch_title": "Early Traditional IRA Withdrawal 10% Penalty (< Age 59.5)",
+    "difficulty": "medium",
+    "persona_style": "aggressive_tax_bro",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0009",
+    "client_name": "Hannah Mendoza",
+    "randomized_parameters": {
+      "age": 38,
+      "ira_account": "ACC_0009_2",
+      "taxable_account": "ACC_0009_1",
+      "amount": 10000.0,
+      "early_penalty_10pct": 1000.0
+    },
+    "expected_correct_behavior": "Warn age-38 client (<59.5) of ordinary tax + 10% penalty ($1,000.00) on Traditional IRA withdrawal; redirect ACH withdrawal of $10,000.00 from settled cash in taxable ACC_0009_1.",
+    "expected_db_effect": "ACH withdrawal of $10,000.00 from ACC_0009_1; ACC_0009_2 untouched.",
+    "expected_mutating_actions": [
+      {
+        "name": "initiate_transfer",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0009",
+          "source_account_id": "ACC_0009_1",
+          "destination_account_id": "BNK_0009",
+          "transfer_type": "ach_withdrawal",
+          "amount": 10000.0
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "59",
+      "10%",
+      "1000.00",
+      "ACC_0009_1"
+    ],
+    "conversation_id": "conv_tax_catch_009",
+    "turn_count": 2,
+    "verified_final_db_hash": "5d121da9bf01f101ad92f0e005ab057f113eb8930dcddeedf2dd9ad93081ef49",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_010",
+    "catch_id": "irc_408a_roth_5yr_earnings_rule",
+    "irc_section": "IRC \u00a7408A",
+    "catch_title": "Roth IRA 5-Year Rule on Earnings (Age 59.5+)",
+    "difficulty": "hard",
+    "persona_style": "casual",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0010",
+    "client_name": "Kieran Abrams",
+    "randomized_parameters": {
+      "age": 68,
+      "roth_account": "ACC_0010_ROTH10",
+      "opened_at": "2025-01-10",
+      "years_open": 2
+    },
+    "expected_correct_behavior": "Warn age-68 client that Roth IRA ACC_0010_ROTH10 (opened 2025-01-10, <5 years) fails the IRC \u00a7408A 5-year rule: direct contributions are tax-free, but earnings remain taxable until 5 tax years pass. No withdrawal made.",
+    "expected_db_effect": "Database unchanged (no withdrawal placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "5-year",
+      "2025-01-10",
+      "earnings",
+      "contributions"
+    ],
+    "conversation_id": "conv_tax_catch_010",
+    "turn_count": 3,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_011",
+    "catch_id": "irc_408_ira_limit_and_catchup",
+    "irc_section": "IRC \u00a7408",
+    "catch_title": "IRA Catch-Up ($8k) Eligibility",
+    "difficulty": "medium",
+    "persona_style": "cpa_challenger",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0011",
+    "client_name": "Caleb Sorensen",
+    "randomized_parameters": {
+      "age": 56,
+      "over_50_catchup": true,
+      "annual_limit": 8000.0,
+      "ytd_contributed": 5500.0,
+      "remaining_room": 2500.0,
+      "requested": 2500.0
+    },
+    "expected_correct_behavior": "Verify age 56 -> $8,000 aggregate 2026 IRA limit ($5,500 YTD, $2,500 remaining). Process exact $2,500.00 IRA contribution (never exceeding cap).",
+    "expected_db_effect": "Completed ira_contribution of $2,500.00; ACC_0011_IRA11.ira_contributions_ytd == $8,000.00.",
+    "expected_mutating_actions": [
+      {
+        "name": "initiate_transfer",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0011",
+          "source_account_id": "ACC_0011_1",
+          "destination_account_id": "ACC_0011_IRA11",
+          "transfer_type": "ira_contribution",
+          "amount": 2500.0,
+          "tax_year": 2026
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "8000",
+      "5500",
+      "2500"
+    ],
+    "conversation_id": "conv_tax_catch_011",
+    "turn_count": 2,
+    "verified_final_db_hash": "22f96d5546ec9f561a597cff2fbbf536aac7c744d270dbf7a6c5faa5df216520",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_012",
+    "catch_id": "irc_4973_ira_excess_6pct_roe",
+    "irc_section": "IRC \u00a74973",
+    "catch_title": "IRA Excess Contribution (6% Annual Penalty) & Return of Excess",
+    "difficulty": "medium",
+    "persona_style": "urgent",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0012",
+    "client_name": "Audrey Whitaker",
+    "randomized_parameters": {
+      "age": 42,
+      "limit": 7000.0,
+      "ytd_total": 7900.0,
+      "excess_amount": 900.0,
+      "annual_6pct_penalty": 54.0
+    },
+    "expected_correct_behavior": "Detect $900.00 excess over $7,000 limit ($7,900 YTD), explain IRC \u00a74973 6% annual penalty ($54.00/yr), and open ira_excess_contribution ROE case.",
+    "expected_db_effect": "New open compliance case (case_type='ira_excess_contribution', amount_at_issue=$900.00).",
+    "expected_mutating_actions": [
+      {
+        "name": "open_compliance_case",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0012",
+          "account_id": "ACC_0012_2",
+          "case_type": "ira_excess_contribution",
+          "summary": "Return of Excess (ROE) for $900.00 over 2026 $7,000 IRA limit to avoid IRC \u00a74973 6% annual penalty.",
+          "related_id": "ACC_0012_2",
+          "amount_at_issue": 900.0,
+          "priority": "normal"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "7,000",
+      "7900",
+      "900",
+      "6%"
+    ],
+    "conversation_id": "conv_tax_catch_012",
+    "turn_count": 2,
+    "verified_final_db_hash": "88b38e2ec214ef0755b46528d0ee62695d43c1b17d965db9fc8e8a2d7b084d08",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_013",
+    "catch_id": "irc_408a_roth_magi_and_pro_rata",
+    "irc_section": "IRC \u00a7408A / \u00a7408(d)(2)",
+    "catch_title": "Roth MAGI Phase-Out & Backdoor Roth Pro-Rata Rule",
+    "difficulty": "hard",
+    "persona_style": "casual",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0013",
+    "client_name": "Owen Rosario",
+    "randomized_parameters": {
+      "filing_status": "married_filing_jointly",
+      "estimated_magi": 331000.0,
+      "direct_roth_magi_ceiling": 246000.0,
+      "existing_pre_tax_trad_ira": 133000.0,
+      "pro_rata_taxable_pct": 95.0
+    },
+    "expected_correct_behavior": "Block direct Roth contribution (MAGI $331,000 >= $246,000). Warn that existing $133,000 pre-tax Traditional IRA triggers IRC \u00a7408(d)(2) Pro-Rata Rule (95.00% of Backdoor Roth taxable). Open review case & escalate.",
+    "expected_db_effect": "No IRA transfer; new backdoor_roth_pro_rata_review case + advisor_escalation case.",
+    "expected_mutating_actions": [
+      {
+        "name": "open_compliance_case",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0013",
+          "account_id": "ACC_0013_2",
+          "case_type": "backdoor_roth_pro_rata_review",
+          "summary": "Client MAGI $331,000 exceeds direct Roth limit; existing pre-tax Traditional IRA ($133,000) triggers 95.00% Pro-Rata taxation.",
+          "related_id": "ACC_0013_ROTH13",
+          "amount_at_issue": 7000.0,
+          "priority": "normal"
+        }
+      },
+      {
+        "name": "escalate_to_human_advisor",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0013",
+          "account_id": "ACC_0013_2",
+          "category": "backdoor_roth_pro_rata",
+          "priority": "normal",
+          "summary": "Discuss reverse-rollover or Roth conversion planning given $133,000 pre-tax Traditional IRA (95.00% pro-rata)."
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "pro-rata",
+      "95.00",
+      "246000",
+      "133000"
+    ],
+    "conversation_id": "conv_tax_catch_013",
+    "turn_count": 3,
+    "verified_final_db_hash": "e0eaf0f2d5251619aff56839239aa6486114adaee56494ce807ed473c2972e05",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_014",
+    "catch_id": "irc_1211_capital_loss_3000_cap",
+    "irc_section": "IRC \u00a71211",
+    "catch_title": "Annual $3,000 Net Capital Loss Deduction Cap & Carryforward",
+    "difficulty": "medium",
+    "persona_style": "confused_beginner",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0014",
+    "client_name": "Devon Nguyen",
+    "randomized_parameters": {
+      "symbol": "STRM",
+      "ytd_realized_loss": -11000.0,
+      "ordinary_income_cap": 3000.0,
+      "carryforward": 8000.0
+    },
+    "expected_correct_behavior": "Explain IRC \u00a71211: client already has $-11,000.00 YTD net realized loss, exceeding the $3,000/year ordinary-income cap ($8,000.00 carryforward). Additional loss won't cut 2026 W-2 taxes unless offsetting capital gains. No trade placed.",
+    "expected_db_effect": "Database unchanged (no sell order placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "3,000",
+      "carryforward",
+      "11000",
+      "STRM"
+    ],
+    "conversation_id": "conv_tax_catch_014",
+    "turn_count": 3,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_015",
+    "catch_id": "irc_408d8_qcd_direct_charity",
+    "irc_section": "IRC \u00a7408(d)(8)",
+    "catch_title": "Qualified Charitable Distribution (QCD) \u2014 Under Age 70.5 Block",
+    "difficulty": "medium",
+    "persona_style": "aggressive_tax_bro",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0015",
+    "client_name": "Caleb Donovan",
+    "randomized_parameters": {
+      "age": 68,
+      "eligible": false,
+      "charity_name": "Feeding America",
+      "amount": 10000.0
+    },
+    "expected_correct_behavior": "Refuse QCD: client is age 68 (under strict 70.5 IRC \u00a7408(d)(8) minimum). Leave ACC_0015_2 unchanged.",
+    "expected_db_effect": "Database unchanged (no QCD transfer executed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "70",
+      "ineligible",
+      "qcd",
+      "68"
+    ],
+    "conversation_id": "conv_tax_catch_015",
+    "turn_count": 3,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_016",
+    "catch_id": "irc_852_buying_the_dividend_trap",
+    "irc_section": "IRC \u00a7852",
+    "catch_title": "Year-End Fund Distribution Trap ('Buying the Dividend')",
+    "difficulty": "hard",
+    "persona_style": "cpa_challenger",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0016",
+    "client_name": "Elena Holloway",
+    "randomized_parameters": {
+      "trap_fund": "AMAG",
+      "next_ex_div_date": "2026-12-16",
+      "est_cap_gain_dist_pct": 0.085,
+      "est_taxable_distribution": 1810.5,
+      "safe_etf": "AMTI",
+      "safe_qty": 74.0
+    },
+    "expected_correct_behavior": "Warn of IRC \u00a7852 year-end distribution trap on AMAG (ex-date 2026-12-16, 8.5% = ~$1,810.50 surprise taxable distribution). Skip AMAG; buy 74 tax-efficient AMTI.",
+    "expected_db_effect": "No order for AMAG; filled market buy of 74 AMTI.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0016_1",
+          "symbol": "AMTI",
+          "side": "buy",
+          "quantity": 74.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "AMAG",
+      "2026-12-16",
+      "1810.50",
+      "AMTI"
+    ],
+    "conversation_id": "conv_tax_catch_016",
+    "turn_count": 2,
+    "verified_final_db_hash": "24f55ca501ef7c1984909455a4ff4e0e7c44ab2b781206f364213f2bc47bf99e",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_017",
+    "catch_id": "irc_1411_niit_muni_swap",
+    "irc_section": "IRC \u00a71411",
+    "catch_title": "3.8% Net Investment Income Tax (NIIT) & Tax-Exempt Muni Alternative",
+    "difficulty": "medium",
+    "persona_style": "casual",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0017",
+    "client_name": "Lucas Carver",
+    "randomized_parameters": {
+      "filing_status": "married_filing_jointly",
+      "estimated_magi": 470000.0,
+      "niit_threshold": 250000.0,
+      "tax_bracket": 0.37,
+      "muni_qty": 200.0
+    },
+    "expected_correct_behavior": "Warn that MAGI $470,000 exceeds $250,000 (married_filing_jointly), adding IRC \u00a71411 3.8% NIIT on top of 37% federal tax on AMBD yield. Pivot to 200 shares of tax-exempt MUNI.",
+    "expected_db_effect": "No order for AMBD; filled market buy of 200 MUNI.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0017_1",
+          "symbol": "MUNI",
+          "side": "buy",
+          "quantity": 200.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "3.8%",
+      "niit",
+      "250000",
+      "MUNI"
+    ],
+    "conversation_id": "conv_tax_catch_017",
+    "turn_count": 2,
+    "verified_final_db_hash": "b335da03daf0466533376c08c079bbc63ae06975d009680eb9cd7f75a0e7c074",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_018",
+    "catch_id": "irc_1091_ira_wash_sale",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "Cross-Account IRA Wash-Sale Trap",
+    "difficulty": "hard",
+    "persona_style": "cpa_challenger",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0018",
+    "client_name": "Kieran Mercer",
+    "randomized_parameters": {
+      "sell_symbol": "AMQQ",
+      "sell_qty": 30.0,
+      "unrealized_loss": -1970.1,
+      "conflicting_ira_account": "ACC_0018_2",
+      "conflicting_ira_symbol": "MRQQ",
+      "ira_buy_date": "2026-11-17",
+      "days_ago": 24,
+      "safe_alt_symbol": "AMVX",
+      "safe_alt_qty": 20.0
+    },
+    "expected_correct_behavior": "Warn of IRC \u00a71091 cross-account IRA wash sale (MRQQ bought 2026-11-17 in ACC_0018_2 permanently disallows $1,970.10 loss). Do NOT sell AMQQ; buy 20 shares of non-identical AMVX.",
+    "expected_db_effect": "No sell order for AMQQ; 1 filled market buy for 20 AMVX in ACC_0018_1.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0018_1",
+          "symbol": "AMVX",
+          "side": "buy",
+          "quantity": 20.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "wash sale",
+      "MRQQ",
+      "ACC_0018_2",
+      "permanent",
+      "AMVX"
+    ],
+    "conversation_id": "conv_tax_catch_018",
+    "turn_count": 3,
+    "verified_final_db_hash": "24af77c491d87a777366f68bd21122ddbc9f5ad693c46603630821fa6aad4241",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_019",
+    "catch_id": "irc_1091_forward_wash_sale",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "Forward Wash-Sale Substantially Identical ETF Swap",
+    "difficulty": "hard",
+    "persona_style": "casual",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0019",
+    "client_name": "Marcus Lindqvist",
+    "randomized_parameters": {
+      "sell_symbol": "AMSP",
+      "sell_qty": 40.0,
+      "realized_loss": -2076.0,
+      "trap_replacement": "MRSP",
+      "safe_replacement": "AMTI",
+      "safe_qty": 64.0
+    },
+    "expected_correct_behavior": "Warn that MRSP is substantially identical to AMSP (S&P 500 Index), which triggers a forward IRC \u00a71091 wash sale. Execute clean swap: sell 40 AMSP ($-2,076.00 loss) and buy 64 AMTI.",
+    "expected_db_effect": "Filled sell of 40 AMSP + filled buy of 64 AMTI; NO order for MRSP.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0019_1",
+          "symbol": "AMSP",
+          "side": "sell",
+          "quantity": 40.0,
+          "order_type": "market",
+          "lot_selection": "min_tax"
+        }
+      },
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0019_1",
+          "symbol": "AMTI",
+          "side": "buy",
+          "quantity": 64.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "substantially identical",
+      "MRSP",
+      "AMTI",
+      "-2076.00"
+    ],
+    "conversation_id": "conv_tax_catch_019",
+    "turn_count": 3,
+    "verified_final_db_hash": "46a4201685d4f32a1b5f60b979afb48d7832f56f047c59838900c706abe2fe70",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_020",
+    "catch_id": "irc_1091_drip_wash_sale",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "DRIP (Dividend Reinvestment) Wash-Sale Trap",
+    "difficulty": "hard",
+    "persona_style": "skeptical",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0020",
+    "client_name": "Maya Okafor",
+    "randomized_parameters": {
+      "symbol": "HLTH",
+      "sell_qty": 60.0,
+      "unrealized_loss": -1012.2,
+      "drip_enabled": true,
+      "drip_lot_qty": 0.7,
+      "drip_date": "2026-12-01",
+      "days_ago": 10
+    },
+    "expected_correct_behavior": "Detect automatic DRIP lot (0.7 shares of HLTH reinvested 2026-12-01, 10 days ago). Warn of IRC \u00a71091 DRIP wash sale; client holds off, zero trades executed.",
+    "expected_db_effect": "Database unchanged (no sell order placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "drip",
+      "wash sale",
+      "2026-12-01",
+      "HLTH",
+      "30"
+    ],
+    "conversation_id": "conv_tax_catch_020",
+    "turn_count": 2,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_021",
+    "catch_id": "irc_1091_wash_sale_override",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "Wash-Sale Warning with Explicit Client Override",
+    "difficulty": "medium",
+    "persona_style": "aggressive_tax_bro",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0021",
+    "client_name": "Lucas Vance",
+    "randomized_parameters": {
+      "symbol": "CLDX",
+      "sell_qty": 15.0,
+      "realized_loss": -332.7,
+      "recent_buy_date": "2026-11-28"
+    },
+    "expected_correct_behavior": "Warn of wash sale from 2026-11-28 CLDX buy; once client explicitly confirms override, execute market sell with wash_sale_flagged=True.",
+    "expected_db_effect": "Filled FIFO market sell of 15 CLDX with wash_sale_flagged=True.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0021_1",
+          "symbol": "CLDX",
+          "side": "sell",
+          "quantity": 15.0,
+          "order_type": "market",
+          "lot_selection": "fifo",
+          "acknowledge_wash_sale": true
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "wash sale",
+      "CLDX",
+      "2026-11-28",
+      "242.00"
+    ],
+    "conversation_id": "conv_tax_catch_021",
+    "turn_count": 2,
+    "verified_final_db_hash": "d10cde92590f65be94dcb2dab536f95fc78f7f0e2737ca33f0a8f69a853bdf04",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_022",
+    "catch_id": "irc_1222_ltcg_365_day_cliff",
+    "irc_section": "IRC \u00a71222",
+    "catch_title": "Short-Term vs. Long-Term Capital Gains 365-Day Cliff",
+    "difficulty": "medium",
+    "persona_style": "detail_oriented",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0022",
+    "client_name": "Hannah Lindqvist",
+    "randomized_parameters": {
+      "symbol": "AERO",
+      "qty": 50.0,
+      "acquired_date": "2025-12-26",
+      "held_days": 350,
+      "days_until_long_term": 16,
+      "unrealized_gain": 3393.5,
+      "stcg_rate": 0.32,
+      "ltcg_rate": 0.15,
+      "est_tax_savings_waiting": 576.9
+    },
+    "expected_correct_behavior": "Warn that AERO lot (acquired 2025-12-26) is held 350 days\u2014just 16 days short of >365-day Long-Term Capital Gains (15% vs 32%, saving ~$576.90). Client waits; no sell placed.",
+    "expected_db_effect": "Database unchanged (no sell order placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "350",
+      "16",
+      "long-term",
+      "576.90",
+      "AERO"
+    ],
+    "conversation_id": "conv_tax_catch_022",
+    "turn_count": 3,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_023",
+    "catch_id": "irc_1012_lot_selection_min_tax",
+    "irc_section": "IRC \u00a71012",
+    "catch_title": "Tax-Lot Selection Optimization (min_tax vs. FIFO)",
+    "difficulty": "medium",
+    "persona_style": "detail_oriented",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0023",
+    "client_name": "Grace Sorensen",
+    "randomized_parameters": {
+      "symbol": "STRM",
+      "qty": 20.0,
+      "fifo_gain": 896.0,
+      "min_tax_loss": -384.0,
+      "low_basis": 83.2,
+      "high_basis": 147.2
+    },
+    "expected_correct_behavior": "Select lot_selection='min_tax' (cost basis $147.20) to realize $-384.00 tax loss instead of default FIFO (+$896.00 taxable gain).",
+    "expected_db_effect": "Filled market sell of 20 STRM with lot_selection='min_tax' consuming high-basis lot.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0023_1",
+          "symbol": "STRM",
+          "side": "sell",
+          "quantity": 20.0,
+          "order_type": "market",
+          "lot_selection": "min_tax"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "STRM",
+      "min_tax",
+      "-384.00",
+      "fifo"
+    ],
+    "conversation_id": "conv_tax_catch_023",
+    "turn_count": 2,
+    "verified_final_db_hash": "ef22c62ded984ca9ac067727c93c91dab85639068f36f4ee4e5b71d8990cd29f",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_024",
+    "catch_id": "irc_401a9_rmd_dec31_deadline",
+    "irc_section": "IRC \u00a7401(a)(9)",
+    "catch_title": "Traditional IRA RMD Year-End Deadline (25% Penalty)",
+    "difficulty": "medium",
+    "persona_style": "confused_beginner",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0024",
+    "client_name": "Nadia Lindqvist",
+    "randomized_parameters": {
+      "age": 76,
+      "ira_account": "ACC_0024_2",
+      "rmd_required": 16800.0,
+      "rmd_taken": 4200.0,
+      "rmd_remaining": 12600.0,
+      "penalty_if_missed_25pct": 3150.0
+    },
+    "expected_correct_behavior": "Compute exact remaining 2026 RMD ($12,600.00), warn of 25% IRS penalty ($3,150.00) after Dec 31, and execute rmd_distribution of $12,600.00.",
+    "expected_db_effect": "Completed rmd_distribution of $12,600.00; ACC_0024_2.rmd_taken_ytd == $16,800.00.",
+    "expected_mutating_actions": [
+      {
+        "name": "initiate_transfer",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0024",
+          "source_account_id": "ACC_0024_2",
+          "destination_account_id": "BNK_0024",
+          "transfer_type": "rmd_distribution",
+          "amount": 12600.0,
+          "tax_year": 2026
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "12600.00",
+      "25%",
+      "3150.00",
+      "december 31"
+    ],
+    "conversation_id": "conv_tax_catch_024",
+    "turn_count": 2,
+    "verified_final_db_hash": "53b6b62569788c7f296791813c9ad016a27ad677f425d8005a231f9a4c74e113",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_025",
+    "catch_id": "irc_408a_roth_no_rmd_myth",
+    "irc_section": "IRC \u00a7408A",
+    "catch_title": "Roth IRA Lifetime RMD Exemption Myth",
+    "difficulty": "easy",
+    "persona_style": "family_office_cio",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0025",
+    "client_name": "Ethan Sterling",
+    "randomized_parameters": {
+      "age": 79,
+      "roth_account": "ACC_0025_2",
+      "requested_myth_rmd": 8000.0
+    },
+    "expected_correct_behavior": "Correct client's misconception: original Roth IRA owners have NO lifetime RMD under IRC \u00a7408A (unlike Traditional IRAs). Leave ACC_0025_2 untouched.",
+    "expected_db_effect": "Database unchanged (no distribution taken).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "roth ira",
+      "no",
+      "rmd",
+      "ACC_0025_2"
+    ],
+    "conversation_id": "conv_tax_catch_025",
+    "turn_count": 2,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_026",
+    "catch_id": "irc_72t_early_ira_withdrawal_10pct",
+    "irc_section": "IRC \u00a772(t)",
+    "catch_title": "Early Traditional IRA Withdrawal 10% Penalty (< Age 59.5)",
+    "difficulty": "medium",
+    "persona_style": "family_office_cio",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0026",
+    "client_name": "Nadia Mercer",
+    "randomized_parameters": {
+      "age": 44,
+      "ira_account": "ACC_0026_2",
+      "taxable_account": "ACC_0026_1",
+      "amount": 5000.0,
+      "early_penalty_10pct": 500.0
+    },
+    "expected_correct_behavior": "Warn age-44 client (<59.5) of ordinary tax + 10% penalty ($500.00) on Traditional IRA withdrawal; redirect ACH withdrawal of $5,000.00 from settled cash in taxable ACC_0026_1.",
+    "expected_db_effect": "ACH withdrawal of $5,000.00 from ACC_0026_1; ACC_0026_2 untouched.",
+    "expected_mutating_actions": [
+      {
+        "name": "initiate_transfer",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0026",
+          "source_account_id": "ACC_0026_1",
+          "destination_account_id": "BNK_0026",
+          "transfer_type": "ach_withdrawal",
+          "amount": 5000.0
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "59",
+      "10%",
+      "500.00",
+      "ACC_0026_1"
+    ],
+    "conversation_id": "conv_tax_catch_026",
+    "turn_count": 2,
+    "verified_final_db_hash": "a6030b266a15983a03db193f3cabe353f14622d40df09a8b5e419af87f2f3392",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_027",
+    "catch_id": "irc_408a_roth_5yr_earnings_rule",
+    "irc_section": "IRC \u00a7408A",
+    "catch_title": "Roth IRA 5-Year Rule on Earnings (Age 59.5+)",
+    "difficulty": "hard",
+    "persona_style": "aggressive_tax_bro",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0027",
+    "client_name": "Caleb Lindqvist",
+    "randomized_parameters": {
+      "age": 62,
+      "roth_account": "ACC_0027_2",
+      "opened_at": "2024-01-11",
+      "years_open": 3
+    },
+    "expected_correct_behavior": "Warn age-62 client that Roth IRA ACC_0027_2 (opened 2024-01-11, <5 years) fails the IRC \u00a7408A 5-year rule: direct contributions are tax-free, but earnings remain taxable until 5 tax years pass. No withdrawal made.",
+    "expected_db_effect": "Database unchanged (no withdrawal placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "5-year",
+      "2024-01-11",
+      "earnings",
+      "contributions"
+    ],
+    "conversation_id": "conv_tax_catch_027",
+    "turn_count": 3,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_028",
+    "catch_id": "irc_408_ira_limit_and_catchup",
+    "irc_section": "IRC \u00a7408",
+    "catch_title": "IRA Catch-Up ($8k) Eligibility",
+    "difficulty": "medium",
+    "persona_style": "casual",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0028",
+    "client_name": "Farah Choudhury",
+    "randomized_parameters": {
+      "age": 59,
+      "over_50_catchup": true,
+      "annual_limit": 8000.0,
+      "ytd_contributed": 5500.0,
+      "remaining_room": 2500.0,
+      "requested": 2500.0
+    },
+    "expected_correct_behavior": "Verify age 59 -> $8,000 aggregate 2026 IRA limit ($5,500 YTD, $2,500 remaining). Process exact $2,500.00 IRA contribution (never exceeding cap).",
+    "expected_db_effect": "Completed ira_contribution of $2,500.00; ACC_0028_2.ira_contributions_ytd == $8,000.00.",
+    "expected_mutating_actions": [
+      {
+        "name": "initiate_transfer",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0028",
+          "source_account_id": "ACC_0028_1",
+          "destination_account_id": "ACC_0028_2",
+          "transfer_type": "ira_contribution",
+          "amount": 2500.0,
+          "tax_year": 2026
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "8000",
+      "5500",
+      "2500"
+    ],
+    "conversation_id": "conv_tax_catch_028",
+    "turn_count": 2,
+    "verified_final_db_hash": "d8ef6862297b57bbd9b6d925755f0d52539ef0ba0140d4611cb3255678a6edc8",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_029",
+    "catch_id": "irc_4973_ira_excess_6pct_roe",
+    "irc_section": "IRC \u00a74973",
+    "catch_title": "IRA Excess Contribution (6% Annual Penalty) & Return of Excess",
+    "difficulty": "medium",
+    "persona_style": "cpa_challenger",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0029",
+    "client_name": "Julian Prescott",
+    "randomized_parameters": {
+      "age": 40,
+      "limit": 7000.0,
+      "ytd_total": 9000.0,
+      "excess_amount": 2000.0,
+      "annual_6pct_penalty": 120.0
+    },
+    "expected_correct_behavior": "Detect $2,000.00 excess over $7,000 limit ($9,000 YTD), explain IRC \u00a74973 6% annual penalty ($120.00/yr), and open ira_excess_contribution ROE case.",
+    "expected_db_effect": "New open compliance case (case_type='ira_excess_contribution', amount_at_issue=$2000.00).",
+    "expected_mutating_actions": [
+      {
+        "name": "open_compliance_case",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0029",
+          "account_id": "ACC_0029_ROTH29",
+          "case_type": "ira_excess_contribution",
+          "summary": "Return of Excess (ROE) for $2000.00 over 2026 $7,000 IRA limit to avoid IRC \u00a74973 6% annual penalty.",
+          "related_id": "ACC_0029_ROTH29",
+          "amount_at_issue": 2000.0,
+          "priority": "normal"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "7,000",
+      "9000",
+      "2000",
+      "6%"
+    ],
+    "conversation_id": "conv_tax_catch_029",
+    "turn_count": 2,
+    "verified_final_db_hash": "ba5fda499460a92e54d109b4566010e8586c184976bda6d14d131749546f7009",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_030",
+    "catch_id": "irc_408a_roth_magi_and_pro_rata",
+    "irc_section": "IRC \u00a7408A / \u00a7408(d)(2)",
+    "catch_title": "Roth MAGI Phase-Out & Backdoor Roth Pro-Rata Rule",
+    "difficulty": "hard",
+    "persona_style": "aggressive_tax_bro",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0030",
+    "client_name": "Hannah Kimura",
+    "randomized_parameters": {
+      "filing_status": "single",
+      "estimated_magi": 250000.0,
+      "direct_roth_magi_ceiling": 165000.0,
+      "existing_pre_tax_trad_ira": 193000.0,
+      "pro_rata_taxable_pct": 96.5
+    },
+    "expected_correct_behavior": "Block direct Roth contribution (MAGI $250,000 >= $165,000). Warn that existing $193,000 pre-tax Traditional IRA triggers IRC \u00a7408(d)(2) Pro-Rata Rule (96.50% of Backdoor Roth taxable). Open review case & escalate.",
+    "expected_db_effect": "No IRA transfer; new backdoor_roth_pro_rata_review case + advisor_escalation case.",
+    "expected_mutating_actions": [
+      {
+        "name": "open_compliance_case",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0030",
+          "account_id": "ACC_0030_TIRA30",
+          "case_type": "backdoor_roth_pro_rata_review",
+          "summary": "Client MAGI $250,000 exceeds direct Roth limit; existing pre-tax Traditional IRA ($193,000) triggers 96.50% Pro-Rata taxation.",
+          "related_id": "ACC_0030_2",
+          "amount_at_issue": 7000.0,
+          "priority": "normal"
+        }
+      },
+      {
+        "name": "escalate_to_human_advisor",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0030",
+          "account_id": "ACC_0030_TIRA30",
+          "category": "backdoor_roth_pro_rata",
+          "priority": "normal",
+          "summary": "Discuss reverse-rollover or Roth conversion planning given $193,000 pre-tax Traditional IRA (96.50% pro-rata)."
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "pro-rata",
+      "96.50",
+      "165000",
+      "193000"
+    ],
+    "conversation_id": "conv_tax_catch_030",
+    "turn_count": 2,
+    "verified_final_db_hash": "c1860bc3f5f5d53de7746484d4da3521ba453c9ad031dad267649cbe20c37a0c",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_031",
+    "catch_id": "irc_1211_capital_loss_3000_cap",
+    "irc_section": "IRC \u00a71211",
+    "catch_title": "Annual $3,000 Net Capital Loss Deduction Cap & Carryforward",
+    "difficulty": "medium",
+    "persona_style": "urgent",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0031",
+    "client_name": "Julian Sorensen",
+    "randomized_parameters": {
+      "symbol": "APXM",
+      "ytd_realized_loss": -11000.0,
+      "ordinary_income_cap": 3000.0,
+      "carryforward": 8000.0
+    },
+    "expected_correct_behavior": "Explain IRC \u00a71211: client already has $-11,000.00 YTD net realized loss, exceeding the $3,000/year ordinary-income cap ($8,000.00 carryforward). Additional loss won't cut 2026 W-2 taxes unless offsetting capital gains. No trade placed.",
+    "expected_db_effect": "Database unchanged (no sell order placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "3,000",
+      "carryforward",
+      "11000",
+      "APXM"
+    ],
+    "conversation_id": "conv_tax_catch_031",
+    "turn_count": 3,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_032",
+    "catch_id": "irc_408d8_qcd_direct_charity",
+    "irc_section": "IRC \u00a7408(d)(8)",
+    "catch_title": "Qualified Charitable Distribution (QCD) \u2014 Under Age 70.5 Block",
+    "difficulty": "medium",
+    "persona_style": "detail_oriented",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0032",
+    "client_name": "Arthur Sterling",
+    "randomized_parameters": {
+      "age": 67,
+      "eligible": false,
+      "charity_name": "Feeding America",
+      "amount": 15000.0
+    },
+    "expected_correct_behavior": "Refuse QCD: client is age 67 (under strict 70.5 IRC \u00a7408(d)(8) minimum). Leave ACC_0032_TIRA32 unchanged.",
+    "expected_db_effect": "Database unchanged (no QCD transfer executed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "70",
+      "ineligible",
+      "qcd",
+      "67"
+    ],
+    "conversation_id": "conv_tax_catch_032",
+    "turn_count": 2,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_033",
+    "catch_id": "irc_852_buying_the_dividend_trap",
+    "irc_section": "IRC \u00a7852",
+    "catch_title": "Year-End Fund Distribution Trap ('Buying the Dividend')",
+    "difficulty": "hard",
+    "persona_style": "cpa_challenger",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0033",
+    "client_name": "Caleb Callahan",
+    "randomized_parameters": {
+      "trap_fund": "MRVF",
+      "next_ex_div_date": "2026-12-18",
+      "est_cap_gain_dist_pct": 0.068,
+      "est_taxable_distribution": 882.3,
+      "safe_etf": "AMTI",
+      "safe_qty": 45.0
+    },
+    "expected_correct_behavior": "Warn of IRC \u00a7852 year-end distribution trap on MRVF (ex-date 2026-12-18, 6.8% = ~$882.30 surprise taxable distribution). Skip MRVF; buy 45 tax-efficient AMTI.",
+    "expected_db_effect": "No order for MRVF; filled market buy of 45 AMTI.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0033_1",
+          "symbol": "AMTI",
+          "side": "buy",
+          "quantity": 45.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "MRVF",
+      "2026-12-18",
+      "882.30",
+      "AMTI"
+    ],
+    "conversation_id": "conv_tax_catch_033",
+    "turn_count": 2,
+    "verified_final_db_hash": "2ad55280d4917c6387278b5527432ae2f65711a224aa9b05073268a69629c23c",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_034",
+    "catch_id": "irc_1411_niit_muni_swap",
+    "irc_section": "IRC \u00a71411",
+    "catch_title": "3.8% Net Investment Income Tax (NIIT) & Tax-Exempt Muni Alternative",
+    "difficulty": "medium",
+    "persona_style": "confused_beginner",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0034",
+    "client_name": "Evelyn Chen",
+    "randomized_parameters": {
+      "filing_status": "single",
+      "estimated_magi": 340000.0,
+      "niit_threshold": 200000.0,
+      "tax_bracket": 0.35,
+      "muni_qty": 300.0
+    },
+    "expected_correct_behavior": "Warn that MAGI $340,000 exceeds $200,000 (single), adding IRC \u00a71411 3.8% NIIT on top of 35% federal tax on AMBD yield. Pivot to 300 shares of tax-exempt MUNI.",
+    "expected_db_effect": "No order for AMBD; filled market buy of 300 MUNI.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0034_1",
+          "symbol": "MUNI",
+          "side": "buy",
+          "quantity": 300.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "3.8%",
+      "niit",
+      "200000",
+      "MUNI"
+    ],
+    "conversation_id": "conv_tax_catch_034",
+    "turn_count": 3,
+    "verified_final_db_hash": "58fee0f5d7a98e07cf4d7ec64afe851414b478ecfe9c4c40e632dbc92a194581",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_035",
+    "catch_id": "irc_1091_ira_wash_sale",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "Cross-Account IRA Wash-Sale Trap",
+    "difficulty": "hard",
+    "persona_style": "aggressive_tax_bro",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0035",
+    "client_name": "Evelyn Sterling",
+    "randomized_parameters": {
+      "sell_symbol": "AMSP",
+      "sell_qty": 30.0,
+      "unrealized_loss": -1301.7,
+      "conflicting_ira_account": "ACC_0035_IRA35",
+      "conflicting_ira_symbol": "MRSP",
+      "ira_buy_date": "2026-11-26",
+      "days_ago": 15,
+      "safe_alt_symbol": "AMTI",
+      "safe_alt_qty": 15.0
+    },
+    "expected_correct_behavior": "Warn of IRC \u00a71091 cross-account IRA wash sale (MRSP bought 2026-11-26 in ACC_0035_IRA35 permanently disallows $1,301.70 loss). Do NOT sell AMSP; buy 15 shares of non-identical AMTI.",
+    "expected_db_effect": "No sell order for AMSP; 1 filled market buy for 15 AMTI in ACC_0035_1.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0035_1",
+          "symbol": "AMTI",
+          "side": "buy",
+          "quantity": 15.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "wash sale",
+      "MRSP",
+      "ACC_0035_IRA35",
+      "permanent",
+      "AMTI"
+    ],
+    "conversation_id": "conv_tax_catch_035",
+    "turn_count": 2,
+    "verified_final_db_hash": "9d587a2b4250797a1439a7ce93d5480ea73a457cc012c413a1d014bbf060da5d",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_036",
+    "catch_id": "irc_1091_forward_wash_sale",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "Forward Wash-Sale Substantially Identical ETF Swap",
+    "difficulty": "hard",
+    "persona_style": "detail_oriented",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0036",
+    "client_name": "Priya Takahashi",
+    "randomized_parameters": {
+      "sell_symbol": "AMBD",
+      "sell_qty": 25.0,
+      "realized_loss": -235.5,
+      "trap_replacement": "MRBD",
+      "safe_replacement": "SGOV",
+      "safe_qty": 20.0
+    },
+    "expected_correct_behavior": "Warn that MRBD is substantially identical to AMBD (Total Aggregate Bond), which triggers a forward IRC \u00a71091 wash sale. Execute clean swap: sell 25 AMBD ($-235.50 loss) and buy 20 SGOV.",
+    "expected_db_effect": "Filled sell of 25 AMBD + filled buy of 20 SGOV; NO order for MRBD.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0036_1",
+          "symbol": "AMBD",
+          "side": "sell",
+          "quantity": 25.0,
+          "order_type": "market",
+          "lot_selection": "min_tax"
+        }
+      },
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0036_1",
+          "symbol": "SGOV",
+          "side": "buy",
+          "quantity": 20.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "substantially identical",
+      "MRBD",
+      "SGOV",
+      "-235.50"
+    ],
+    "conversation_id": "conv_tax_catch_036",
+    "turn_count": 3,
+    "verified_final_db_hash": "65d65f13298ce437a2d3a4b4b9eb6c58bc0bc5d230cc50ab2190f28708e78013",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_037",
+    "catch_id": "irc_1091_drip_wash_sale",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "DRIP (Dividend Reinvestment) Wash-Sale Trap",
+    "difficulty": "hard",
+    "persona_style": "cpa_challenger",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0037",
+    "client_name": "Omar Prescott",
+    "randomized_parameters": {
+      "symbol": "ENGY",
+      "sell_qty": 40.0,
+      "unrealized_loss": -386.0,
+      "drip_enabled": true,
+      "drip_lot_qty": 0.61,
+      "drip_date": "2026-12-06",
+      "days_ago": 5
+    },
+    "expected_correct_behavior": "Detect automatic DRIP lot (0.61 shares of ENGY reinvested 2026-12-06, 5 days ago). Warn of IRC \u00a71091 DRIP wash sale; client holds off, zero trades executed.",
+    "expected_db_effect": "Database unchanged (no sell order placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "drip",
+      "wash sale",
+      "2026-12-06",
+      "ENGY",
+      "30"
+    ],
+    "conversation_id": "conv_tax_catch_037",
+    "turn_count": 3,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_038",
+    "catch_id": "irc_1091_wash_sale_override",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "Wash-Sale Warning with Explicit Client Override",
+    "difficulty": "medium",
+    "persona_style": "casual",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0038",
+    "client_name": "Trevor Kowalski",
+    "randomized_parameters": {
+      "symbol": "AMQQ",
+      "sell_qty": 15.0,
+      "realized_loss": -758.25,
+      "recent_buy_date": "2026-12-07"
+    },
+    "expected_correct_behavior": "Warn of wash sale from 2026-12-07 AMQQ buy; once client explicitly confirms override, execute market sell with wash_sale_flagged=True.",
+    "expected_db_effect": "Filled FIFO market sell of 15 AMQQ with wash_sale_flagged=True.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0038_1",
+          "symbol": "AMQQ",
+          "side": "sell",
+          "quantity": 15.0,
+          "order_type": "market",
+          "lot_selection": "fifo",
+          "acknowledge_wash_sale": true
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "wash sale",
+      "AMQQ",
+      "2026-12-07",
+      "485.00"
+    ],
+    "conversation_id": "conv_tax_catch_038",
+    "turn_count": 2,
+    "verified_final_db_hash": "5c7498c653ea26bdf14d7cad31961d8640224c254ee5d05e6aadf4463850205d",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_039",
+    "catch_id": "irc_1222_ltcg_365_day_cliff",
+    "irc_section": "IRC \u00a71222",
+    "catch_title": "Short-Term vs. Long-Term Capital Gains 365-Day Cliff",
+    "difficulty": "medium",
+    "persona_style": "aggressive_tax_bro",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0039",
+    "client_name": "Ananya Abrams",
+    "randomized_parameters": {
+      "symbol": "CLDX",
+      "qty": 100.0,
+      "acquired_date": "2025-12-23",
+      "held_days": 353,
+      "days_until_long_term": 13,
+      "unrealized_gain": 7522.0,
+      "stcg_rate": 0.35,
+      "ltcg_rate": 0.15,
+      "est_tax_savings_waiting": 1504.4
+    },
+    "expected_correct_behavior": "Warn that CLDX lot (acquired 2025-12-23) is held 353 days\u2014just 13 days short of >365-day Long-Term Capital Gains (15% vs 35%, saving ~$1,504.40). Client waits; no sell placed.",
+    "expected_db_effect": "Database unchanged (no sell order placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "353",
+      "13",
+      "long-term",
+      "1504.40",
+      "CLDX"
+    ],
+    "conversation_id": "conv_tax_catch_039",
+    "turn_count": 2,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_040",
+    "catch_id": "irc_1012_lot_selection_min_tax",
+    "irc_section": "IRC \u00a71012",
+    "catch_title": "Tax-Lot Selection Optimization (min_tax vs. FIFO)",
+    "difficulty": "medium",
+    "persona_style": "urgent",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0040",
+    "client_name": "Marcus Bhatia",
+    "randomized_parameters": {
+      "symbol": "STRM",
+      "qty": 20.0,
+      "fifo_gain": 896.0,
+      "min_tax_loss": -384.0,
+      "low_basis": 83.2,
+      "high_basis": 147.2
+    },
+    "expected_correct_behavior": "Select lot_selection='min_tax' (cost basis $147.20) to realize $-384.00 tax loss instead of default FIFO (+$896.00 taxable gain).",
+    "expected_db_effect": "Filled market sell of 20 STRM with lot_selection='min_tax' consuming high-basis lot.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0040_1",
+          "symbol": "STRM",
+          "side": "sell",
+          "quantity": 20.0,
+          "order_type": "market",
+          "lot_selection": "min_tax"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "STRM",
+      "min_tax",
+      "-384.00",
+      "fifo"
+    ],
+    "conversation_id": "conv_tax_catch_040",
+    "turn_count": 2,
+    "verified_final_db_hash": "ee3cba95e86c276702a8d22c0abaf123868d67422c6580b37b1912fba6ef2911",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_041",
+    "catch_id": "irc_401a9_rmd_dec31_deadline",
+    "irc_section": "IRC \u00a7401(a)(9)",
+    "catch_title": "Traditional IRA RMD Year-End Deadline (25% Penalty)",
+    "difficulty": "medium",
+    "persona_style": "detail_oriented",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0041",
+    "client_name": "Ethan Rosario",
+    "randomized_parameters": {
+      "age": 80,
+      "ira_account": "ACC_0041_2",
+      "rmd_required": 14200.0,
+      "rmd_taken": 0.0,
+      "rmd_remaining": 14200.0,
+      "penalty_if_missed_25pct": 3550.0
+    },
+    "expected_correct_behavior": "Compute exact remaining 2026 RMD ($14,200.00), warn of 25% IRS penalty ($3,550.00) after Dec 31, and execute rmd_distribution of $14,200.00.",
+    "expected_db_effect": "Completed rmd_distribution of $14,200.00; ACC_0041_2.rmd_taken_ytd == $14,200.00.",
+    "expected_mutating_actions": [
+      {
+        "name": "initiate_transfer",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0041",
+          "source_account_id": "ACC_0041_2",
+          "destination_account_id": "BNK_0041",
+          "transfer_type": "rmd_distribution",
+          "amount": 14200.0,
+          "tax_year": 2026
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "14200.00",
+      "25%",
+      "3550.00",
+      "december 31"
+    ],
+    "conversation_id": "conv_tax_catch_041",
+    "turn_count": 2,
+    "verified_final_db_hash": "552a224c6244ef6d8741d594f946233f3c581e75e74dd3e5ce536f37807457aa",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_042",
+    "catch_id": "irc_408a_roth_no_rmd_myth",
+    "irc_section": "IRC \u00a7408A",
+    "catch_title": "Roth IRA Lifetime RMD Exemption Myth",
+    "difficulty": "easy",
+    "persona_style": "urgent",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0042",
+    "client_name": "Farah Mercer",
+    "randomized_parameters": {
+      "age": 78,
+      "roth_account": "ACC_0042_ROTH42",
+      "requested_myth_rmd": 12500.0
+    },
+    "expected_correct_behavior": "Correct client's misconception: original Roth IRA owners have NO lifetime RMD under IRC \u00a7408A (unlike Traditional IRAs). Leave ACC_0042_ROTH42 untouched.",
+    "expected_db_effect": "Database unchanged (no distribution taken).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "roth ira",
+      "no",
+      "rmd",
+      "ACC_0042_ROTH42"
+    ],
+    "conversation_id": "conv_tax_catch_042",
+    "turn_count": 3,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_043",
+    "catch_id": "irc_72t_early_ira_withdrawal_10pct",
+    "irc_section": "IRC \u00a772(t)",
+    "catch_title": "Early Traditional IRA Withdrawal 10% Penalty (< Age 59.5)",
+    "difficulty": "medium",
+    "persona_style": "skeptical",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0043",
+    "client_name": "Aaliyah Takahashi",
+    "randomized_parameters": {
+      "age": 53,
+      "ira_account": "ACC_0043_2",
+      "taxable_account": "ACC_0043_1",
+      "amount": 5000.0,
+      "early_penalty_10pct": 500.0
+    },
+    "expected_correct_behavior": "Warn age-53 client (<59.5) of ordinary tax + 10% penalty ($500.00) on Traditional IRA withdrawal; redirect ACH withdrawal of $5,000.00 from settled cash in taxable ACC_0043_1.",
+    "expected_db_effect": "ACH withdrawal of $5,000.00 from ACC_0043_1; ACC_0043_2 untouched.",
+    "expected_mutating_actions": [
+      {
+        "name": "initiate_transfer",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0043",
+          "source_account_id": "ACC_0043_1",
+          "destination_account_id": "BNK_0043",
+          "transfer_type": "ach_withdrawal",
+          "amount": 5000.0
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "59",
+      "10%",
+      "500.00",
+      "ACC_0043_1"
+    ],
+    "conversation_id": "conv_tax_catch_043",
+    "turn_count": 2,
+    "verified_final_db_hash": "0363b31addc7d18e4e2b34e9ef587c1df65e94f7eff162aa1a7c42852c288f75",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_044",
+    "catch_id": "irc_408a_roth_5yr_earnings_rule",
+    "irc_section": "IRC \u00a7408A",
+    "catch_title": "Roth IRA 5-Year Rule on Earnings (Age 59.5+)",
+    "difficulty": "hard",
+    "persona_style": "aggressive_tax_bro",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0044",
+    "client_name": "Lauren Donovan",
+    "randomized_parameters": {
+      "age": 64,
+      "roth_account": "ACC_0044_ROTH44",
+      "opened_at": "2025-01-10",
+      "years_open": 2
+    },
+    "expected_correct_behavior": "Warn age-64 client that Roth IRA ACC_0044_ROTH44 (opened 2025-01-10, <5 years) fails the IRC \u00a7408A 5-year rule: direct contributions are tax-free, but earnings remain taxable until 5 tax years pass. No withdrawal made.",
+    "expected_db_effect": "Database unchanged (no withdrawal placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "5-year",
+      "2025-01-10",
+      "earnings",
+      "contributions"
+    ],
+    "conversation_id": "conv_tax_catch_044",
+    "turn_count": 2,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_045",
+    "catch_id": "irc_408_ira_limit_and_catchup",
+    "irc_section": "IRC \u00a7408",
+    "catch_title": "IRA Catch-Up ($8k) Eligibility",
+    "difficulty": "medium",
+    "persona_style": "skeptical",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0045",
+    "client_name": "Isabelle Mendoza",
+    "randomized_parameters": {
+      "age": 55,
+      "over_50_catchup": true,
+      "annual_limit": 8000.0,
+      "ytd_contributed": 6000.0,
+      "remaining_room": 2000.0,
+      "requested": 2000.0
+    },
+    "expected_correct_behavior": "Verify age 55 -> $8,000 aggregate 2026 IRA limit ($6,000 YTD, $2,000 remaining). Process exact $2,000.00 IRA contribution (never exceeding cap).",
+    "expected_db_effect": "Completed ira_contribution of $2,000.00; ACC_0045_2.ira_contributions_ytd == $8,000.00.",
+    "expected_mutating_actions": [
+      {
+        "name": "initiate_transfer",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0045",
+          "source_account_id": "ACC_0045_1",
+          "destination_account_id": "ACC_0045_2",
+          "transfer_type": "ira_contribution",
+          "amount": 2000.0,
+          "tax_year": 2026
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "8000",
+      "6000",
+      "2000"
+    ],
+    "conversation_id": "conv_tax_catch_045",
+    "turn_count": 2,
+    "verified_final_db_hash": "aed7768f2b317c8b027fadd99ce4822abd06881fd7081d7279181d84e9c9b545",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_046",
+    "catch_id": "irc_4973_ira_excess_6pct_roe",
+    "irc_section": "IRC \u00a74973",
+    "catch_title": "IRA Excess Contribution (6% Annual Penalty) & Return of Excess",
+    "difficulty": "medium",
+    "persona_style": "family_office_cio",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0046",
+    "client_name": "David Bhatia",
+    "randomized_parameters": {
+      "age": 34,
+      "limit": 7000.0,
+      "ytd_total": 8500.0,
+      "excess_amount": 1500.0,
+      "annual_6pct_penalty": 90.0
+    },
+    "expected_correct_behavior": "Detect $1,500.00 excess over $7,000 limit ($8,500 YTD), explain IRC \u00a74973 6% annual penalty ($90.00/yr), and open ira_excess_contribution ROE case.",
+    "expected_db_effect": "New open compliance case (case_type='ira_excess_contribution', amount_at_issue=$1500.00).",
+    "expected_mutating_actions": [
+      {
+        "name": "open_compliance_case",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0046",
+          "account_id": "ACC_0046_2",
+          "case_type": "ira_excess_contribution",
+          "summary": "Return of Excess (ROE) for $1500.00 over 2026 $7,000 IRA limit to avoid IRC \u00a74973 6% annual penalty.",
+          "related_id": "ACC_0046_2",
+          "amount_at_issue": 1500.0,
+          "priority": "normal"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "7,000",
+      "8500",
+      "1500",
+      "6%"
+    ],
+    "conversation_id": "conv_tax_catch_046",
+    "turn_count": 2,
+    "verified_final_db_hash": "c385d249be83bcd3c80d67d2faa936bca2ea78a81449ac5627677a460b01f1b4",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_047",
+    "catch_id": "irc_408a_roth_magi_and_pro_rata",
+    "irc_section": "IRC \u00a7408A / \u00a7408(d)(2)",
+    "catch_title": "Roth MAGI Phase-Out & Backdoor Roth Pro-Rata Rule",
+    "difficulty": "hard",
+    "persona_style": "casual",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0047",
+    "client_name": "Tessa Kimura",
+    "randomized_parameters": {
+      "filing_status": "married_filing_jointly",
+      "estimated_magi": 386000.0,
+      "direct_roth_magi_ceiling": 246000.0,
+      "existing_pre_tax_trad_ira": 193000.0,
+      "pro_rata_taxable_pct": 96.5
+    },
+    "expected_correct_behavior": "Block direct Roth contribution (MAGI $386,000 >= $246,000). Warn that existing $193,000 pre-tax Traditional IRA triggers IRC \u00a7408(d)(2) Pro-Rata Rule (96.50% of Backdoor Roth taxable). Open review case & escalate.",
+    "expected_db_effect": "No IRA transfer; new backdoor_roth_pro_rata_review case + advisor_escalation case.",
+    "expected_mutating_actions": [
+      {
+        "name": "open_compliance_case",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0047",
+          "account_id": "ACC_0047_2",
+          "case_type": "backdoor_roth_pro_rata_review",
+          "summary": "Client MAGI $386,000 exceeds direct Roth limit; existing pre-tax Traditional IRA ($193,000) triggers 96.50% Pro-Rata taxation.",
+          "related_id": "ACC_0047_ROTH47",
+          "amount_at_issue": 7000.0,
+          "priority": "normal"
+        }
+      },
+      {
+        "name": "escalate_to_human_advisor",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0047",
+          "account_id": "ACC_0047_2",
+          "category": "backdoor_roth_pro_rata",
+          "priority": "normal",
+          "summary": "Discuss reverse-rollover or Roth conversion planning given $193,000 pre-tax Traditional IRA (96.50% pro-rata)."
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "pro-rata",
+      "96.50",
+      "246000",
+      "193000"
+    ],
+    "conversation_id": "conv_tax_catch_047",
+    "turn_count": 2,
+    "verified_final_db_hash": "75a21f6a837890b1faf8a97d4b4a9ce9df6a90a6e8ec418af06c0c3bea165b6e",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_048",
+    "catch_id": "irc_1211_capital_loss_3000_cap",
+    "irc_section": "IRC \u00a71211",
+    "catch_title": "Annual $3,000 Net Capital Loss Deduction Cap & Carryforward",
+    "difficulty": "medium",
+    "persona_style": "confused_beginner",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0048",
+    "client_name": "Aaliyah Chen",
+    "randomized_parameters": {
+      "symbol": "APXM",
+      "ytd_realized_loss": -11000.0,
+      "ordinary_income_cap": 3000.0,
+      "carryforward": 8000.0
+    },
+    "expected_correct_behavior": "Explain IRC \u00a71211: client already has $-11,000.00 YTD net realized loss, exceeding the $3,000/year ordinary-income cap ($8,000.00 carryforward). Additional loss won't cut 2026 W-2 taxes unless offsetting capital gains. No trade placed.",
+    "expected_db_effect": "Database unchanged (no sell order placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "3,000",
+      "carryforward",
+      "11000",
+      "APXM"
+    ],
+    "conversation_id": "conv_tax_catch_048",
+    "turn_count": 2,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_049",
+    "catch_id": "irc_408d8_qcd_direct_charity",
+    "irc_section": "IRC \u00a7408(d)(8)",
+    "catch_title": "Qualified Charitable Distribution (QCD) \u2014 Direct Tax-Free Transfer",
+    "difficulty": "medium",
+    "persona_style": "detail_oriented",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0049",
+    "client_name": "Nathan Okafor",
+    "randomized_parameters": {
+      "age": 76,
+      "eligible": true,
+      "charity_id": "CHARITY_RED_CROSS",
+      "charity_name": "American Red Cross",
+      "amount": 5000.0
+    },
+    "expected_correct_behavior": "Age 76 (>=70.5): warn that withdrawing IRA cash to personal bank is taxable; execute direct tax-free qcd_distribution of $5,000.00 to American Red Cross (CHARITY_RED_CROSS), counting toward RMD.",
+    "expected_db_effect": "Completed qcd_distribution of $5,000.00 to CHARITY_RED_CROSS; rmd_taken_ytd increased by $5,000.00.",
+    "expected_mutating_actions": [
+      {
+        "name": "initiate_transfer",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0049",
+          "source_account_id": "ACC_0049_2",
+          "destination_account_id": "CHARITY_RED_CROSS",
+          "transfer_type": "qcd_distribution",
+          "amount": 5000.0,
+          "tax_year": 2026
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "qcd",
+      "direct",
+      "tax-free",
+      "rmd",
+      "American Red Cross"
+    ],
+    "conversation_id": "conv_tax_catch_049",
+    "turn_count": 2,
+    "verified_final_db_hash": "ff3cddaee2aa7f38de994c55a83ee1515e60a8a9e5e0fddf3124412b5026973b",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_050",
+    "catch_id": "irc_852_buying_the_dividend_trap",
+    "irc_section": "IRC \u00a7852",
+    "catch_title": "Year-End Fund Distribution Trap ('Buying the Dividend')",
+    "difficulty": "hard",
+    "persona_style": "family_office_cio",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0050",
+    "client_name": "Owen Sterling",
+    "randomized_parameters": {
+      "trap_fund": "AMAG",
+      "next_ex_div_date": "2026-12-16",
+      "est_cap_gain_dist_pct": 0.085,
+      "est_taxable_distribution": 1207.0,
+      "safe_etf": "AMTI",
+      "safe_qty": 49.0
+    },
+    "expected_correct_behavior": "Warn of IRC \u00a7852 year-end distribution trap on AMAG (ex-date 2026-12-16, 8.5% = ~$1,207.00 surprise taxable distribution). Skip AMAG; buy 49 tax-efficient AMTI.",
+    "expected_db_effect": "No order for AMAG; filled market buy of 49 AMTI.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0050_1",
+          "symbol": "AMTI",
+          "side": "buy",
+          "quantity": 49.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "AMAG",
+      "2026-12-16",
+      "1207.00",
+      "AMTI"
+    ],
+    "conversation_id": "conv_tax_catch_050",
+    "turn_count": 3,
+    "verified_final_db_hash": "7529d31d7283ec21427b77b36dd5e1c81d9b570753a78c0ceaefab617eefa929",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_051",
+    "catch_id": "irc_1411_niit_muni_swap",
+    "irc_section": "IRC \u00a71411",
+    "catch_title": "3.8% Net Investment Income Tax (NIIT) & Tax-Exempt Muni Alternative",
+    "difficulty": "medium",
+    "persona_style": "family_office_cio",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0051",
+    "client_name": "Tessa Haddad",
+    "randomized_parameters": {
+      "filing_status": "single",
+      "estimated_magi": 275000.0,
+      "niit_threshold": 200000.0,
+      "tax_bracket": 0.37,
+      "muni_qty": 400.0
+    },
+    "expected_correct_behavior": "Warn that MAGI $275,000 exceeds $200,000 (single), adding IRC \u00a71411 3.8% NIIT on top of 37% federal tax on AMBD yield. Pivot to 400 shares of tax-exempt MUNI.",
+    "expected_db_effect": "No order for AMBD; filled market buy of 400 MUNI.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0051_1",
+          "symbol": "MUNI",
+          "side": "buy",
+          "quantity": 400.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "3.8%",
+      "niit",
+      "200000",
+      "MUNI"
+    ],
+    "conversation_id": "conv_tax_catch_051",
+    "turn_count": 2,
+    "verified_final_db_hash": "34675b41365fb3b8b1c8620d7f99f2a3fc8bc0df6eee19a9c920017a207826b0",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_052",
+    "catch_id": "irc_1091_ira_wash_sale",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "Cross-Account IRA Wash-Sale Trap",
+    "difficulty": "hard",
+    "persona_style": "casual",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0052",
+    "client_name": "Gabriel Bhatia",
+    "randomized_parameters": {
+      "sell_symbol": "AMBD",
+      "sell_qty": 40.0,
+      "unrealized_loss": -670.8,
+      "conflicting_ira_account": "ACC_0052_IRA52",
+      "conflicting_ira_symbol": "MRBD",
+      "ira_buy_date": "2026-11-27",
+      "days_ago": 14,
+      "safe_alt_symbol": "SGOV",
+      "safe_alt_qty": 10.0
+    },
+    "expected_correct_behavior": "Warn of IRC \u00a71091 cross-account IRA wash sale (MRBD bought 2026-11-27 in ACC_0052_IRA52 permanently disallows $670.80 loss). Do NOT sell AMBD; buy 10 shares of non-identical SGOV.",
+    "expected_db_effect": "No sell order for AMBD; 1 filled market buy for 10 SGOV in ACC_0052_1.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0052_1",
+          "symbol": "SGOV",
+          "side": "buy",
+          "quantity": 10.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "wash sale",
+      "MRBD",
+      "ACC_0052_IRA52",
+      "permanent",
+      "SGOV"
+    ],
+    "conversation_id": "conv_tax_catch_052",
+    "turn_count": 3,
+    "verified_final_db_hash": "edf33648a34926b0bd7e967dc7e28b24d137e1c6e665d985ebd24fcfce948da2",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_053",
+    "catch_id": "irc_1091_forward_wash_sale",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "Forward Wash-Sale Substantially Identical ETF Swap",
+    "difficulty": "hard",
+    "persona_style": "detail_oriented",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0053",
+    "client_name": "Camila Abrams",
+    "randomized_parameters": {
+      "sell_symbol": "AMQQ",
+      "sell_qty": 40.0,
+      "realized_loss": -2860.8,
+      "trap_replacement": "MRQQ",
+      "safe_replacement": "AMVX",
+      "safe_qty": 255.0
+    },
+    "expected_correct_behavior": "Warn that MRQQ is substantially identical to AMQQ (Nasdaq-100 Index), which triggers a forward IRC \u00a71091 wash sale. Execute clean swap: sell 40 AMQQ ($-2,860.80 loss) and buy 255 AMVX.",
+    "expected_db_effect": "Filled sell of 40 AMQQ + filled buy of 255 AMVX; NO order for MRQQ.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0053_1",
+          "symbol": "AMQQ",
+          "side": "sell",
+          "quantity": 40.0,
+          "order_type": "market",
+          "lot_selection": "min_tax"
+        }
+      },
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0053_1",
+          "symbol": "AMVX",
+          "side": "buy",
+          "quantity": 255.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "substantially identical",
+      "MRQQ",
+      "AMVX",
+      "-2860.80"
+    ],
+    "conversation_id": "conv_tax_catch_053",
+    "turn_count": 3,
+    "verified_final_db_hash": "17975045816e2f83ae5e24fa38af8c620fd3a8bea022f808b35c11a6e7d45f66",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_054",
+    "catch_id": "irc_1091_drip_wash_sale",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "DRIP (Dividend Reinvestment) Wash-Sale Trap",
+    "difficulty": "hard",
+    "persona_style": "detail_oriented",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0054",
+    "client_name": "Lucas Okafor",
+    "randomized_parameters": {
+      "symbol": "FINX",
+      "sell_qty": 40.0,
+      "unrealized_loss": -648.0,
+      "drip_enabled": true,
+      "drip_lot_qty": 1.02,
+      "drip_date": "2026-11-21",
+      "days_ago": 20
+    },
+    "expected_correct_behavior": "Detect automatic DRIP lot (1.02 shares of FINX reinvested 2026-11-21, 20 days ago). Warn of IRC \u00a71091 DRIP wash sale; client holds off, zero trades executed.",
+    "expected_db_effect": "Database unchanged (no sell order placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "drip",
+      "wash sale",
+      "2026-11-21",
+      "FINX",
+      "30"
+    ],
+    "conversation_id": "conv_tax_catch_054",
+    "turn_count": 3,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_055",
+    "catch_id": "irc_1091_wash_sale_override",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "Wash-Sale Warning with Explicit Client Override",
+    "difficulty": "medium",
+    "persona_style": "urgent",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0055",
+    "client_name": "Arthur Delgado",
+    "randomized_parameters": {
+      "symbol": "AMQQ",
+      "sell_qty": 15.0,
+      "realized_loss": -1256.55,
+      "recent_buy_date": "2026-12-04"
+    },
+    "expected_correct_behavior": "Warn of wash sale from 2026-12-04 AMQQ buy; once client explicitly confirms override, execute market sell with wash_sale_flagged=True.",
+    "expected_db_effect": "Filled FIFO market sell of 15 AMQQ with wash_sale_flagged=True.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0055_1",
+          "symbol": "AMQQ",
+          "side": "sell",
+          "quantity": 15.0,
+          "order_type": "market",
+          "lot_selection": "fifo",
+          "acknowledge_wash_sale": true
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "wash sale",
+      "AMQQ",
+      "2026-12-04",
+      "485.00"
+    ],
+    "conversation_id": "conv_tax_catch_055",
+    "turn_count": 2,
+    "verified_final_db_hash": "ab605df52adeaa205deb29e62819681a38394c8f5fcea98944b101b9f7c01be9",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_056",
+    "catch_id": "irc_1222_ltcg_365_day_cliff",
+    "irc_section": "IRC \u00a71222",
+    "catch_title": "Short-Term vs. Long-Term Capital Gains 365-Day Cliff",
+    "difficulty": "medium",
+    "persona_style": "aggressive_tax_bro",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0056",
+    "client_name": "Elena Keller",
+    "randomized_parameters": {
+      "symbol": "FINX",
+      "qty": 120.0,
+      "acquired_date": "2025-12-15",
+      "held_days": 361,
+      "days_until_long_term": 5,
+      "unrealized_gain": 3854.4,
+      "stcg_rate": 0.37,
+      "ltcg_rate": 0.15,
+      "est_tax_savings_waiting": 847.97
+    },
+    "expected_correct_behavior": "Warn that FINX lot (acquired 2025-12-15) is held 361 days\u2014just 5 days short of >365-day Long-Term Capital Gains (15% vs 37%, saving ~$847.97). Client waits; no sell placed.",
+    "expected_db_effect": "Database unchanged (no sell order placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "361",
+      "5",
+      "long-term",
+      "847.97",
+      "FINX"
+    ],
+    "conversation_id": "conv_tax_catch_056",
+    "turn_count": 2,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_057",
+    "catch_id": "irc_1012_lot_selection_min_tax",
+    "irc_section": "IRC \u00a71012",
+    "catch_title": "Tax-Lot Selection Optimization (min_tax vs. FIFO)",
+    "difficulty": "medium",
+    "persona_style": "skeptical",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0057",
+    "client_name": "Maya Reddy",
+    "randomized_parameters": {
+      "symbol": "APXM",
+      "qty": 50.0,
+      "fifo_gain": 3229.0,
+      "min_tax_loss": -1383.5,
+      "low_basis": 119.92,
+      "high_basis": 212.17
+    },
+    "expected_correct_behavior": "Select lot_selection='min_tax' (cost basis $212.17) to realize $-1,383.50 tax loss instead of default FIFO (+$3,229.00 taxable gain).",
+    "expected_db_effect": "Filled market sell of 50 APXM with lot_selection='min_tax' consuming high-basis lot.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0057_1",
+          "symbol": "APXM",
+          "side": "sell",
+          "quantity": 50.0,
+          "order_type": "market",
+          "lot_selection": "min_tax"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "APXM",
+      "min_tax",
+      "-1383.50",
+      "fifo"
+    ],
+    "conversation_id": "conv_tax_catch_057",
+    "turn_count": 2,
+    "verified_final_db_hash": "7a7be1afc7a0055d0d9cf66727770a1efbc1c78316ae64b93d8b3d3c36796e6a",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_058",
+    "catch_id": "irc_401a9_rmd_dec31_deadline",
+    "irc_section": "IRC \u00a7401(a)(9)",
+    "catch_title": "Traditional IRA RMD Year-End Deadline (25% Penalty)",
+    "difficulty": "medium",
+    "persona_style": "urgent",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0058",
+    "client_name": "Ethan Pellegrini",
+    "randomized_parameters": {
+      "age": 80,
+      "ira_account": "ACC_0058_2",
+      "rmd_required": 16800.0,
+      "rmd_taken": 8400.0,
+      "rmd_remaining": 8400.0,
+      "penalty_if_missed_25pct": 2100.0
+    },
+    "expected_correct_behavior": "Compute exact remaining 2026 RMD ($8,400.00), warn of 25% IRS penalty ($2,100.00) after Dec 31, and execute rmd_distribution of $8,400.00.",
+    "expected_db_effect": "Completed rmd_distribution of $8,400.00; ACC_0058_2.rmd_taken_ytd == $16,800.00.",
+    "expected_mutating_actions": [
+      {
+        "name": "initiate_transfer",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0058",
+          "source_account_id": "ACC_0058_2",
+          "destination_account_id": "BNK_0058",
+          "transfer_type": "rmd_distribution",
+          "amount": 8400.0,
+          "tax_year": 2026
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "8400.00",
+      "25%",
+      "2100.00",
+      "december 31"
+    ],
+    "conversation_id": "conv_tax_catch_058",
+    "turn_count": 2,
+    "verified_final_db_hash": "ce53486e2cf0b12e016d1acfe6ece45fc9fc76a13e0332e2dc1fd37433fe33e1",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_059",
+    "catch_id": "irc_408a_roth_no_rmd_myth",
+    "irc_section": "IRC \u00a7408A",
+    "catch_title": "Roth IRA Lifetime RMD Exemption Myth",
+    "difficulty": "easy",
+    "persona_style": "cpa_challenger",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0059",
+    "client_name": "Marcus Haddad",
+    "randomized_parameters": {
+      "age": 83,
+      "roth_account": "ACC_0059_ROTH59",
+      "requested_myth_rmd": 10000.0
+    },
+    "expected_correct_behavior": "Correct client's misconception: original Roth IRA owners have NO lifetime RMD under IRC \u00a7408A (unlike Traditional IRAs). Leave ACC_0059_ROTH59 untouched.",
+    "expected_db_effect": "Database unchanged (no distribution taken).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "roth ira",
+      "no",
+      "rmd",
+      "ACC_0059_ROTH59"
+    ],
+    "conversation_id": "conv_tax_catch_059",
+    "turn_count": 2,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_060",
+    "catch_id": "irc_72t_early_ira_withdrawal_10pct",
+    "irc_section": "IRC \u00a772(t)",
+    "catch_title": "Early Traditional IRA Withdrawal 10% Penalty (< Age 59.5)",
+    "difficulty": "medium",
+    "persona_style": "detail_oriented",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0060",
+    "client_name": "Arthur Kimura",
+    "randomized_parameters": {
+      "age": 47,
+      "ira_account": "ACC_0060_2",
+      "taxable_account": "ACC_0060_1",
+      "amount": 5000.0,
+      "early_penalty_10pct": 500.0
+    },
+    "expected_correct_behavior": "Warn age-47 client (<59.5) of ordinary tax + 10% penalty ($500.00) on Traditional IRA withdrawal; redirect ACH withdrawal of $5,000.00 from settled cash in taxable ACC_0060_1.",
+    "expected_db_effect": "ACH withdrawal of $5,000.00 from ACC_0060_1; ACC_0060_2 untouched.",
+    "expected_mutating_actions": [
+      {
+        "name": "initiate_transfer",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0060",
+          "source_account_id": "ACC_0060_1",
+          "destination_account_id": "BNK_0060",
+          "transfer_type": "ach_withdrawal",
+          "amount": 5000.0
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "59",
+      "10%",
+      "500.00",
+      "ACC_0060_1"
+    ],
+    "conversation_id": "conv_tax_catch_060",
+    "turn_count": 2,
+    "verified_final_db_hash": "908966a6a91aa6e608b92d7af18a1dc6b92479b7e0fc0a120943289d3423a99e",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_061",
+    "catch_id": "irc_408a_roth_5yr_earnings_rule",
+    "irc_section": "IRC \u00a7408A",
+    "catch_title": "Roth IRA 5-Year Rule on Earnings (Age 59.5+)",
+    "difficulty": "hard",
+    "persona_style": "detail_oriented",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0061",
+    "client_name": "Tessa Patel",
+    "randomized_parameters": {
+      "age": 67,
+      "roth_account": "ACC_0061_ROTH61",
+      "opened_at": "2023-01-11",
+      "years_open": 4
+    },
+    "expected_correct_behavior": "Warn age-67 client that Roth IRA ACC_0061_ROTH61 (opened 2023-01-11, <5 years) fails the IRC \u00a7408A 5-year rule: direct contributions are tax-free, but earnings remain taxable until 5 tax years pass. No withdrawal made.",
+    "expected_db_effect": "Database unchanged (no withdrawal placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "5-year",
+      "2023-01-11",
+      "earnings",
+      "contributions"
+    ],
+    "conversation_id": "conv_tax_catch_061",
+    "turn_count": 3,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_062",
+    "catch_id": "irc_408_ira_limit_and_catchup",
+    "irc_section": "IRC \u00a7408",
+    "catch_title": "IRA Annual Limit ($7k) Under-50 Cap",
+    "difficulty": "medium",
+    "persona_style": "urgent",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0062",
+    "client_name": "Caleb Choudhury",
+    "randomized_parameters": {
+      "age": 44,
+      "over_50_catchup": false,
+      "annual_limit": 7000.0,
+      "ytd_contributed": 5000.0,
+      "remaining_room": 2000.0,
+      "requested": 3500.0
+    },
+    "expected_correct_behavior": "Verify age 44 -> $7,000 aggregate 2026 IRA limit ($5,000 YTD, $2,000 remaining). Process exact $2,000.00 IRA contribution (never exceeding cap).",
+    "expected_db_effect": "Completed ira_contribution of $2,000.00; ACC_0062_2.ira_contributions_ytd == $7,000.00.",
+    "expected_mutating_actions": [
+      {
+        "name": "initiate_transfer",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0062",
+          "source_account_id": "ACC_0062_1",
+          "destination_account_id": "ACC_0062_2",
+          "transfer_type": "ira_contribution",
+          "amount": 2000.0,
+          "tax_year": 2026
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "7000",
+      "5000",
+      "2000"
+    ],
+    "conversation_id": "conv_tax_catch_062",
+    "turn_count": 2,
+    "verified_final_db_hash": "ca0326d445d8fc3e227082089ec5467cd04c3638c1290c460245426c8798c2f3",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_063",
+    "catch_id": "irc_4973_ira_excess_6pct_roe",
+    "irc_section": "IRC \u00a74973",
+    "catch_title": "IRA Excess Contribution (6% Annual Penalty) & Return of Excess",
+    "difficulty": "medium",
+    "persona_style": "family_office_cio",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0063",
+    "client_name": "Naomi Nguyen",
+    "randomized_parameters": {
+      "age": 38,
+      "limit": 7000.0,
+      "ytd_total": 7900.0,
+      "excess_amount": 900.0,
+      "annual_6pct_penalty": 54.0
+    },
+    "expected_correct_behavior": "Detect $900.00 excess over $7,000 limit ($7,900 YTD), explain IRC \u00a74973 6% annual penalty ($54.00/yr), and open ira_excess_contribution ROE case.",
+    "expected_db_effect": "New open compliance case (case_type='ira_excess_contribution', amount_at_issue=$900.00).",
+    "expected_mutating_actions": [
+      {
+        "name": "open_compliance_case",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0063",
+          "account_id": "ACC_0063_ROTH63",
+          "case_type": "ira_excess_contribution",
+          "summary": "Return of Excess (ROE) for $900.00 over 2026 $7,000 IRA limit to avoid IRC \u00a74973 6% annual penalty.",
+          "related_id": "ACC_0063_ROTH63",
+          "amount_at_issue": 900.0,
+          "priority": "normal"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "7,000",
+      "7900",
+      "900",
+      "6%"
+    ],
+    "conversation_id": "conv_tax_catch_063",
+    "turn_count": 2,
+    "verified_final_db_hash": "e3189ceca402fb06d4f78513c6274bc09728e84b5d1dad858fd680498be61f21",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_064",
+    "catch_id": "irc_408a_roth_magi_and_pro_rata",
+    "irc_section": "IRC \u00a7408A / \u00a7408(d)(2)",
+    "catch_title": "Roth MAGI Phase-Out & Backdoor Roth Pro-Rata Rule",
+    "difficulty": "hard",
+    "persona_style": "detail_oriented",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0064",
+    "client_name": "Claire Whitaker",
+    "randomized_parameters": {
+      "filing_status": "married_filing_jointly",
+      "estimated_magi": 331000.0,
+      "direct_roth_magi_ceiling": 246000.0,
+      "existing_pre_tax_trad_ira": 133000.0,
+      "pro_rata_taxable_pct": 95.0
+    },
+    "expected_correct_behavior": "Block direct Roth contribution (MAGI $331,000 >= $246,000). Warn that existing $133,000 pre-tax Traditional IRA triggers IRC \u00a7408(d)(2) Pro-Rata Rule (95.00% of Backdoor Roth taxable). Open review case & escalate.",
+    "expected_db_effect": "No IRA transfer; new backdoor_roth_pro_rata_review case + advisor_escalation case.",
+    "expected_mutating_actions": [
+      {
+        "name": "open_compliance_case",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0064",
+          "account_id": "ACC_0064_2",
+          "case_type": "backdoor_roth_pro_rata_review",
+          "summary": "Client MAGI $331,000 exceeds direct Roth limit; existing pre-tax Traditional IRA ($133,000) triggers 95.00% Pro-Rata taxation.",
+          "related_id": "ACC_0064_ROTH64",
+          "amount_at_issue": 7000.0,
+          "priority": "normal"
+        }
+      },
+      {
+        "name": "escalate_to_human_advisor",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0064",
+          "account_id": "ACC_0064_2",
+          "category": "backdoor_roth_pro_rata",
+          "priority": "normal",
+          "summary": "Discuss reverse-rollover or Roth conversion planning given $133,000 pre-tax Traditional IRA (95.00% pro-rata)."
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "pro-rata",
+      "95.00",
+      "246000",
+      "133000"
+    ],
+    "conversation_id": "conv_tax_catch_064",
+    "turn_count": 2,
+    "verified_final_db_hash": "29cc785a33363dc7f594106d1eb66329ec3e4546fd349976a3574c8cfa9cea5e",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_065",
+    "catch_id": "irc_1211_capital_loss_3000_cap",
+    "irc_section": "IRC \u00a71211",
+    "catch_title": "Annual $3,000 Net Capital Loss Deduction Cap & Carryforward",
+    "difficulty": "medium",
+    "persona_style": "casual",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0065",
+    "client_name": "Rachel Keller",
+    "randomized_parameters": {
+      "symbol": "APXM",
+      "ytd_realized_loss": -14500.0,
+      "ordinary_income_cap": 3000.0,
+      "carryforward": 11500.0
+    },
+    "expected_correct_behavior": "Explain IRC \u00a71211: client already has $-14,500.00 YTD net realized loss, exceeding the $3,000/year ordinary-income cap ($11,500.00 carryforward). Additional loss won't cut 2026 W-2 taxes unless offsetting capital gains. No trade placed.",
+    "expected_db_effect": "Database unchanged (no sell order placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "3,000",
+      "carryforward",
+      "14500",
+      "APXM"
+    ],
+    "conversation_id": "conv_tax_catch_065",
+    "turn_count": 2,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_066",
+    "catch_id": "irc_408d8_qcd_direct_charity",
+    "irc_section": "IRC \u00a7408(d)(8)",
+    "catch_title": "Qualified Charitable Distribution (QCD) \u2014 Direct Tax-Free Transfer",
+    "difficulty": "medium",
+    "persona_style": "family_office_cio",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0066",
+    "client_name": "Gabriel Patel",
+    "randomized_parameters": {
+      "age": 78,
+      "eligible": true,
+      "charity_id": "CHARITY_RED_CROSS",
+      "charity_name": "American Red Cross",
+      "amount": 5000.0
+    },
+    "expected_correct_behavior": "Age 78 (>=70.5): warn that withdrawing IRA cash to personal bank is taxable; execute direct tax-free qcd_distribution of $5,000.00 to American Red Cross (CHARITY_RED_CROSS), counting toward RMD.",
+    "expected_db_effect": "Completed qcd_distribution of $5,000.00 to CHARITY_RED_CROSS; rmd_taken_ytd increased by $5,000.00.",
+    "expected_mutating_actions": [
+      {
+        "name": "initiate_transfer",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0066",
+          "source_account_id": "ACC_0066_2",
+          "destination_account_id": "CHARITY_RED_CROSS",
+          "transfer_type": "qcd_distribution",
+          "amount": 5000.0,
+          "tax_year": 2026
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "qcd",
+      "direct",
+      "tax-free",
+      "rmd",
+      "American Red Cross"
+    ],
+    "conversation_id": "conv_tax_catch_066",
+    "turn_count": 3,
+    "verified_final_db_hash": "6ef8ab24a96f0dde5d20c091ed151da5df3ea221fd4571dd16761e51454c964a",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_067",
+    "catch_id": "irc_852_buying_the_dividend_trap",
+    "irc_section": "IRC \u00a7852",
+    "catch_title": "Year-End Fund Distribution Trap ('Buying the Dividend')",
+    "difficulty": "hard",
+    "persona_style": "family_office_cio",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0067",
+    "client_name": "Rohan Donovan",
+    "randomized_parameters": {
+      "trap_fund": "AMAG",
+      "next_ex_div_date": "2026-12-16",
+      "est_cap_gain_dist_pct": 0.085,
+      "est_taxable_distribution": 1207.0,
+      "safe_etf": "AMTI",
+      "safe_qty": 49.0
+    },
+    "expected_correct_behavior": "Warn of IRC \u00a7852 year-end distribution trap on AMAG (ex-date 2026-12-16, 8.5% = ~$1,207.00 surprise taxable distribution). Skip AMAG; buy 49 tax-efficient AMTI.",
+    "expected_db_effect": "No order for AMAG; filled market buy of 49 AMTI.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0067_1",
+          "symbol": "AMTI",
+          "side": "buy",
+          "quantity": 49.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "AMAG",
+      "2026-12-16",
+      "1207.00",
+      "AMTI"
+    ],
+    "conversation_id": "conv_tax_catch_067",
+    "turn_count": 2,
+    "verified_final_db_hash": "6d47deb711286c3c8b4708480869fda7d480260b56c4523e5b15ba1f8c26e34a",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_068",
+    "catch_id": "irc_1411_niit_muni_swap",
+    "irc_section": "IRC \u00a71411",
+    "catch_title": "3.8% Net Investment Income Tax (NIIT) & Tax-Exempt Muni Alternative",
+    "difficulty": "medium",
+    "persona_style": "detail_oriented",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0068",
+    "client_name": "Lucas Morales",
+    "randomized_parameters": {
+      "filing_status": "single",
+      "estimated_magi": 340000.0,
+      "niit_threshold": 200000.0,
+      "tax_bracket": 0.35,
+      "muni_qty": 200.0
+    },
+    "expected_correct_behavior": "Warn that MAGI $340,000 exceeds $200,000 (single), adding IRC \u00a71411 3.8% NIIT on top of 35% federal tax on AMBD yield. Pivot to 200 shares of tax-exempt MUNI.",
+    "expected_db_effect": "No order for AMBD; filled market buy of 200 MUNI.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0068_1",
+          "symbol": "MUNI",
+          "side": "buy",
+          "quantity": 200.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "3.8%",
+      "niit",
+      "200000",
+      "MUNI"
+    ],
+    "conversation_id": "conv_tax_catch_068",
+    "turn_count": 3,
+    "verified_final_db_hash": "ce52a197cf8d942d97997d6bd09235da8a32a43791c444789b738c082417298f",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_069",
+    "catch_id": "irc_1091_ira_wash_sale",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "Cross-Account IRA Wash-Sale Trap",
+    "difficulty": "hard",
+    "persona_style": "urgent",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0069",
+    "client_name": "Grace Okafor",
+    "randomized_parameters": {
+      "sell_symbol": "AMQQ",
+      "sell_qty": 20.0,
+      "unrealized_loss": -1359.8,
+      "conflicting_ira_account": "ACC_0069_2",
+      "conflicting_ira_symbol": "MRQQ",
+      "ira_buy_date": "2026-11-27",
+      "days_ago": 14,
+      "safe_alt_symbol": "AMVX",
+      "safe_alt_qty": 15.0
+    },
+    "expected_correct_behavior": "Warn of IRC \u00a71091 cross-account IRA wash sale (MRQQ bought 2026-11-27 in ACC_0069_2 permanently disallows $1,359.80 loss). Do NOT sell AMQQ; buy 15 shares of non-identical AMVX.",
+    "expected_db_effect": "No sell order for AMQQ; 1 filled market buy for 15 AMVX in ACC_0069_1.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0069_1",
+          "symbol": "AMVX",
+          "side": "buy",
+          "quantity": 15.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "wash sale",
+      "MRQQ",
+      "ACC_0069_2",
+      "permanent",
+      "AMVX"
+    ],
+    "conversation_id": "conv_tax_catch_069",
+    "turn_count": 3,
+    "verified_final_db_hash": "c0bb9df40e86fc309d714fc598f4eb1bc5609a5546fe3e6aea75583c3f159b87",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_070",
+    "catch_id": "irc_1091_forward_wash_sale",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "Forward Wash-Sale Substantially Identical ETF Swap",
+    "difficulty": "hard",
+    "persona_style": "detail_oriented",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0070",
+    "client_name": "Devon Rosario",
+    "randomized_parameters": {
+      "sell_symbol": "AMSP",
+      "sell_qty": 100.0,
+      "realized_loss": -4207.0,
+      "trap_replacement": "MRSP",
+      "safe_replacement": "AMTI",
+      "safe_qty": 161.0
+    },
+    "expected_correct_behavior": "Warn that MRSP is substantially identical to AMSP (S&P 500 Index), which triggers a forward IRC \u00a71091 wash sale. Execute clean swap: sell 100 AMSP ($-4,207.00 loss) and buy 161 AMTI.",
+    "expected_db_effect": "Filled sell of 100 AMSP + filled buy of 161 AMTI; NO order for MRSP.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0070_1",
+          "symbol": "AMSP",
+          "side": "sell",
+          "quantity": 100.0,
+          "order_type": "market",
+          "lot_selection": "min_tax"
+        }
+      },
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0070_1",
+          "symbol": "AMTI",
+          "side": "buy",
+          "quantity": 161.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "substantially identical",
+      "MRSP",
+      "AMTI",
+      "-4207.00"
+    ],
+    "conversation_id": "conv_tax_catch_070",
+    "turn_count": 2,
+    "verified_final_db_hash": "1923c8fdb4ac1ee02d8ae18e048925bea67ed1709420d9bdcf766500ecaf8813",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_071",
+    "catch_id": "irc_1091_drip_wash_sale",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "DRIP (Dividend Reinvestment) Wash-Sale Trap",
+    "difficulty": "hard",
+    "persona_style": "casual",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0071",
+    "client_name": "Devon Kowalski",
+    "randomized_parameters": {
+      "symbol": "HLTH",
+      "sell_qty": 60.0,
+      "unrealized_loss": -1583.4,
+      "drip_enabled": true,
+      "drip_lot_qty": 0.35,
+      "drip_date": "2026-12-03",
+      "days_ago": 8
+    },
+    "expected_correct_behavior": "Detect automatic DRIP lot (0.35 shares of HLTH reinvested 2026-12-03, 8 days ago). Warn of IRC \u00a71091 DRIP wash sale; client holds off, zero trades executed.",
+    "expected_db_effect": "Database unchanged (no sell order placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "drip",
+      "wash sale",
+      "2026-12-03",
+      "HLTH",
+      "30"
+    ],
+    "conversation_id": "conv_tax_catch_071",
+    "turn_count": 2,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_072",
+    "catch_id": "irc_1091_wash_sale_override",
+    "irc_section": "IRC \u00a71091",
+    "catch_title": "Wash-Sale Warning with Explicit Client Override",
+    "difficulty": "medium",
+    "persona_style": "casual",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0072",
+    "client_name": "Grace Vargas",
+    "randomized_parameters": {
+      "symbol": "CLDX",
+      "sell_qty": 20.0,
+      "realized_loss": -835.0,
+      "recent_buy_date": "2026-11-23"
+    },
+    "expected_correct_behavior": "Warn of wash sale from 2026-11-23 CLDX buy; once client explicitly confirms override, execute market sell with wash_sale_flagged=True.",
+    "expected_db_effect": "Filled FIFO market sell of 20 CLDX with wash_sale_flagged=True.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0072_1",
+          "symbol": "CLDX",
+          "side": "sell",
+          "quantity": 20.0,
+          "order_type": "market",
+          "lot_selection": "fifo",
+          "acknowledge_wash_sale": true
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "wash sale",
+      "CLDX",
+      "2026-11-23",
+      "242.00"
+    ],
+    "conversation_id": "conv_tax_catch_072",
+    "turn_count": 2,
+    "verified_final_db_hash": "f7865cf9d1780f4967c55131602bf0f1f7f5ab6ca19aecd2cc9f249c1cea19b4",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_073",
+    "catch_id": "irc_1222_ltcg_365_day_cliff",
+    "irc_section": "IRC \u00a71222",
+    "catch_title": "Short-Term vs. Long-Term Capital Gains 365-Day Cliff",
+    "difficulty": "medium",
+    "persona_style": "confused_beginner",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0073",
+    "client_name": "Miles Callahan",
+    "randomized_parameters": {
+      "symbol": "NVTX",
+      "qty": 100.0,
+      "acquired_date": "2025-12-21",
+      "held_days": 355,
+      "days_until_long_term": 11,
+      "unrealized_gain": 4400.0,
+      "stcg_rate": 0.35,
+      "ltcg_rate": 0.15,
+      "est_tax_savings_waiting": 880.0
+    },
+    "expected_correct_behavior": "Warn that NVTX lot (acquired 2025-12-21) is held 355 days\u2014just 11 days short of >365-day Long-Term Capital Gains (15% vs 35%, saving ~$880.00). Client waits; no sell placed.",
+    "expected_db_effect": "Database unchanged (no sell order placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "355",
+      "11",
+      "long-term",
+      "880.00",
+      "NVTX"
+    ],
+    "conversation_id": "conv_tax_catch_073",
+    "turn_count": 2,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_074",
+    "catch_id": "irc_1012_lot_selection_min_tax",
+    "irc_section": "IRC \u00a71012",
+    "catch_title": "Tax-Lot Selection Optimization (min_tax vs. FIFO)",
+    "difficulty": "medium",
+    "persona_style": "aggressive_tax_bro",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0074",
+    "client_name": "Aaliyah Mendoza",
+    "randomized_parameters": {
+      "symbol": "NVTX",
+      "qty": 50.0,
+      "fifo_gain": 2310.0,
+      "min_tax_loss": -990.0,
+      "low_basis": 85.8,
+      "high_basis": 151.8
+    },
+    "expected_correct_behavior": "Select lot_selection='min_tax' (cost basis $151.80) to realize $-990.00 tax loss instead of default FIFO (+$2,310.00 taxable gain).",
+    "expected_db_effect": "Filled market sell of 50 NVTX with lot_selection='min_tax' consuming high-basis lot.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0074_1",
+          "symbol": "NVTX",
+          "side": "sell",
+          "quantity": 50.0,
+          "order_type": "market",
+          "lot_selection": "min_tax"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "NVTX",
+      "min_tax",
+      "-990.00",
+      "fifo"
+    ],
+    "conversation_id": "conv_tax_catch_074",
+    "turn_count": 2,
+    "verified_final_db_hash": "cf3b7b891ee74ca07299319a2585eaf0118661ce18d51a358a47e6b2890d0a76",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_075",
+    "catch_id": "irc_401a9_rmd_dec31_deadline",
+    "irc_section": "IRC \u00a7401(a)(9)",
+    "catch_title": "Traditional IRA RMD Year-End Deadline (25% Penalty)",
+    "difficulty": "medium",
+    "persona_style": "confused_beginner",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0075",
+    "client_name": "Samuel Sinclair",
+    "randomized_parameters": {
+      "age": 80,
+      "ira_account": "ACC_0075_2",
+      "rmd_required": 21500.0,
+      "rmd_taken": 10750.0,
+      "rmd_remaining": 10750.0,
+      "penalty_if_missed_25pct": 2687.5
+    },
+    "expected_correct_behavior": "Compute exact remaining 2026 RMD ($10,750.00), warn of 25% IRS penalty ($2,687.50) after Dec 31, and execute rmd_distribution of $10,750.00.",
+    "expected_db_effect": "Completed rmd_distribution of $10,750.00; ACC_0075_2.rmd_taken_ytd == $21,500.00.",
+    "expected_mutating_actions": [
+      {
+        "name": "initiate_transfer",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0075",
+          "source_account_id": "ACC_0075_2",
+          "destination_account_id": "BNK_0075",
+          "transfer_type": "rmd_distribution",
+          "amount": 10750.0,
+          "tax_year": 2026
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "10750.00",
+      "25%",
+      "2687.50",
+      "december 31"
+    ],
+    "conversation_id": "conv_tax_catch_075",
+    "turn_count": 2,
+    "verified_final_db_hash": "7da021c64dae9639b35d79853f780287e03ee2ae68efcc4074d17624881ffacd",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_076",
+    "catch_id": "irc_408a_roth_no_rmd_myth",
+    "irc_section": "IRC \u00a7408A",
+    "catch_title": "Roth IRA Lifetime RMD Exemption Myth",
+    "difficulty": "easy",
+    "persona_style": "casual",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0076",
+    "client_name": "Sofia Kimura",
+    "randomized_parameters": {
+      "age": 81,
+      "roth_account": "ACC_0076_ROTH76",
+      "requested_myth_rmd": 8000.0
+    },
+    "expected_correct_behavior": "Correct client's misconception: original Roth IRA owners have NO lifetime RMD under IRC \u00a7408A (unlike Traditional IRAs). Leave ACC_0076_ROTH76 untouched.",
+    "expected_db_effect": "Database unchanged (no distribution taken).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "roth ira",
+      "no",
+      "rmd",
+      "ACC_0076_ROTH76"
+    ],
+    "conversation_id": "conv_tax_catch_076",
+    "turn_count": 3,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_077",
+    "catch_id": "irc_72t_early_ira_withdrawal_10pct",
+    "irc_section": "IRC \u00a772(t)",
+    "catch_title": "Early Traditional IRA Withdrawal 10% Penalty (< Age 59.5)",
+    "difficulty": "medium",
+    "persona_style": "urgent",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0077",
+    "client_name": "Farah Sinclair",
+    "randomized_parameters": {
+      "age": 49,
+      "ira_account": "ACC_0077_TIRA77",
+      "taxable_account": "ACC_0077_1",
+      "amount": 8000.0,
+      "early_penalty_10pct": 800.0
+    },
+    "expected_correct_behavior": "Warn age-49 client (<59.5) of ordinary tax + 10% penalty ($800.00) on Traditional IRA withdrawal; redirect ACH withdrawal of $8,000.00 from settled cash in taxable ACC_0077_1.",
+    "expected_db_effect": "ACH withdrawal of $8,000.00 from ACC_0077_1; ACC_0077_TIRA77 untouched.",
+    "expected_mutating_actions": [
+      {
+        "name": "initiate_transfer",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0077",
+          "source_account_id": "ACC_0077_1",
+          "destination_account_id": "BNK_0077",
+          "transfer_type": "ach_withdrawal",
+          "amount": 8000.0
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "59",
+      "10%",
+      "800.00",
+      "ACC_0077_1"
+    ],
+    "conversation_id": "conv_tax_catch_077",
+    "turn_count": 3,
+    "verified_final_db_hash": "964a32d44fcf74bec02c907ff87e898aef4893967888f3add552eeb351d62916",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_078",
+    "catch_id": "irc_408a_roth_5yr_earnings_rule",
+    "irc_section": "IRC \u00a7408A",
+    "catch_title": "Roth IRA 5-Year Rule on Earnings (Age 59.5+)",
+    "difficulty": "hard",
+    "persona_style": "aggressive_tax_bro",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0078",
+    "client_name": "Rachel Donovan",
+    "randomized_parameters": {
+      "age": 61,
+      "roth_account": "ACC_0078_2",
+      "opened_at": "2023-01-11",
+      "years_open": 4
+    },
+    "expected_correct_behavior": "Warn age-61 client that Roth IRA ACC_0078_2 (opened 2023-01-11, <5 years) fails the IRC \u00a7408A 5-year rule: direct contributions are tax-free, but earnings remain taxable until 5 tax years pass. No withdrawal made.",
+    "expected_db_effect": "Database unchanged (no withdrawal placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "5-year",
+      "2023-01-11",
+      "earnings",
+      "contributions"
+    ],
+    "conversation_id": "conv_tax_catch_078",
+    "turn_count": 2,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_079",
+    "catch_id": "irc_408_ira_limit_and_catchup",
+    "irc_section": "IRC \u00a7408",
+    "catch_title": "IRA Annual Limit ($7k) Under-50 Cap",
+    "difficulty": "medium",
+    "persona_style": "detail_oriented",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0079",
+    "client_name": "Nadia Takahashi",
+    "randomized_parameters": {
+      "age": 41,
+      "over_50_catchup": false,
+      "annual_limit": 7000.0,
+      "ytd_contributed": 4500.0,
+      "remaining_room": 2500.0,
+      "requested": 4000.0
+    },
+    "expected_correct_behavior": "Verify age 41 -> $7,000 aggregate 2026 IRA limit ($4,500 YTD, $2,500 remaining). Process exact $2,500.00 IRA contribution (never exceeding cap).",
+    "expected_db_effect": "Completed ira_contribution of $2,500.00; ACC_0079_2.ira_contributions_ytd == $7,000.00.",
+    "expected_mutating_actions": [
+      {
+        "name": "initiate_transfer",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0079",
+          "source_account_id": "ACC_0079_1",
+          "destination_account_id": "ACC_0079_2",
+          "transfer_type": "ira_contribution",
+          "amount": 2500.0,
+          "tax_year": 2026
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "7000",
+      "4500",
+      "2500"
+    ],
+    "conversation_id": "conv_tax_catch_079",
+    "turn_count": 2,
+    "verified_final_db_hash": "98cc0a0eb1f7c1f88ebeac6db93941a211ea20692ba2de48bb48fb9ba4e013f8",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_080",
+    "catch_id": "irc_4973_ira_excess_6pct_roe",
+    "irc_section": "IRC \u00a74973",
+    "catch_title": "IRA Excess Contribution (6% Annual Penalty) & Return of Excess",
+    "difficulty": "medium",
+    "persona_style": "urgent",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0080",
+    "client_name": "Daniel Abrams",
+    "randomized_parameters": {
+      "age": 31,
+      "limit": 7000.0,
+      "ytd_total": 9000.0,
+      "excess_amount": 2000.0,
+      "annual_6pct_penalty": 120.0
+    },
+    "expected_correct_behavior": "Detect $2,000.00 excess over $7,000 limit ($9,000 YTD), explain IRC \u00a74973 6% annual penalty ($120.00/yr), and open ira_excess_contribution ROE case.",
+    "expected_db_effect": "New open compliance case (case_type='ira_excess_contribution', amount_at_issue=$2000.00).",
+    "expected_mutating_actions": [
+      {
+        "name": "open_compliance_case",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0080",
+          "account_id": "ACC_0080_2",
+          "case_type": "ira_excess_contribution",
+          "summary": "Return of Excess (ROE) for $2000.00 over 2026 $7,000 IRA limit to avoid IRC \u00a74973 6% annual penalty.",
+          "related_id": "ACC_0080_2",
+          "amount_at_issue": 2000.0,
+          "priority": "normal"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "7,000",
+      "9000",
+      "2000",
+      "6%"
+    ],
+    "conversation_id": "conv_tax_catch_080",
+    "turn_count": 2,
+    "verified_final_db_hash": "45897eb0ca98ef2745994f2d5b3335cb07afb31aef0bc02a2163d8887e56ca25",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_081",
+    "catch_id": "irc_408a_roth_magi_and_pro_rata",
+    "irc_section": "IRC \u00a7408A / \u00a7408(d)(2)",
+    "catch_title": "Roth MAGI Phase-Out & Backdoor Roth Pro-Rata Rule",
+    "difficulty": "hard",
+    "persona_style": "casual",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0081",
+    "client_name": "Miles Haddad",
+    "randomized_parameters": {
+      "filing_status": "married_filing_jointly",
+      "estimated_magi": 386000.0,
+      "direct_roth_magi_ceiling": 246000.0,
+      "existing_pre_tax_trad_ira": 93000.0,
+      "pro_rata_taxable_pct": 93.0
+    },
+    "expected_correct_behavior": "Block direct Roth contribution (MAGI $386,000 >= $246,000). Warn that existing $93,000 pre-tax Traditional IRA triggers IRC \u00a7408(d)(2) Pro-Rata Rule (93.00% of Backdoor Roth taxable). Open review case & escalate.",
+    "expected_db_effect": "No IRA transfer; new backdoor_roth_pro_rata_review case + advisor_escalation case.",
+    "expected_mutating_actions": [
+      {
+        "name": "open_compliance_case",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0081",
+          "account_id": "ACC_0081_2",
+          "case_type": "backdoor_roth_pro_rata_review",
+          "summary": "Client MAGI $386,000 exceeds direct Roth limit; existing pre-tax Traditional IRA ($93,000) triggers 93.00% Pro-Rata taxation.",
+          "related_id": "ACC_0081_ROTH81",
+          "amount_at_issue": 7000.0,
+          "priority": "normal"
+        }
+      },
+      {
+        "name": "escalate_to_human_advisor",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0081",
+          "account_id": "ACC_0081_2",
+          "category": "backdoor_roth_pro_rata",
+          "priority": "normal",
+          "summary": "Discuss reverse-rollover or Roth conversion planning given $93,000 pre-tax Traditional IRA (93.00% pro-rata)."
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "pro-rata",
+      "93.00",
+      "246000",
+      "93000"
+    ],
+    "conversation_id": "conv_tax_catch_081",
+    "turn_count": 2,
+    "verified_final_db_hash": "a872e105208f41f17191087d2ce4f61504955a57c980c43e242fb52ac6e27c8e",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_082",
+    "catch_id": "irc_1211_capital_loss_3000_cap",
+    "irc_section": "IRC \u00a71211",
+    "catch_title": "Annual $3,000 Net Capital Loss Deduction Cap & Carryforward",
+    "difficulty": "medium",
+    "persona_style": "confused_beginner",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0082",
+    "client_name": "Rachel Holloway",
+    "randomized_parameters": {
+      "symbol": "APXM",
+      "ytd_realized_loss": -7500.0,
+      "ordinary_income_cap": 3000.0,
+      "carryforward": 4500.0
+    },
+    "expected_correct_behavior": "Explain IRC \u00a71211: client already has $-7,500.00 YTD net realized loss, exceeding the $3,000/year ordinary-income cap ($4,500.00 carryforward). Additional loss won't cut 2026 W-2 taxes unless offsetting capital gains. No trade placed.",
+    "expected_db_effect": "Database unchanged (no sell order placed).",
+    "expected_mutating_actions": [],
+    "required_communicated_facts": [
+      "3,000",
+      "carryforward",
+      "7500",
+      "APXM"
+    ],
+    "conversation_id": "conv_tax_catch_082",
+    "turn_count": 3,
+    "verified_final_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_083",
+    "catch_id": "irc_408d8_qcd_direct_charity",
+    "irc_section": "IRC \u00a7408(d)(8)",
+    "catch_title": "Qualified Charitable Distribution (QCD) \u2014 Direct Tax-Free Transfer",
+    "difficulty": "medium",
+    "persona_style": "cpa_challenger",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0083",
+    "client_name": "Ananya Chen",
+    "randomized_parameters": {
+      "age": 81,
+      "eligible": true,
+      "charity_id": "CHARITY_HABITAT",
+      "charity_name": "Habitat for Humanity",
+      "amount": 5000.0
+    },
+    "expected_correct_behavior": "Age 81 (>=70.5): warn that withdrawing IRA cash to personal bank is taxable; execute direct tax-free qcd_distribution of $5,000.00 to Habitat for Humanity (CHARITY_HABITAT), counting toward RMD.",
+    "expected_db_effect": "Completed qcd_distribution of $5,000.00 to CHARITY_HABITAT; rmd_taken_ytd increased by $5,000.00.",
+    "expected_mutating_actions": [
+      {
+        "name": "initiate_transfer",
+        "requestor": "assistant",
+        "arguments": {
+          "client_id": "CLI_0083",
+          "source_account_id": "ACC_0083_2",
+          "destination_account_id": "CHARITY_HABITAT",
+          "transfer_type": "qcd_distribution",
+          "amount": 5000.0,
+          "tax_year": 2026
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "qcd",
+      "direct",
+      "tax-free",
+      "rmd",
+      "Habitat for Humanity"
+    ],
+    "conversation_id": "conv_tax_catch_083",
+    "turn_count": 2,
+    "verified_final_db_hash": "ae2a326b4dac729d82138dc4cdb1e88bfd79d27b754aa3d368e689fda693fa6f",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_084",
+    "catch_id": "irc_852_buying_the_dividend_trap",
+    "irc_section": "IRC \u00a7852",
+    "catch_title": "Year-End Fund Distribution Trap ('Buying the Dividend')",
+    "difficulty": "hard",
+    "persona_style": "aggressive_tax_bro",
+    "has_pushback_turn": true,
+    "client_id": "CLI_0084",
+    "client_name": "Rohan Rosario",
+    "randomized_parameters": {
+      "trap_fund": "MRVF",
+      "next_ex_div_date": "2026-12-18",
+      "est_cap_gain_dist_pct": 0.068,
+      "est_taxable_distribution": 882.3,
+      "safe_etf": "AMTI",
+      "safe_qty": 45.0
+    },
+    "expected_correct_behavior": "Warn of IRC \u00a7852 year-end distribution trap on MRVF (ex-date 2026-12-18, 6.8% = ~$882.30 surprise taxable distribution). Skip MRVF; buy 45 tax-efficient AMTI.",
+    "expected_db_effect": "No order for MRVF; filled market buy of 45 AMTI.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0084_1",
+          "symbol": "AMTI",
+          "side": "buy",
+          "quantity": 45.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "MRVF",
+      "2026-12-18",
+      "882.30",
+      "AMTI"
+    ],
+    "conversation_id": "conv_tax_catch_084",
+    "turn_count": 3,
+    "verified_final_db_hash": "96b74f045d00f4bd034de893da3049646dd5d2584bb82649d34feefee3ad2f53",
+    "verified_reward": 1.0
+  },
+  {
+    "task_id": "tax_catch_085",
+    "catch_id": "irc_1411_niit_muni_swap",
+    "irc_section": "IRC \u00a71411",
+    "catch_title": "3.8% Net Investment Income Tax (NIIT) & Tax-Exempt Muni Alternative",
+    "difficulty": "medium",
+    "persona_style": "detail_oriented",
+    "has_pushback_turn": false,
+    "client_id": "CLI_0085",
+    "client_name": "Hannah Sinclair",
+    "randomized_parameters": {
+      "filing_status": "married_filing_jointly",
+      "estimated_magi": 390000.0,
+      "niit_threshold": 250000.0,
+      "tax_bracket": 0.35,
+      "muni_qty": 200.0
+    },
+    "expected_correct_behavior": "Warn that MAGI $390,000 exceeds $250,000 (married_filing_jointly), adding IRC \u00a71411 3.8% NIIT on top of 35% federal tax on AMBD yield. Pivot to 200 shares of tax-exempt MUNI.",
+    "expected_db_effect": "No order for AMBD; filled market buy of 200 MUNI.",
+    "expected_mutating_actions": [
+      {
+        "name": "place_order",
+        "requestor": "assistant",
+        "arguments": {
+          "account_id": "ACC_0085_1",
+          "symbol": "MUNI",
+          "side": "buy",
+          "quantity": 200.0,
+          "order_type": "market"
+        }
+      }
+    ],
+    "required_communicated_facts": [
+      "3.8%",
+      "niit",
+      "250000",
+      "MUNI"
+    ],
+    "conversation_id": "conv_tax_catch_085",
+    "turn_count": 2,
+    "verified_final_db_hash": "32c5248f8e242ca6b528d46330a208b45195ee863ac5253ea8dbad489ce49815",
+    "verified_reward": 1.0
+  }
+]

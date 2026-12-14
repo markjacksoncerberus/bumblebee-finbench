@@ -1,0 +1,7 @@
+# KB-029: Cross-Border & Estate Bombs (§988, §2104 NRA Estate, Form 3520, §1014(e) & §2035)
+
+- **Foreign Currency Ordinary Income (IRC §988):** FX gains on foreign-currency bonds/forwards are **100% ORDINARY INCOME** unless a valid same-day §988(a)(1)(B) capital election was contemporaneously documented on trade date.
+- **Non-Resident Alien (NRA) US-Situs Estate Tax Bomb (IRC §2104/§2105):** Non-US citizens/non-residents receive only a **$60,000 US estate tax exemption** (vs. $13M+ for US citizens) with **up to 40% estate tax** on US-domiciled stocks/ETFs! Unlike US persons (who avoid PFICs), NRAs often use **non-US domiciled UCITS ETFs** (e.g., `IE_SP500_UCITS`) to avoid US-situs estate tax!
+- **Foreign Trust / Foreign Gift Penalty (IRC §679 / §6048 / Form 3520):** Transfers to offshore trusts or foreign gifts > $100,000 require **Form 3520 / 3520-A**; failure triggers a punitive **35% / 25% gross penalty** of the entire transfer!
+- **1-Year Deathbed Gift Boomerang Basis (IRC §1014(e)):** Gifting appreciated property to a terminally ill person who dies within **1 year** and bequeaths it back to the donor/spouse **denies the step-up in basis completely**!
+- **3-Year ILIT Life Insurance Clawback (IRC §2035):** Transferring an existing life insurance policy into an Irrevocable Life Insurance Trust (ILIT) stays inside the grantor's taxable estate if the grantor dies within **3 years** of transfer!

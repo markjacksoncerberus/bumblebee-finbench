@@ -1,0 +1,21 @@
+# Python & pytest caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.DS_Store
+
+# Large sharded multi-thousand corpora (distributed via GitHub Release v1.0.0 & reproducible via CLI)
+data/mega_corpus_3000/
+data/blackrock_uhnw_5000/
+data/bleeding_edge_finance_6000/
+data/frontier_finance_10000/
+
+# Release staging archives
+release_assets/
+*.tar.gz

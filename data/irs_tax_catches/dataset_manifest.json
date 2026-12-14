@@ -1,0 +1,45 @@
+{
+  "dataset_name": "tau_wealth_tax_catches",
+  "suite": "tax_catches",
+  "version": "0.2.0",
+  "seed": 2026,
+  "reference_date": "2026-12-11",
+  "initial_db_hash": "2459c2b70367fcafeb3d6762bc4f9107dbfa6e59dcb644e88b3dd8a0e3158594",
+  "counts": {
+    "clients": 100,
+    "linked_banks": 100,
+    "accounts": 208,
+    "securities": 26,
+    "tax_lots": 521,
+    "orders": 526,
+    "transfers": 317,
+    "compliance_cases": 40,
+    "total_transactions": 843,
+    "knowledge_base_docs": 30,
+    "tasks": 85,
+    "gold_conversations": 85,
+    "unique_scenarios_in_catalog": 17,
+    "special_assets": 0,
+    "related_entities": 0
+  },
+  "verification": {
+    "all_gold_conversations_passed": true,
+    "passed_count": 85,
+    "total_tasks": 85
+  },
+  "tabular_exports": {
+    "csv_files": [
+      "accounts.csv",
+      "clients.csv",
+      "compliance_cases.csv",
+      "expected_outcomes.csv",
+      "linked_banks.csv",
+      "orders.csv",
+      "securities.csv",
+      "tasks_summary.csv",
+      "tax_lots.csv",
+      "transfers.csv"
+    ],
+    "parquet_files": []
+  }
+}

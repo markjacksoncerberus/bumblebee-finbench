@@ -1,0 +1,1103 @@
+order_id,account_id,client_id,symbol,side,order_type,quantity,limit_price,filled_price,status,lot_selection,created_at,filled_at,settlement_date,wash_sale_flagged,realized_gain_loss,notes
+ORD_0001,ACC_0001_1,CLI_0001,SGOV,buy,market,15.0,,85.53,filled,fifo,2026-03-10,2026-03-10,2026-03-11,False,,Initial acquisition lot LOT_0001
+ORD_0002,ACC_0001_1,CLI_0001,CLDX,buy,market,100.0,,231.66,filled,fifo,2025-06-20,2025-06-20,2025-06-23,False,,Initial acquisition lot LOT_0002
+ORD_0003,ACC_0001_1,CLI_0001,RETL,buy,market,150.0,,92.79,filled,fifo,2025-09-09,2025-09-09,2025-09-10,False,,Initial acquisition lot LOT_0003
+ORD_0004,ACC_0001_1,CLI_0001,MRBD,buy,market,50.0,,110.74,filled,fifo,2026-07-11,2026-07-11,2026-07-13,False,,Initial acquisition lot LOT_0004
+ORD_0005,ACC_0001_1,CLI_0001,MUNI,sell,market,50.0,,53.29,filled,fifo,2026-02-23,2026-02-23,2026-02-24,False,979.75,Historical portfolio rebalance
+ORD_0006,ACC_0002_1,CLI_0002,AMBD,buy,market,40.0,,84.47,filled,fifo,2025-03-12,2025-03-12,2025-03-13,False,,Initial acquisition lot LOT_0006
+ORD_0007,ACC_0002_1,CLI_0002,AMTI,buy,market,40.0,,307.86,filled,fifo,2026-07-01,2026-07-01,2026-07-02,False,,Initial acquisition lot LOT_0007
+ORD_0008,ACC_0002_1,CLI_0002,MUNI,buy,market,100.0,,50.63,filled,fifo,2026-04-10,2026-04-10,2026-04-13,False,,Initial acquisition lot LOT_0008
+ORD_0009,ACC_0002_1,CLI_0002,AMDV,buy,market,75.0,,125.59,filled,fifo,2025-02-05,2025-02-05,2025-02-06,False,,Initial acquisition lot LOT_0009
+ORD_0010,ACC_0002_1,CLI_0002,AMSP,buy,limit,10.0,496.43,,cancelled,fifo,2026-03-22,,,False,,Expired day limit order
+ORD_0011,ACC_0003_1,CLI_0003,AMQQ,buy,market,50.0,,433.7,filled,fifo,2025-07-21,2025-07-21,2025-07-22,False,,Initial acquisition lot LOT_0011
+ORD_0012,ACC_0003_1,CLI_0003,ENGY,buy,market,15.0,,75.88,filled,fifo,2026-06-12,2026-06-12,2026-06-15,False,,Initial acquisition lot LOT_0012
+ORD_0013,ACC_0003_1,CLI_0003,MRQQ,buy,market,75.0,,584.08,filled,fifo,2025-08-27,2025-08-27,2025-08-28,False,,Initial acquisition lot LOT_0013
+ORD_0014,ACC_0003_1,CLI_0003,MRBD,buy,market,40.0,,112.0,filled,fifo,2025-01-23,2025-01-23,2025-01-24,False,,Initial acquisition lot LOT_0014
+ORD_0015,ACC_0003_1,CLI_0003,FINX,buy,market,50.0,,80.27,filled,fifo,2025-10-31,2025-10-31,2025-11-03,False,,Initial acquisition lot LOT_0015
+ORD_0016,ACC_0003_1,CLI_0003,AMBD,buy,limit,20.0,87.64,,cancelled,fifo,2026-03-20,,,False,,Expired day limit order
+ORD_0017,ACC_0003_1,CLI_0003,MRSP,sell,market,20.0,,559.08,filled,fifo,2026-10-06,2026-10-06,2026-10-07,False,-283.48,Historical portfolio rebalance
+ORD_0018,ACC_0004_1,CLI_0004,MRQQ,buy,market,50.0,,475.28,filled,fifo,2025-11-17,2025-11-17,2025-11-18,False,,Initial acquisition lot LOT_0017
+ORD_0019,ACC_0004_1,CLI_0004,APXM,buy,market,100.0,,200.59,filled,fifo,2025-12-16,2025-12-16,2025-12-17,False,,Initial acquisition lot LOT_0018
+ORD_0020,ACC_0004_1,CLI_0004,STRM,buy,market,75.0,,148.03,filled,fifo,2026-04-14,2026-04-14,2026-04-15,False,,Initial acquisition lot LOT_0019
+ORD_0021,ACC_0004_1,CLI_0004,QBIT,sell,market,20.0,,27.52,filled,fifo,2026-07-10,2026-07-10,2026-07-13,False,809.11,Historical portfolio rebalance
+ORD_0022,ACC_0005_1,CLI_0005,SOLR,buy,market,100.0,,67.89,filled,fifo,2026-10-05,2026-10-05,2026-10-06,False,,Initial acquisition lot LOT_0021
+ORD_0023,ACC_0005_1,CLI_0005,APXM,buy,market,40.0,,167.21,filled,fifo,2025-12-21,2025-12-21,2025-12-22,False,,Initial acquisition lot LOT_0022
+ORD_0024,ACC_0005_1,CLI_0005,SGOV,buy,market,15.0,,96.38,filled,fifo,2025-05-29,2025-05-29,2025-05-30,False,,Initial acquisition lot LOT_0023
+ORD_0025,ACC_0005_1,CLI_0005,ENGY,buy,limit,10.0,87.32,,cancelled,fifo,2026-07-27,,,False,,Expired day limit order
+ORD_0026,ACC_0006_1,CLI_0006,RETL,buy,market,100.0,,77.55,filled,fifo,2025-03-31,2025-03-31,2025-04-01,False,,Initial acquisition lot LOT_0025
+ORD_0027,ACC_0006_1,CLI_0006,BIOV,buy,market,40.0,,46.14,filled,fifo,2025-06-18,2025-06-18,2025-06-19,False,,Initial acquisition lot LOT_0026
+ORD_0028,ACC_0006_1,CLI_0006,AMSP,buy,market,150.0,,614.9,filled,fifo,2025-10-02,2025-10-02,2025-10-03,False,,Initial acquisition lot LOT_0027
+ORD_0029,ACC_0006_1,CLI_0006,APXM,buy,limit,30.0,196.58,,cancelled,fifo,2026-08-14,,,False,,Expired day limit order
+ORD_0030,ACC_0006_1,CLI_0006,CLDX,sell,market,50.0,,246.39,filled,fifo,2026-03-21,2026-03-21,2026-03-23,False,-305.35,Historical portfolio rebalance
+ORD_0031,ACC_0007_1,CLI_0007,QBIT,buy,market,100.0,,31.3,filled,fifo,2026-08-13,2026-08-13,2026-08-14,False,,Initial acquisition lot LOT_0029
+ORD_0032,ACC_0007_1,CLI_0007,AMSP,buy,market,15.0,,533.74,filled,fifo,2025-02-12,2025-02-12,2025-02-13,False,,Initial acquisition lot LOT_0030
+ORD_0033,ACC_0007_1,CLI_0007,FINX,buy,market,75.0,,91.88,filled,fifo,2026-01-25,2026-01-25,2026-01-26,False,,Initial acquisition lot LOT_0031
+ORD_0034,ACC_0007_1,CLI_0007,AMBD,buy,market,25.0,,75.5,filled,fifo,2024-12-31,2024-12-31,2025-01-01,False,,Initial acquisition lot LOT_0032
+ORD_0035,ACC_0007_1,CLI_0007,SOLR,buy,limit,50.0,70.56,,cancelled,fifo,2026-04-20,,,False,,Expired day limit order
+ORD_0036,ACC_0008_1,CLI_0008,AMQQ,buy,market,100.0,,465.41,filled,fifo,2025-10-20,2025-10-20,2025-10-21,False,,Initial acquisition lot LOT_0034
+ORD_0037,ACC_0008_1,CLI_0008,STRM,buy,market,15.0,,131.95,filled,fifo,2024-12-30,2024-12-30,2024-12-31,False,,Initial acquisition lot LOT_0035
+ORD_0038,ACC_0008_1,CLI_0008,SGOV,buy,market,25.0,,90.71,filled,fifo,2026-10-11,2026-10-11,2026-10-12,False,,Initial acquisition lot LOT_0036
+ORD_0039,ACC_0008_1,CLI_0008,HLTH,buy,market,25.0,,140.35,filled,fifo,2026-08-09,2026-08-09,2026-08-10,False,,Initial acquisition lot LOT_0037
+ORD_0040,ACC_0008_1,CLI_0008,BIOV,buy,market,50.0,,42.05,filled,fifo,2024-12-26,2024-12-26,2024-12-27,False,,Initial acquisition lot LOT_0038
+ORD_0041,ACC_0008_1,CLI_0008,QBIT,sell,market,20.0,,27.33,filled,fifo,2026-10-21,2026-10-21,2026-10-22,False,73.99,Historical portfolio rebalance
+ORD_0042,ACC_0008_1,CLI_0008,CLDX,sell,market,30.0,,223.85,filled,fifo,2026-06-28,2026-06-28,2026-06-29,False,-349.58,Historical portfolio rebalance
+ORD_0043,ACC_0009_1,CLI_0009,RETL,buy,market,150.0,,74.29,filled,fifo,2026-04-10,2026-04-10,2026-04-13,False,,Initial acquisition lot LOT_0040
+ORD_0044,ACC_0009_1,CLI_0009,AMDV,buy,market,25.0,,100.6,filled,fifo,2025-08-13,2025-08-13,2025-08-14,False,,Initial acquisition lot LOT_0041
+ORD_0045,ACC_0009_1,CLI_0009,SOLR,buy,market,25.0,,66.38,filled,fifo,2025-04-17,2025-04-17,2025-04-18,False,,Initial acquisition lot LOT_0042
+ORD_0046,ACC_0009_1,CLI_0009,AMQQ,buy,market,150.0,,578.97,filled,fifo,2025-04-29,2025-04-29,2025-04-30,False,,Initial acquisition lot LOT_0043
+ORD_0047,ACC_0009_1,CLI_0009,ENGY,buy,limit,50.0,81.85,,cancelled,fifo,2025-12-20,,,False,,Expired day limit order
+ORD_0048,ACC_0010_1,CLI_0010,QBIT,buy,market,100.0,,24.07,filled,fifo,2025-07-30,2025-07-30,2025-07-31,False,,Initial acquisition lot LOT_0045
+ORD_0049,ACC_0010_1,CLI_0010,AMDV,buy,market,50.0,,109.06,filled,fifo,2025-03-23,2025-03-23,2025-03-24,False,,Initial acquisition lot LOT_0046
+ORD_0050,ACC_0010_1,CLI_0010,NVTX,buy,market,40.0,,146.61,filled,fifo,2026-06-07,2026-06-07,2026-06-08,False,,Initial acquisition lot LOT_0047
+ORD_0051,ACC_0010_1,CLI_0010,STRM,buy,market,40.0,,156.58,filled,fifo,2026-07-09,2026-07-09,2026-07-10,False,,Initial acquisition lot LOT_0048
+ORD_0052,ACC_0010_1,CLI_0010,SGOV,buy,limit,20.0,105.27,,cancelled,fifo,2026-08-04,,,False,,Expired day limit order
+ORD_0053,ACC_0010_1,CLI_0010,FINX,buy,limit,50.0,99.59,,cancelled,fifo,2026-07-09,,,False,,Expired day limit order
+ORD_0054,ACC_0011_1,CLI_0011,QBIT,buy,market,75.0,,28.19,filled,fifo,2025-09-23,2025-09-23,2025-09-24,False,,Initial acquisition lot LOT_0050
+ORD_0055,ACC_0011_1,CLI_0011,AERO,buy,market,15.0,,214.24,filled,fifo,2025-04-16,2025-04-16,2025-04-17,False,,Initial acquisition lot LOT_0051
+ORD_0056,ACC_0011_1,CLI_0011,AMTI,buy,market,25.0,,260.48,filled,fifo,2025-05-30,2025-05-30,2025-06-02,False,,Initial acquisition lot LOT_0052
+ORD_0057,ACC_0011_1,CLI_0011,MUNI,buy,market,75.0,,45.89,filled,fifo,2026-01-06,2026-01-06,2026-01-07,False,,Initial acquisition lot LOT_0053
+ORD_0058,ACC_0011_1,CLI_0011,MRQQ,buy,market,150.0,,461.21,filled,fifo,2025-06-29,2025-06-29,2025-06-30,False,,Initial acquisition lot LOT_0054
+ORD_0059,ACC_0011_1,CLI_0011,AMTI,sell,market,50.0,,263.41,filled,fifo,2026-08-26,2026-08-26,2026-08-27,False,667.19,Historical portfolio rebalance
+ORD_0060,ACC_0011_1,CLI_0011,QBIT,buy,limit,20.0,28.83,,cancelled,fifo,2026-08-29,,,False,,Expired day limit order
+ORD_0061,ACC_0012_1,CLI_0012,FINX,buy,market,100.0,,114.86,filled,fifo,2025-06-13,2025-06-13,2025-06-16,False,,Initial acquisition lot LOT_0056
+ORD_0062,ACC_0012_1,CLI_0012,AERO,buy,market,15.0,,222.94,filled,fifo,2026-06-12,2026-06-12,2026-06-15,False,,Initial acquisition lot LOT_0057
+ORD_0063,ACC_0012_1,CLI_0012,QBIT,buy,market,25.0,,35.66,filled,fifo,2026-07-15,2026-07-15,2026-07-16,False,,Initial acquisition lot LOT_0058
+ORD_0064,ACC_0012_1,CLI_0012,NVTX,buy,market,150.0,,110.62,filled,fifo,2024-12-29,2024-12-29,2024-12-30,False,,Initial acquisition lot LOT_0059
+ORD_0065,ACC_0012_1,CLI_0012,BIOV,buy,market,15.0,,52.18,filled,fifo,2026-09-21,2026-09-21,2026-09-22,False,,Initial acquisition lot LOT_0060
+ORD_0066,ACC_0012_1,CLI_0012,AMVX,buy,limit,50.0,58.02,,cancelled,fifo,2026-06-06,,,False,,Expired day limit order
+ORD_0067,ACC_0012_1,CLI_0012,RETL,buy,limit,20.0,79.99,,cancelled,fifo,2026-03-31,,,False,,Expired day limit order
+ORD_0068,ACC_0013_1,CLI_0013,NVTX,buy,market,15.0,,134.92,filled,fifo,2026-03-24,2026-03-24,2026-03-25,False,,Initial acquisition lot LOT_0062
+ORD_0069,ACC_0013_1,CLI_0013,FINX,buy,market,25.0,,77.25,filled,fifo,2025-12-25,2025-12-25,2025-12-26,False,,Initial acquisition lot LOT_0063
+ORD_0070,ACC_0013_1,CLI_0013,BIOV,buy,market,75.0,,35.75,filled,fifo,2026-01-19,2026-01-19,2026-01-20,False,,Initial acquisition lot LOT_0064
+ORD_0071,ACC_0013_1,CLI_0013,RETL,buy,market,75.0,,72.38,filled,fifo,2026-03-09,2026-03-09,2026-03-10,False,,Initial acquisition lot LOT_0065
+ORD_0072,ACC_0013_1,CLI_0013,AMVX,buy,market,100.0,,49.58,filled,fifo,2026-07-07,2026-07-07,2026-07-08,False,,Initial acquisition lot LOT_0066
+ORD_0073,ACC_0013_1,CLI_0013,AERO,sell,market,20.0,,208.92,filled,fifo,2026-01-18,2026-01-18,2026-01-19,False,990.65,Historical portfolio rebalance
+ORD_0074,ACC_0014_1,CLI_0014,RETL,buy,market,150.0,,94.54,filled,fifo,2025-05-26,2025-05-26,2025-05-27,False,,Initial acquisition lot LOT_0068
+ORD_0075,ACC_0014_1,CLI_0014,AMQQ,buy,market,15.0,,560.07,filled,fifo,2026-08-05,2026-08-05,2026-08-06,False,,Initial acquisition lot LOT_0069
+ORD_0076,ACC_0014_1,CLI_0014,AMDV,buy,market,150.0,,127.1,filled,fifo,2025-08-21,2025-08-21,2025-08-22,False,,Initial acquisition lot LOT_0070
+ORD_0077,ACC_0014_1,CLI_0014,MRBD,buy,market,50.0,,111.77,filled,fifo,2026-07-16,2026-07-16,2026-07-17,False,,Initial acquisition lot LOT_0071
+ORD_0078,ACC_0014_1,CLI_0014,AMVX,buy,limit,50.0,65.68,,cancelled,fifo,2026-05-11,,,False,,Expired day limit order
+ORD_0079,ACC_0015_1,CLI_0015,AMTI,buy,market,25.0,,287.38,filled,fifo,2026-08-19,2026-08-19,2026-08-20,False,,Initial acquisition lot LOT_0073
+ORD_0080,ACC_0015_1,CLI_0015,BIOV,buy,market,75.0,,37.71,filled,fifo,2025-11-14,2025-11-14,2025-11-17,False,,Initial acquisition lot LOT_0074
+ORD_0081,ACC_0015_1,CLI_0015,AMSP,buy,market,40.0,,515.27,filled,fifo,2025-12-09,2025-12-09,2025-12-10,False,,Initial acquisition lot LOT_0075
+ORD_0082,ACC_0015_1,CLI_0015,QBIT,buy,market,25.0,,32.6,filled,fifo,2026-07-27,2026-07-27,2026-07-28,False,,Initial acquisition lot LOT_0076
+ORD_0083,ACC_0015_1,CLI_0015,AMQQ,buy,market,75.0,,372.9,filled,fifo,2025-12-23,2025-12-23,2025-12-24,False,,Initial acquisition lot LOT_0077
+ORD_0084,ACC_0015_1,CLI_0015,MRSP,sell,market,50.0,,529.03,filled,fifo,2026-01-26,2026-01-26,2026-01-27,False,112.39,Historical portfolio rebalance
+ORD_0085,ACC_0016_1,CLI_0016,AMQQ,buy,market,75.0,,450.93,filled,fifo,2025-12-10,2025-12-10,2025-12-11,False,,Initial acquisition lot LOT_0079
+ORD_0086,ACC_0016_1,CLI_0016,AMDV,buy,market,25.0,,105.39,filled,fifo,2026-01-02,2026-01-02,2026-01-05,False,,Initial acquisition lot LOT_0080
+ORD_0087,ACC_0016_1,CLI_0016,AMSP,buy,market,40.0,,543.05,filled,fifo,2026-05-20,2026-05-20,2026-05-21,False,,Initial acquisition lot LOT_0081
+ORD_0088,ACC_0016_1,CLI_0016,STRM,buy,market,50.0,,109.66,filled,fifo,2025-05-14,2025-05-14,2025-05-15,False,,Initial acquisition lot LOT_0082
+ORD_0089,ACC_0016_1,CLI_0016,QBIT,buy,market,150.0,,31.62,filled,fifo,2026-05-22,2026-05-22,2026-05-25,False,,Initial acquisition lot LOT_0083
+ORD_0090,ACC_0016_1,CLI_0016,CLDX,buy,limit,20.0,260.45,,cancelled,fifo,2026-05-30,,,False,,Expired day limit order
+ORD_0091,ACC_0017_1,CLI_0017,MRBD,buy,market,50.0,,104.6,filled,fifo,2025-08-30,2025-08-30,2025-09-01,False,,Initial acquisition lot LOT_0085
+ORD_0092,ACC_0017_1,CLI_0017,STRM,buy,market,50.0,,111.36,filled,fifo,2026-10-21,2026-10-21,2026-10-22,False,,Initial acquisition lot LOT_0086
+ORD_0093,ACC_0017_1,CLI_0017,MRSP,buy,market,150.0,,638.28,filled,fifo,2026-08-17,2026-08-17,2026-08-18,False,,Initial acquisition lot LOT_0087
+ORD_0094,ACC_0017_1,CLI_0017,BIOV,buy,market,15.0,,32.69,filled,fifo,2026-01-24,2026-01-24,2026-01-26,False,,Initial acquisition lot LOT_0088
+ORD_0095,ACC_0017_1,CLI_0017,AMVX,buy,market,15.0,,71.4,filled,fifo,2025-04-30,2025-04-30,2025-05-01,False,,Initial acquisition lot LOT_0089
+ORD_0096,ACC_0017_1,CLI_0017,MRBD,sell,market,20.0,,100.83,filled,fifo,2026-06-07,2026-06-07,2026-06-08,False,18.02,Historical portfolio rebalance
+ORD_0097,ACC_0017_1,CLI_0017,ENGY,buy,limit,20.0,89.54,,cancelled,fifo,2026-05-04,,,False,,Expired day limit order
+ORD_0098,ACC_0018_1,CLI_0018,MRBD,buy,market,100.0,,84.33,filled,fifo,2026-07-15,2026-07-15,2026-07-16,False,,Initial acquisition lot LOT_0091
+ORD_0099,ACC_0018_1,CLI_0018,MUNI,buy,market,75.0,,52.13,filled,fifo,2025-11-12,2025-11-12,2025-11-13,False,,Initial acquisition lot LOT_0092
+ORD_0100,ACC_0018_1,CLI_0018,MRQQ,buy,market,50.0,,421.77,filled,fifo,2025-04-09,2025-04-09,2025-04-10,False,,Initial acquisition lot LOT_0093
+ORD_0101,ACC_0018_1,CLI_0018,SOLR,buy,market,40.0,,60.91,filled,fifo,2026-06-16,2026-06-16,2026-06-17,False,,Initial acquisition lot LOT_0094
+ORD_0102,ACC_0018_1,CLI_0018,BIOV,buy,market,25.0,,35.38,filled,fifo,2025-09-25,2025-09-25,2025-09-26,False,,Initial acquisition lot LOT_0095
+ORD_0103,ACC_0018_1,CLI_0018,AMDV,buy,limit,30.0,101.38,,cancelled,fifo,2026-05-23,,,False,,Expired day limit order
+ORD_0104,ACC_0019_1,CLI_0019,ENGY,buy,market,15.0,,107.55,filled,fifo,2026-06-26,2026-06-26,2026-06-29,False,,Initial acquisition lot LOT_0097
+ORD_0105,ACC_0019_1,CLI_0019,AERO,buy,market,100.0,,178.54,filled,fifo,2026-04-11,2026-04-11,2026-04-13,False,,Initial acquisition lot LOT_0098
+ORD_0106,ACC_0019_1,CLI_0019,NVTX,buy,market,100.0,,146.96,filled,fifo,2025-10-25,2025-10-25,2025-10-27,False,,Initial acquisition lot LOT_0099
+ORD_0107,ACC_0019_1,CLI_0019,CLDX,buy,market,25.0,,211.75,filled,fifo,2026-07-04,2026-07-04,2026-07-06,False,,Initial acquisition lot LOT_0100
+ORD_0108,ACC_0019_1,CLI_0019,AMTI,buy,market,40.0,,236.62,filled,fifo,2026-07-12,2026-07-12,2026-07-13,False,,Initial acquisition lot LOT_0101
+ORD_0109,ACC_0019_1,CLI_0019,AMSP,buy,limit,50.0,597.0,,cancelled,fifo,2026-01-04,,,False,,Expired day limit order
+ORD_0110,ACC_0020_1,CLI_0020,AMTI,buy,market,150.0,,224.55,filled,fifo,2025-07-02,2025-07-02,2025-07-03,False,,Initial acquisition lot LOT_0103
+ORD_0111,ACC_0020_1,CLI_0020,MRBD,buy,market,75.0,,75.77,filled,fifo,2025-01-03,2025-01-03,2025-01-06,False,,Initial acquisition lot LOT_0104
+ORD_0112,ACC_0020_1,CLI_0020,CLDX,buy,market,100.0,,280.24,filled,fifo,2026-01-26,2026-01-26,2026-01-27,False,,Initial acquisition lot LOT_0105
+ORD_0113,ACC_0020_1,CLI_0020,ENGY,buy,market,40.0,,79.45,filled,fifo,2026-03-11,2026-03-11,2026-03-12,False,,Initial acquisition lot LOT_0106
+ORD_0114,ACC_0020_1,CLI_0020,MRBD,sell,market,50.0,,100.91,filled,fifo,2026-05-18,2026-05-18,2026-05-19,False,1161.12,Historical portfolio rebalance
+ORD_0115,ACC_0020_1,CLI_0020,BIOV,sell,market,20.0,,47.09,filled,fifo,2025-12-22,2025-12-22,2025-12-23,False,-257.03,Historical portfolio rebalance
+ORD_0116,ACC_0021_1,CLI_0021,STRM,buy,market,25.0,,147.01,filled,fifo,2025-08-01,2025-08-01,2025-08-04,False,,Initial acquisition lot LOT_0108
+ORD_0117,ACC_0021_1,CLI_0021,FINX,buy,market,50.0,,115.4,filled,fifo,2026-07-16,2026-07-16,2026-07-17,False,,Initial acquisition lot LOT_0109
+ORD_0118,ACC_0021_1,CLI_0021,AMDV,buy,market,50.0,,135.14,filled,fifo,2025-01-09,2025-01-09,2025-01-10,False,,Initial acquisition lot LOT_0110
+ORD_0119,ACC_0021_1,CLI_0021,SOLR,buy,market,40.0,,82.47,filled,fifo,2025-06-16,2025-06-16,2025-06-17,False,,Initial acquisition lot LOT_0111
+ORD_0120,ACC_0021_1,CLI_0021,APXM,sell,market,30.0,,200.26,filled,fifo,2026-02-23,2026-02-23,2026-02-24,False,701.3,Historical portfolio rebalance
+ORD_0121,ACC_0021_1,CLI_0021,FINX,sell,market,20.0,,94.97,filled,fifo,2026-01-27,2026-01-27,2026-01-28,False,596.16,Historical portfolio rebalance
+ORD_0122,ACC_0022_1,CLI_0022,FINX,buy,market,150.0,,76.63,filled,fifo,2026-01-24,2026-01-24,2026-01-26,False,,Initial acquisition lot LOT_0113
+ORD_0123,ACC_0022_1,CLI_0022,NVTX,buy,market,50.0,,148.38,filled,fifo,2025-05-12,2025-05-12,2025-05-13,False,,Initial acquisition lot LOT_0114
+ORD_0124,ACC_0022_1,CLI_0022,RETL,buy,market,75.0,,89.1,filled,fifo,2025-06-22,2025-06-22,2025-06-23,False,,Initial acquisition lot LOT_0115
+ORD_0125,ACC_0022_1,CLI_0022,AMTI,sell,market,30.0,,259.02,filled,fifo,2025-12-17,2025-12-17,2025-12-18,False,75.59,Historical portfolio rebalance
+ORD_0126,ACC_0023_1,CLI_0023,AMSP,buy,market,100.0,,583.82,filled,fifo,2026-06-14,2026-06-14,2026-06-15,False,,Initial acquisition lot LOT_0116
+ORD_0127,ACC_0023_1,CLI_0023,MRBD,buy,market,40.0,,94.96,filled,fifo,2026-02-26,2026-02-26,2026-02-27,False,,Initial acquisition lot LOT_0117
+ORD_0128,ACC_0023_1,CLI_0023,SGOV,buy,market,25.0,,91.4,filled,fifo,2025-09-14,2025-09-14,2025-09-15,False,,Initial acquisition lot LOT_0118
+ORD_0129,ACC_0023_1,CLI_0023,CLDX,buy,market,50.0,,285.93,filled,fifo,2026-10-22,2026-10-22,2026-10-23,False,,Initial acquisition lot LOT_0119
+ORD_0130,ACC_0023_1,CLI_0023,FINX,sell,market,30.0,,91.17,filled,fifo,2026-04-29,2026-04-29,2026-04-30,False,788.45,Historical portfolio rebalance
+ORD_0131,ACC_0023_1,CLI_0023,FINX,buy,limit,10.0,100.83,,cancelled,fifo,2026-09-03,,,False,,Expired day limit order
+ORD_0132,ACC_0024_1,CLI_0024,AMTI,buy,market,50.0,,248.21,filled,fifo,2025-08-13,2025-08-13,2025-08-14,False,,Initial acquisition lot LOT_0120
+ORD_0133,ACC_0024_1,CLI_0024,BIOV,buy,market,150.0,,44.66,filled,fifo,2026-05-19,2026-05-19,2026-05-20,False,,Initial acquisition lot LOT_0121
+ORD_0134,ACC_0024_1,CLI_0024,MUNI,buy,market,50.0,,48.67,filled,fifo,2025-09-29,2025-09-29,2025-09-30,False,,Initial acquisition lot LOT_0122
+ORD_0135,ACC_0024_1,CLI_0024,SGOV,buy,market,25.0,,94.54,filled,fifo,2026-07-01,2026-07-01,2026-07-02,False,,Initial acquisition lot LOT_0123
+ORD_0136,ACC_0024_1,CLI_0024,MRBD,sell,market,30.0,,101.85,filled,fifo,2026-06-29,2026-06-29,2026-06-30,False,798.09,Historical portfolio rebalance
+ORD_0137,ACC_0025_1,CLI_0025,AERO,buy,market,75.0,,176.28,filled,fifo,2025-07-06,2025-07-06,2025-07-07,False,,Initial acquisition lot LOT_0125
+ORD_0138,ACC_0025_1,CLI_0025,AMTI,buy,market,40.0,,337.51,filled,fifo,2026-07-17,2026-07-17,2026-07-20,False,,Initial acquisition lot LOT_0126
+ORD_0139,ACC_0025_1,CLI_0025,QBIT,buy,market,40.0,,35.2,filled,fifo,2025-02-09,2025-02-09,2025-02-10,False,,Initial acquisition lot LOT_0127
+ORD_0140,ACC_0025_1,CLI_0025,RETL,buy,market,25.0,,72.69,filled,fifo,2025-11-24,2025-11-24,2025-11-25,False,,Initial acquisition lot LOT_0128
+ORD_0141,ACC_0025_1,CLI_0025,AMDV,buy,market,100.0,,111.94,filled,fifo,2026-04-03,2026-04-03,2026-04-06,False,,Initial acquisition lot LOT_0129
+ORD_0142,ACC_0025_1,CLI_0025,QBIT,sell,market,10.0,,28.26,filled,fifo,2025-12-16,2025-12-16,2025-12-17,False,226.12,Historical portfolio rebalance
+ORD_0143,ACC_0026_1,CLI_0026,CLDX,buy,market,50.0,,248.65,filled,fifo,2025-08-22,2025-08-22,2025-08-25,False,,Initial acquisition lot LOT_0131
+ORD_0144,ACC_0026_1,CLI_0026,AMSP,buy,market,15.0,,413.68,filled,fifo,2025-11-05,2025-11-05,2025-11-06,False,,Initial acquisition lot LOT_0132
+ORD_0145,ACC_0026_1,CLI_0026,AMDV,buy,market,150.0,,113.03,filled,fifo,2025-12-31,2025-12-31,2026-01-01,False,,Initial acquisition lot LOT_0133
+ORD_0146,ACC_0026_1,CLI_0026,AMBD,buy,market,50.0,,111.32,filled,fifo,2026-03-16,2026-03-16,2026-03-17,False,,Initial acquisition lot LOT_0134
+ORD_0147,ACC_0026_1,CLI_0026,SGOV,buy,market,40.0,,80.11,filled,fifo,2026-05-23,2026-05-23,2026-05-25,False,,Initial acquisition lot LOT_0135
+ORD_0148,ACC_0026_1,CLI_0026,QBIT,sell,market,30.0,,29.35,filled,fifo,2026-10-03,2026-10-03,2026-10-05,False,489.08,Historical portfolio rebalance
+ORD_0149,ACC_0027_1,CLI_0027,CLDX,buy,market,40.0,,210.58,filled,fifo,2025-01-16,2025-01-16,2025-01-17,False,,Initial acquisition lot LOT_0137
+ORD_0150,ACC_0027_1,CLI_0027,AMVX,buy,market,100.0,,66.39,filled,fifo,2026-07-20,2026-07-20,2026-07-21,False,,Initial acquisition lot LOT_0138
+ORD_0151,ACC_0027_1,CLI_0027,AMBD,buy,market,150.0,,78.47,filled,fifo,2026-01-03,2026-01-03,2026-01-05,False,,Initial acquisition lot LOT_0139
+ORD_0152,ACC_0027_1,CLI_0027,AMSP,buy,market,25.0,,414.47,filled,fifo,2025-09-02,2025-09-02,2025-09-03,False,,Initial acquisition lot LOT_0140
+ORD_0153,ACC_0027_1,CLI_0027,MRBD,buy,market,150.0,,116.76,filled,fifo,2026-02-27,2026-02-27,2026-03-02,False,,Initial acquisition lot LOT_0141
+ORD_0154,ACC_0027_1,CLI_0027,ENGY,sell,market,20.0,,87.15,filled,fifo,2025-12-24,2025-12-24,2025-12-25,False,915.65,Historical portfolio rebalance
+ORD_0155,ACC_0027_1,CLI_0027,MRSP,buy,limit,30.0,590.34,,cancelled,fifo,2025-12-20,,,False,,Expired day limit order
+ORD_0156,ACC_0028_1,CLI_0028,SOLR,buy,market,150.0,,68.65,filled,fifo,2025-09-16,2025-09-16,2025-09-17,False,,Initial acquisition lot LOT_0143
+ORD_0157,ACC_0028_1,CLI_0028,ENGY,buy,market,50.0,,99.7,filled,fifo,2026-05-31,2026-05-31,2026-06-01,False,,Initial acquisition lot LOT_0144
+ORD_0158,ACC_0028_1,CLI_0028,APXM,buy,market,40.0,,198.31,filled,fifo,2026-01-07,2026-01-07,2026-01-08,False,,Initial acquisition lot LOT_0145
+ORD_0159,ACC_0028_1,CLI_0028,SGOV,buy,market,15.0,,116.28,filled,fifo,2025-02-10,2025-02-10,2025-02-11,False,,Initial acquisition lot LOT_0146
+ORD_0160,ACC_0028_1,CLI_0028,MRSP,sell,market,50.0,,517.77,filled,fifo,2026-02-01,2026-02-01,2026-02-02,False,775.47,Historical portfolio rebalance
+ORD_0161,ACC_0029_1,CLI_0029,AMTI,buy,market,150.0,,275.9,filled,fifo,2025-05-07,2025-05-07,2025-05-08,False,,Initial acquisition lot LOT_0148
+ORD_0162,ACC_0029_1,CLI_0029,AERO,buy,market,150.0,,190.91,filled,fifo,2026-07-30,2026-07-30,2026-07-31,False,,Initial acquisition lot LOT_0149
+ORD_0163,ACC_0029_1,CLI_0029,AMSP,buy,market,100.0,,570.54,filled,fifo,2025-01-13,2025-01-13,2025-01-14,False,,Initial acquisition lot LOT_0150
+ORD_0164,ACC_0029_1,CLI_0029,HLTH,buy,market,75.0,,142.46,filled,fifo,2025-08-20,2025-08-20,2025-08-21,False,,Initial acquisition lot LOT_0151
+ORD_0165,ACC_0029_1,CLI_0029,MRSP,buy,limit,20.0,537.15,,cancelled,fifo,2026-04-10,,,False,,Expired day limit order
+ORD_0166,ACC_0030_1,CLI_0030,AMDV,buy,market,15.0,,133.69,filled,fifo,2025-08-23,2025-08-23,2025-08-25,False,,Initial acquisition lot LOT_0153
+ORD_0167,ACC_0030_1,CLI_0030,AERO,buy,market,150.0,,198.76,filled,fifo,2026-06-16,2026-06-16,2026-06-17,False,,Initial acquisition lot LOT_0154
+ORD_0168,ACC_0030_1,CLI_0030,MRSP,buy,market,50.0,,637.47,filled,fifo,2026-08-12,2026-08-12,2026-08-13,False,,Initial acquisition lot LOT_0155
+ORD_0169,ACC_0030_1,CLI_0030,RETL,buy,limit,10.0,83.37,,cancelled,fifo,2026-10-17,,,False,,Expired day limit order
+ORD_0170,ACC_0030_1,CLI_0030,SGOV,buy,limit,30.0,109.99,,cancelled,fifo,2026-09-05,,,False,,Expired day limit order
+ORD_0171,ACC_0031_1,CLI_0031,AMDV,buy,market,40.0,,107.37,filled,fifo,2025-09-17,2025-09-17,2025-09-18,False,,Initial acquisition lot LOT_0157
+ORD_0172,ACC_0031_1,CLI_0031,AMVX,buy,market,25.0,,56.79,filled,fifo,2026-03-18,2026-03-18,2026-03-19,False,,Initial acquisition lot LOT_0158
+ORD_0173,ACC_0031_1,CLI_0031,APXM,buy,market,75.0,,149.07,filled,fifo,2025-01-05,2025-01-05,2025-01-06,False,,Initial acquisition lot LOT_0159
+ORD_0174,ACC_0031_1,CLI_0031,FINX,buy,market,25.0,,109.08,filled,fifo,2025-05-06,2025-05-06,2025-05-07,False,,Initial acquisition lot LOT_0160
+ORD_0175,ACC_0031_1,CLI_0031,STRM,sell,market,10.0,,137.18,filled,fifo,2026-09-27,2026-09-27,2026-09-28,False,-309.86,Historical portfolio rebalance
+ORD_0176,ACC_0031_1,CLI_0031,NVTX,sell,market,20.0,,125.97,filled,fifo,2026-08-30,2026-08-30,2026-08-31,False,968.85,Historical portfolio rebalance
+ORD_0177,ACC_0032_1,CLI_0032,APXM,buy,market,50.0,,176.4,filled,fifo,2025-06-29,2025-06-29,2025-06-30,False,,Initial acquisition lot LOT_0162
+ORD_0178,ACC_0032_1,CLI_0032,AMBD,buy,market,100.0,,80.26,filled,fifo,2025-09-16,2025-09-16,2025-09-17,False,,Initial acquisition lot LOT_0163
+ORD_0179,ACC_0032_1,CLI_0032,SOLR,buy,market,150.0,,61.32,filled,fifo,2026-10-11,2026-10-11,2026-10-12,False,,Initial acquisition lot LOT_0164
+ORD_0180,ACC_0032_1,CLI_0032,AMBD,sell,market,10.0,,94.09,filled,fifo,2026-04-28,2026-04-28,2026-04-29,False,593.9,Historical portfolio rebalance
+ORD_0181,ACC_0033_1,CLI_0033,AMTI,buy,market,15.0,,261.46,filled,fifo,2026-02-19,2026-02-19,2026-02-20,False,,Initial acquisition lot LOT_0166
+ORD_0182,ACC_0033_1,CLI_0033,CLDX,buy,market,100.0,,267.2,filled,fifo,2026-09-01,2026-09-01,2026-09-02,False,,Initial acquisition lot LOT_0167
+ORD_0183,ACC_0033_1,CLI_0033,ENGY,buy,market,40.0,,76.66,filled,fifo,2025-08-29,2025-08-29,2025-09-01,False,,Initial acquisition lot LOT_0168
+ORD_0184,ACC_0033_1,CLI_0033,AMDV,buy,market,40.0,,96.02,filled,fifo,2026-02-15,2026-02-15,2026-02-16,False,,Initial acquisition lot LOT_0169
+ORD_0185,ACC_0033_1,CLI_0033,SGOV,buy,market,25.0,,78.47,filled,fifo,2026-04-01,2026-04-01,2026-04-02,False,,Initial acquisition lot LOT_0170
+ORD_0186,ACC_0033_1,CLI_0033,FINX,sell,market,20.0,,84.74,filled,fifo,2026-02-08,2026-02-08,2026-02-09,False,979.51,Historical portfolio rebalance
+ORD_0187,ACC_0034_1,CLI_0034,SOLR,buy,market,100.0,,79.28,filled,fifo,2025-02-10,2025-02-10,2025-02-11,False,,Initial acquisition lot LOT_0172
+ORD_0188,ACC_0034_1,CLI_0034,AMQQ,buy,market,150.0,,488.39,filled,fifo,2026-01-24,2026-01-24,2026-01-26,False,,Initial acquisition lot LOT_0173
+ORD_0189,ACC_0034_1,CLI_0034,BIOV,buy,market,50.0,,52.96,filled,fifo,2025-08-29,2025-08-29,2025-09-01,False,,Initial acquisition lot LOT_0174
+ORD_0190,ACC_0034_1,CLI_0034,AMDV,buy,limit,10.0,101.68,,cancelled,fifo,2025-12-24,,,False,,Expired day limit order
+ORD_0191,ACC_0034_1,CLI_0034,AMDV,sell,market,20.0,,107.4,filled,fifo,2026-08-11,2026-08-11,2026-08-12,False,-12.29,Historical portfolio rebalance
+ORD_0192,ACC_0035_1,CLI_0035,FINX,buy,market,75.0,,114.49,filled,fifo,2026-08-06,2026-08-06,2026-08-07,False,,Initial acquisition lot LOT_0175
+ORD_0193,ACC_0035_1,CLI_0035,AERO,buy,market,75.0,,222.19,filled,fifo,2026-01-14,2026-01-14,2026-01-15,False,,Initial acquisition lot LOT_0176
+ORD_0194,ACC_0035_1,CLI_0035,MUNI,buy,market,40.0,,48.69,filled,fifo,2025-02-03,2025-02-03,2025-02-04,False,,Initial acquisition lot LOT_0177
+ORD_0195,ACC_0035_1,CLI_0035,AMTI,sell,market,30.0,,272.52,filled,fifo,2026-09-17,2026-09-17,2026-09-18,False,677.22,Historical portfolio rebalance
+ORD_0196,ACC_0035_1,CLI_0035,SOLR,buy,limit,30.0,63.05,,cancelled,fifo,2026-05-16,,,False,,Expired day limit order
+ORD_0197,ACC_0036_1,CLI_0036,SOLR,buy,market,25.0,,72.03,filled,fifo,2026-07-23,2026-07-23,2026-07-24,False,,Initial acquisition lot LOT_0178
+ORD_0198,ACC_0036_1,CLI_0036,ENGY,buy,market,50.0,,73.85,filled,fifo,2025-05-06,2025-05-06,2025-05-07,False,,Initial acquisition lot LOT_0179
+ORD_0199,ACC_0036_1,CLI_0036,AMDV,buy,market,15.0,,114.33,filled,fifo,2026-06-24,2026-06-24,2026-06-25,False,,Initial acquisition lot LOT_0180
+ORD_0200,ACC_0036_1,CLI_0036,STRM,buy,market,75.0,,123.96,filled,fifo,2025-03-26,2025-03-26,2025-03-27,False,,Initial acquisition lot LOT_0181
+ORD_0201,ACC_0036_1,CLI_0036,APXM,buy,market,100.0,,195.34,filled,fifo,2025-07-03,2025-07-03,2025-07-04,False,,Initial acquisition lot LOT_0182
+ORD_0202,ACC_0036_1,CLI_0036,MUNI,sell,market,20.0,,56.82,filled,fifo,2025-12-29,2025-12-29,2025-12-30,False,-294.46,Historical portfolio rebalance
+ORD_0203,ACC_0036_1,CLI_0036,RETL,buy,limit,30.0,82.11,,cancelled,fifo,2026-04-02,,,False,,Expired day limit order
+ORD_0204,ACC_0037_1,CLI_0037,AMDV,buy,market,40.0,,109.73,filled,fifo,2026-09-10,2026-09-10,2026-09-11,False,,Initial acquisition lot LOT_0183
+ORD_0205,ACC_0037_1,CLI_0037,MRQQ,buy,market,75.0,,462.01,filled,fifo,2025-09-30,2025-09-30,2025-10-01,False,,Initial acquisition lot LOT_0184
+ORD_0206,ACC_0037_1,CLI_0037,FINX,buy,market,15.0,,85.25,filled,fifo,2026-09-05,2026-09-05,2026-09-07,False,,Initial acquisition lot LOT_0185
+ORD_0207,ACC_0037_1,CLI_0037,SOLR,buy,market,40.0,,83.75,filled,fifo,2026-03-22,2026-03-22,2026-03-23,False,,Initial acquisition lot LOT_0186
+ORD_0208,ACC_0037_1,CLI_0037,HLTH,sell,market,30.0,,162.72,filled,fifo,2026-03-24,2026-03-24,2026-03-25,False,187.06,Historical portfolio rebalance
+ORD_0209,ACC_0037_1,CLI_0037,AMBD,buy,limit,20.0,101.87,,cancelled,fifo,2026-08-27,,,False,,Expired day limit order
+ORD_0210,ACC_0038_1,CLI_0038,ENGY,buy,market,100.0,,101.24,filled,fifo,2025-09-19,2025-09-19,2025-09-22,False,,Initial acquisition lot LOT_0187
+ORD_0211,ACC_0038_1,CLI_0038,CLDX,buy,market,100.0,,238.58,filled,fifo,2026-02-14,2026-02-14,2026-02-16,False,,Initial acquisition lot LOT_0188
+ORD_0212,ACC_0038_1,CLI_0038,SOLR,buy,market,15.0,,55.97,filled,fifo,2026-01-01,2026-01-01,2026-01-02,False,,Initial acquisition lot LOT_0189
+ORD_0213,ACC_0038_1,CLI_0038,APXM,buy,market,40.0,,192.72,filled,fifo,2025-05-20,2025-05-20,2025-05-21,False,,Initial acquisition lot LOT_0190
+ORD_0214,ACC_0038_1,CLI_0038,AMQQ,buy,market,150.0,,395.01,filled,fifo,2026-10-15,2026-10-15,2026-10-16,False,,Initial acquisition lot LOT_0191
+ORD_0215,ACC_0038_1,CLI_0038,ENGY,buy,limit,10.0,95.94,,cancelled,fifo,2026-03-03,,,False,,Expired day limit order
+ORD_0216,ACC_0039_1,CLI_0039,FINX,buy,market,150.0,,101.43,filled,fifo,2026-02-12,2026-02-12,2026-02-13,False,,Initial acquisition lot LOT_0193
+ORD_0217,ACC_0039_1,CLI_0039,HLTH,buy,market,100.0,,128.99,filled,fifo,2026-06-26,2026-06-26,2026-06-29,False,,Initial acquisition lot LOT_0194
+ORD_0218,ACC_0039_1,CLI_0039,BIOV,buy,market,25.0,,43.86,filled,fifo,2025-10-28,2025-10-28,2025-10-29,False,,Initial acquisition lot LOT_0195
+ORD_0219,ACC_0039_1,CLI_0039,CLDX,buy,market,100.0,,242.63,filled,fifo,2025-03-17,2025-03-17,2025-03-18,False,,Initial acquisition lot LOT_0196
+ORD_0220,ACC_0039_1,CLI_0039,MRQQ,buy,market,15.0,,455.95,filled,fifo,2026-01-03,2026-01-03,2026-01-05,False,,Initial acquisition lot LOT_0197
+ORD_0221,ACC_0039_1,CLI_0039,AERO,sell,market,10.0,,232.82,filled,fifo,2026-04-02,2026-04-02,2026-04-03,False,435.41,Historical portfolio rebalance
+ORD_0222,ACC_0039_1,CLI_0039,AERO,sell,market,20.0,,233.54,filled,fifo,2026-02-03,2026-02-03,2026-02-04,False,1198.59,Historical portfolio rebalance
+ORD_0223,ACC_0040_1,CLI_0040,SGOV,buy,market,75.0,,86.38,filled,fifo,2025-04-08,2025-04-08,2025-04-09,False,,Initial acquisition lot LOT_0198
+ORD_0224,ACC_0040_1,CLI_0040,MRBD,buy,market,25.0,,95.35,filled,fifo,2026-04-13,2026-04-13,2026-04-14,False,,Initial acquisition lot LOT_0199
+ORD_0225,ACC_0040_1,CLI_0040,APXM,buy,market,50.0,,199.59,filled,fifo,2026-01-12,2026-01-12,2026-01-13,False,,Initial acquisition lot LOT_0200
+ORD_0226,ACC_0040_1,CLI_0040,FINX,buy,market,100.0,,79.54,filled,fifo,2025-02-20,2025-02-20,2025-02-21,False,,Initial acquisition lot LOT_0201
+ORD_0227,ACC_0040_1,CLI_0040,STRM,buy,limit,30.0,120.1,,cancelled,fifo,2026-09-02,,,False,,Expired day limit order
+ORD_0228,ACC_0040_1,CLI_0040,AMVX,buy,limit,10.0,59.55,,cancelled,fifo,2026-10-22,,,False,,Expired day limit order
+ORD_0229,ACC_0041_1,CLI_0041,SGOV,buy,market,15.0,,87.58,filled,fifo,2025-11-14,2025-11-14,2025-11-17,False,,Initial acquisition lot LOT_0203
+ORD_0230,ACC_0041_1,CLI_0041,MRBD,buy,market,15.0,,84.72,filled,fifo,2025-03-14,2025-03-14,2025-03-17,False,,Initial acquisition lot LOT_0204
+ORD_0231,ACC_0041_1,CLI_0041,QBIT,buy,market,50.0,,29.07,filled,fifo,2026-07-12,2026-07-12,2026-07-13,False,,Initial acquisition lot LOT_0205
+ORD_0232,ACC_0041_1,CLI_0041,FINX,buy,market,100.0,,95.7,filled,fifo,2025-01-22,2025-01-22,2025-01-23,False,,Initial acquisition lot LOT_0206
+ORD_0233,ACC_0041_1,CLI_0041,MUNI,buy,market,40.0,,56.14,filled,fifo,2026-04-04,2026-04-04,2026-04-06,False,,Initial acquisition lot LOT_0207
+ORD_0234,ACC_0041_1,CLI_0041,MUNI,buy,limit,10.0,50.86,,cancelled,fifo,2026-09-07,,,False,,Expired day limit order
+ORD_0235,ACC_0041_1,CLI_0041,SOLR,sell,market,50.0,,71.9,filled,fifo,2026-07-06,2026-07-06,2026-07-07,False,1132.68,Historical portfolio rebalance
+ORD_0236,ACC_0042_1,CLI_0042,STRM,buy,market,75.0,,138.19,filled,fifo,2024-12-23,2024-12-23,2024-12-24,False,,Initial acquisition lot LOT_0209
+ORD_0237,ACC_0042_1,CLI_0042,AMVX,buy,market,100.0,,73.11,filled,fifo,2025-02-12,2025-02-12,2025-02-13,False,,Initial acquisition lot LOT_0210
+ORD_0238,ACC_0042_1,CLI_0042,MRBD,buy,market,40.0,,106.44,filled,fifo,2026-08-15,2026-08-15,2026-08-17,False,,Initial acquisition lot LOT_0211
+ORD_0239,ACC_0042_1,CLI_0042,QBIT,buy,market,15.0,,28.86,filled,fifo,2026-05-02,2026-05-02,2026-05-04,False,,Initial acquisition lot LOT_0212
+ORD_0240,ACC_0042_1,CLI_0042,NVTX,buy,market,40.0,,148.81,filled,fifo,2025-12-22,2025-12-22,2025-12-23,False,,Initial acquisition lot LOT_0213
+ORD_0241,ACC_0042_1,CLI_0042,NVTX,sell,market,30.0,,125.03,filled,fifo,2026-06-29,2026-06-29,2026-06-30,False,-415.14,Historical portfolio rebalance
+ORD_0242,ACC_0042_1,CLI_0042,MUNI,sell,market,20.0,,50.41,filled,fifo,2026-10-15,2026-10-15,2026-10-16,False,681.58,Historical portfolio rebalance
+ORD_0243,ACC_0043_1,CLI_0043,BIOV,buy,market,100.0,,48.9,filled,fifo,2025-11-19,2025-11-19,2025-11-20,False,,Initial acquisition lot LOT_0214
+ORD_0244,ACC_0043_1,CLI_0043,SOLR,buy,market,100.0,,78.94,filled,fifo,2025-12-20,2025-12-20,2025-12-22,False,,Initial acquisition lot LOT_0215
+ORD_0245,ACC_0043_1,CLI_0043,QBIT,buy,market,100.0,,24.59,filled,fifo,2026-01-29,2026-01-29,2026-01-30,False,,Initial acquisition lot LOT_0216
+ORD_0246,ACC_0043_1,CLI_0043,MRSP,buy,market,15.0,,532.18,filled,fifo,2025-06-25,2025-06-25,2025-06-26,False,,Initial acquisition lot LOT_0217
+ORD_0247,ACC_0043_1,CLI_0043,SGOV,buy,market,25.0,,80.76,filled,fifo,2025-09-08,2025-09-08,2025-09-09,False,,Initial acquisition lot LOT_0218
+ORD_0248,ACC_0043_1,CLI_0043,ENGY,buy,limit,10.0,96.99,,cancelled,fifo,2026-03-25,,,False,,Expired day limit order
+ORD_0249,ACC_0044_1,CLI_0044,MUNI,buy,market,100.0,,39.6,filled,fifo,2026-05-12,2026-05-12,2026-05-13,False,,Initial acquisition lot LOT_0220
+ORD_0250,ACC_0044_1,CLI_0044,MRSP,buy,market,150.0,,572.68,filled,fifo,2026-01-09,2026-01-09,2026-01-12,False,,Initial acquisition lot LOT_0221
+ORD_0251,ACC_0044_1,CLI_0044,AMTI,buy,market,50.0,,234.42,filled,fifo,2025-04-10,2025-04-10,2025-04-11,False,,Initial acquisition lot LOT_0222
+ORD_0252,ACC_0044_1,CLI_0044,SOLR,buy,market,100.0,,79.13,filled,fifo,2025-11-15,2025-11-15,2025-11-17,False,,Initial acquisition lot LOT_0223
+ORD_0253,ACC_0044_1,CLI_0044,ENGY,sell,market,20.0,,92.97,filled,fifo,2026-09-22,2026-09-22,2026-09-23,False,647.25,Historical portfolio rebalance
+ORD_0254,ACC_0044_1,CLI_0044,APXM,sell,market,10.0,,203.91,filled,fifo,2025-12-24,2025-12-24,2025-12-25,False,-371.49,Historical portfolio rebalance
+ORD_0255,ACC_0045_1,CLI_0045,AERO,buy,market,40.0,,187.76,filled,fifo,2025-11-26,2025-11-26,2025-11-27,False,,Initial acquisition lot LOT_0224
+ORD_0256,ACC_0045_1,CLI_0045,APXM,buy,market,15.0,,206.2,filled,fifo,2025-05-31,2025-05-31,2025-06-02,False,,Initial acquisition lot LOT_0225
+ORD_0257,ACC_0045_1,CLI_0045,AMDV,buy,market,150.0,,115.5,filled,fifo,2024-12-27,2024-12-27,2024-12-30,False,,Initial acquisition lot LOT_0226
+ORD_0258,ACC_0045_1,CLI_0045,SGOV,buy,market,50.0,,103.22,filled,fifo,2026-08-14,2026-08-14,2026-08-17,False,,Initial acquisition lot LOT_0227
+ORD_0259,ACC_0045_1,CLI_0045,MRBD,buy,market,75.0,,118.18,filled,fifo,2025-09-30,2025-09-30,2025-10-01,False,,Initial acquisition lot LOT_0228
+ORD_0260,ACC_0045_1,CLI_0045,RETL,buy,limit,10.0,71.04,,cancelled,fifo,2026-08-20,,,False,,Expired day limit order
+ORD_0261,ACC_0046_1,CLI_0046,CLDX,buy,market,100.0,,277.14,filled,fifo,2026-09-01,2026-09-01,2026-09-02,False,,Initial acquisition lot LOT_0230
+ORD_0262,ACC_0046_1,CLI_0046,QBIT,buy,market,50.0,,30.37,filled,fifo,2026-03-05,2026-03-05,2026-03-06,False,,Initial acquisition lot LOT_0231
+ORD_0263,ACC_0046_1,CLI_0046,MUNI,buy,market,75.0,,52.58,filled,fifo,2025-03-16,2025-03-16,2025-03-17,False,,Initial acquisition lot LOT_0232
+ORD_0264,ACC_0046_1,CLI_0046,STRM,buy,market,50.0,,101.22,filled,fifo,2025-11-07,2025-11-07,2025-11-10,False,,Initial acquisition lot LOT_0233
+ORD_0265,ACC_0046_1,CLI_0046,SGOV,buy,limit,10.0,100.76,,cancelled,fifo,2026-04-10,,,False,,Expired day limit order
+ORD_0266,ACC_0047_1,CLI_0047,AMDV,buy,market,50.0,,124.14,filled,fifo,2026-09-17,2026-09-17,2026-09-18,False,,Initial acquisition lot LOT_0235
+ORD_0267,ACC_0047_1,CLI_0047,CLDX,buy,market,150.0,,253.24,filled,fifo,2025-04-20,2025-04-20,2025-04-21,False,,Initial acquisition lot LOT_0236
+ORD_0268,ACC_0047_1,CLI_0047,APXM,buy,market,15.0,,209.12,filled,fifo,2026-09-24,2026-09-24,2026-09-25,False,,Initial acquisition lot LOT_0237
+ORD_0269,ACC_0047_1,CLI_0047,AMSP,sell,market,30.0,,524.1,filled,fifo,2026-09-10,2026-09-10,2026-09-11,False,237.11,Historical portfolio rebalance
+ORD_0270,ACC_0048_1,CLI_0048,SOLR,buy,market,40.0,,72.76,filled,fifo,2025-08-14,2025-08-14,2025-08-15,False,,Initial acquisition lot LOT_0239
+ORD_0271,ACC_0048_1,CLI_0048,HLTH,buy,market,100.0,,170.59,filled,fifo,2025-03-07,2025-03-07,2025-03-10,False,,Initial acquisition lot LOT_0240
+ORD_0272,ACC_0048_1,CLI_0048,FINX,buy,market,15.0,,79.4,filled,fifo,2025-04-26,2025-04-26,2025-04-28,False,,Initial acquisition lot LOT_0241
+ORD_0273,ACC_0048_1,CLI_0048,APXM,buy,limit,50.0,174.02,,cancelled,fifo,2026-02-03,,,False,,Expired day limit order
+ORD_0274,ACC_0049_1,CLI_0049,AMSP,buy,market,75.0,,611.04,filled,fifo,2025-04-06,2025-04-06,2025-04-07,False,,Initial acquisition lot LOT_0243
+ORD_0275,ACC_0049_1,CLI_0049,AERO,buy,market,15.0,,261.55,filled,fifo,2026-07-10,2026-07-10,2026-07-13,False,,Initial acquisition lot LOT_0244
+ORD_0276,ACC_0049_1,CLI_0049,AMVX,buy,market,40.0,,74.05,filled,fifo,2026-03-09,2026-03-09,2026-03-10,False,,Initial acquisition lot LOT_0245
+ORD_0277,ACC_0049_1,CLI_0049,STRM,buy,market,40.0,,145.69,filled,fifo,2024-12-27,2024-12-27,2024-12-30,False,,Initial acquisition lot LOT_0246
+ORD_0278,ACC_0049_1,CLI_0049,MRQQ,buy,limit,50.0,466.38,,cancelled,fifo,2026-01-07,,,False,,Expired day limit order
+ORD_0279,ACC_0050_1,CLI_0050,AMVX,buy,market,25.0,,65.6,filled,fifo,2025-06-22,2025-06-22,2025-06-23,False,,Initial acquisition lot LOT_0247
+ORD_0280,ACC_0050_1,CLI_0050,MRBD,buy,market,100.0,,100.45,filled,fifo,2026-08-26,2026-08-26,2026-08-27,False,,Initial acquisition lot LOT_0248
+ORD_0281,ACC_0050_1,CLI_0050,SOLR,buy,market,40.0,,56.0,filled,fifo,2025-03-19,2025-03-19,2025-03-20,False,,Initial acquisition lot LOT_0249
+ORD_0282,ACC_0050_1,CLI_0050,AERO,sell,market,30.0,,216.2,filled,fifo,2026-03-27,2026-03-27,2026-03-30,False,-350.28,Historical portfolio rebalance
+ORD_0283,ACC_0050_1,CLI_0050,AMQQ,sell,market,30.0,,435.16,filled,fifo,2026-07-24,2026-07-24,2026-07-27,False,1125.35,Historical portfolio rebalance
+ORD_0284,ACC_0051_1,CLI_0051,AMTI,buy,market,25.0,,262.65,filled,fifo,2026-07-30,2026-07-30,2026-07-31,False,,Initial acquisition lot LOT_0251
+ORD_0285,ACC_0051_1,CLI_0051,AMBD,buy,market,40.0,,117.32,filled,fifo,2025-05-14,2025-05-14,2025-05-15,False,,Initial acquisition lot LOT_0252
+ORD_0286,ACC_0051_1,CLI_0051,STRM,buy,market,50.0,,148.45,filled,fifo,2026-05-11,2026-05-11,2026-05-12,False,,Initial acquisition lot LOT_0253
+ORD_0287,ACC_0051_1,CLI_0051,MRSP,sell,market,10.0,,599.29,filled,fifo,2025-12-29,2025-12-29,2025-12-30,False,781.6,Historical portfolio rebalance
+ORD_0288,ACC_0052_1,CLI_0052,QBIT,buy,market,100.0,,22.43,filled,fifo,2025-08-19,2025-08-19,2025-08-20,False,,Initial acquisition lot LOT_0255
+ORD_0289,ACC_0052_1,CLI_0052,AMSP,buy,market,75.0,,464.35,filled,fifo,2026-03-20,2026-03-20,2026-03-23,False,,Initial acquisition lot LOT_0256
+ORD_0290,ACC_0052_1,CLI_0052,MUNI,buy,market,50.0,,47.43,filled,fifo,2025-02-13,2025-02-13,2025-02-14,False,,Initial acquisition lot LOT_0257
+ORD_0291,ACC_0052_1,CLI_0052,CLDX,buy,market,25.0,,278.37,filled,fifo,2025-10-22,2025-10-22,2025-10-23,False,,Initial acquisition lot LOT_0258
+ORD_0292,ACC_0052_1,CLI_0052,RETL,sell,market,50.0,,79.97,filled,fifo,2026-01-08,2026-01-08,2026-01-09,False,617.17,Historical portfolio rebalance
+ORD_0293,ACC_0053_1,CLI_0053,CLDX,buy,market,150.0,,205.26,filled,fifo,2026-05-30,2026-05-30,2026-06-01,False,,Initial acquisition lot LOT_0259
+ORD_0294,ACC_0053_1,CLI_0053,QBIT,buy,market,25.0,,23.52,filled,fifo,2025-05-03,2025-05-03,2025-05-05,False,,Initial acquisition lot LOT_0260
+ORD_0295,ACC_0053_1,CLI_0053,AERO,buy,market,50.0,,225.43,filled,fifo,2026-10-11,2026-10-11,2026-10-12,False,,Initial acquisition lot LOT_0261
+ORD_0296,ACC_0053_1,CLI_0053,RETL,buy,market,75.0,,63.34,filled,fifo,2025-10-31,2025-10-31,2025-11-03,False,,Initial acquisition lot LOT_0262
+ORD_0297,ACC_0053_1,CLI_0053,SOLR,buy,market,50.0,,70.78,filled,fifo,2025-06-04,2025-06-04,2025-06-05,False,,Initial acquisition lot LOT_0263
+ORD_0298,ACC_0053_1,CLI_0053,MUNI,sell,market,50.0,,51.43,filled,fifo,2026-05-28,2026-05-28,2026-05-29,False,397.67,Historical portfolio rebalance
+ORD_0299,ACC_0053_1,CLI_0053,FINX,sell,market,30.0,,92.52,filled,fifo,2026-02-04,2026-02-04,2026-02-05,False,378.58,Historical portfolio rebalance
+ORD_0300,ACC_0054_1,CLI_0054,QBIT,buy,market,25.0,,24.58,filled,fifo,2026-02-04,2026-02-04,2026-02-05,False,,Initial acquisition lot LOT_0264
+ORD_0301,ACC_0054_1,CLI_0054,CLDX,buy,market,25.0,,207.73,filled,fifo,2026-06-03,2026-06-03,2026-06-04,False,,Initial acquisition lot LOT_0265
+ORD_0302,ACC_0054_1,CLI_0054,MRQQ,buy,market,15.0,,383.72,filled,fifo,2025-01-15,2025-01-15,2025-01-16,False,,Initial acquisition lot LOT_0266
+ORD_0303,ACC_0054_1,CLI_0054,AMBD,buy,limit,10.0,87.27,,cancelled,fifo,2026-01-05,,,False,,Expired day limit order
+ORD_0304,ACC_0055_1,CLI_0055,AERO,buy,market,75.0,,222.84,filled,fifo,2025-06-16,2025-06-16,2025-06-17,False,,Initial acquisition lot LOT_0267
+ORD_0305,ACC_0055_1,CLI_0055,AMVX,buy,market,15.0,,79.08,filled,fifo,2026-03-29,2026-03-29,2026-03-30,False,,Initial acquisition lot LOT_0268
+ORD_0306,ACC_0055_1,CLI_0055,CLDX,buy,market,100.0,,248.63,filled,fifo,2026-04-12,2026-04-12,2026-04-13,False,,Initial acquisition lot LOT_0269
+ORD_0307,ACC_0055_1,CLI_0055,ENGY,buy,market,40.0,,109.11,filled,fifo,2025-11-25,2025-11-25,2025-11-26,False,,Initial acquisition lot LOT_0270
+ORD_0308,ACC_0055_1,CLI_0055,AMBD,sell,market,10.0,,87.95,filled,fifo,2026-06-21,2026-06-21,2026-06-22,False,1188.62,Historical portfolio rebalance
+ORD_0309,ACC_0055_1,CLI_0055,AMQQ,buy,limit,30.0,446.07,,cancelled,fifo,2026-10-21,,,False,,Expired day limit order
+ORD_0310,ACC_0056_1,CLI_0056,QBIT,buy,market,150.0,,34.08,filled,fifo,2025-08-26,2025-08-26,2025-08-27,False,,Initial acquisition lot LOT_0272
+ORD_0311,ACC_0056_1,CLI_0056,FINX,buy,market,40.0,,88.11,filled,fifo,2025-03-06,2025-03-06,2025-03-07,False,,Initial acquisition lot LOT_0273
+ORD_0312,ACC_0056_1,CLI_0056,MRBD,buy,market,50.0,,118.62,filled,fifo,2026-08-18,2026-08-18,2026-08-19,False,,Initial acquisition lot LOT_0274
+ORD_0313,ACC_0056_1,CLI_0056,MRSP,buy,market,100.0,,420.22,filled,fifo,2026-09-18,2026-09-18,2026-09-21,False,,Initial acquisition lot LOT_0275
+ORD_0314,ACC_0056_1,CLI_0056,HLTH,sell,market,10.0,,165.89,filled,fifo,2026-09-01,2026-09-01,2026-09-02,False,817.55,Historical portfolio rebalance
+ORD_0315,ACC_0057_1,CLI_0057,AMQQ,buy,market,15.0,,448.02,filled,fifo,2025-01-01,2025-01-01,2025-01-02,False,,Initial acquisition lot LOT_0277
+ORD_0316,ACC_0057_1,CLI_0057,HLTH,buy,market,15.0,,180.29,filled,fifo,2026-04-07,2026-04-07,2026-04-08,False,,Initial acquisition lot LOT_0278
+ORD_0317,ACC_0057_1,CLI_0057,AMVX,buy,market,15.0,,73.29,filled,fifo,2025-04-02,2025-04-02,2025-04-03,False,,Initial acquisition lot LOT_0279
+ORD_0318,ACC_0057_1,CLI_0057,QBIT,buy,market,25.0,,28.55,filled,fifo,2026-06-14,2026-06-14,2026-06-15,False,,Initial acquisition lot LOT_0280
+ORD_0319,ACC_0057_1,CLI_0057,RETL,buy,limit,50.0,82.19,,cancelled,fifo,2026-02-08,,,False,,Expired day limit order
+ORD_0320,ACC_0057_1,CLI_0057,SGOV,sell,market,10.0,,91.04,filled,fifo,2026-03-25,2026-03-25,2026-03-26,False,882.05,Historical portfolio rebalance
+ORD_0321,ACC_0058_1,CLI_0058,SGOV,buy,market,100.0,,114.99,filled,fifo,2025-02-13,2025-02-13,2025-02-14,False,,Initial acquisition lot LOT_0282
+ORD_0322,ACC_0058_1,CLI_0058,RETL,buy,market,40.0,,81.98,filled,fifo,2025-11-21,2025-11-21,2025-11-24,False,,Initial acquisition lot LOT_0283
+ORD_0323,ACC_0058_1,CLI_0058,AMSP,buy,market,75.0,,573.28,filled,fifo,2025-03-21,2025-03-21,2025-03-24,False,,Initial acquisition lot LOT_0284
+ORD_0324,ACC_0058_1,CLI_0058,NVTX,buy,market,15.0,,140.97,filled,fifo,2025-07-12,2025-07-12,2025-07-14,False,,Initial acquisition lot LOT_0285
+ORD_0325,ACC_0058_1,CLI_0058,MRBD,buy,market,15.0,,95.3,filled,fifo,2025-04-06,2025-04-06,2025-04-07,False,,Initial acquisition lot LOT_0286
+ORD_0326,ACC_0058_1,CLI_0058,MRQQ,sell,market,20.0,,467.63,filled,fifo,2026-08-23,2026-08-23,2026-08-24,False,565.79,Historical portfolio rebalance
+ORD_0327,ACC_0058_1,CLI_0058,BIOV,sell,market,20.0,,47.58,filled,fifo,2026-04-22,2026-04-22,2026-04-23,False,1172.15,Historical portfolio rebalance
+ORD_0328,ACC_0059_1,CLI_0059,SOLR,buy,market,15.0,,70.54,filled,fifo,2026-10-03,2026-10-03,2026-10-05,False,,Initial acquisition lot LOT_0288
+ORD_0329,ACC_0059_1,CLI_0059,AMBD,buy,market,50.0,,111.15,filled,fifo,2026-05-25,2026-05-25,2026-05-26,False,,Initial acquisition lot LOT_0289
+ORD_0330,ACC_0059_1,CLI_0059,STRM,buy,market,75.0,,149.96,filled,fifo,2025-01-14,2025-01-14,2025-01-15,False,,Initial acquisition lot LOT_0290
+ORD_0331,ACC_0059_1,CLI_0059,AERO,buy,market,150.0,,193.99,filled,fifo,2025-06-12,2025-06-12,2025-06-13,False,,Initial acquisition lot LOT_0291
+ORD_0332,ACC_0059_1,CLI_0059,MUNI,buy,market,75.0,,45.08,filled,fifo,2025-09-25,2025-09-25,2025-09-26,False,,Initial acquisition lot LOT_0292
+ORD_0333,ACC_0059_1,CLI_0059,AERO,sell,market,50.0,,207.66,filled,fifo,2026-01-11,2026-01-11,2026-01-12,False,1076.16,Historical portfolio rebalance
+ORD_0334,ACC_0059_1,CLI_0059,AERO,buy,limit,10.0,212.2,,cancelled,fifo,2026-07-19,,,False,,Expired day limit order
+ORD_0335,ACC_0060_1,CLI_0060,NVTX,buy,market,50.0,,122.02,filled,fifo,2026-04-11,2026-04-11,2026-04-13,False,,Initial acquisition lot LOT_0294
+ORD_0336,ACC_0060_1,CLI_0060,SOLR,buy,market,15.0,,80.45,filled,fifo,2026-08-16,2026-08-16,2026-08-17,False,,Initial acquisition lot LOT_0295
+ORD_0337,ACC_0060_1,CLI_0060,HLTH,buy,market,50.0,,146.83,filled,fifo,2025-12-20,2025-12-20,2025-12-22,False,,Initial acquisition lot LOT_0296
+ORD_0338,ACC_0060_1,CLI_0060,ENGY,buy,market,100.0,,92.47,filled,fifo,2026-09-26,2026-09-26,2026-09-28,False,,Initial acquisition lot LOT_0297
+ORD_0339,ACC_0060_1,CLI_0060,AMTI,buy,market,50.0,,322.17,filled,fifo,2026-09-05,2026-09-05,2026-09-07,False,,Initial acquisition lot LOT_0298
+ORD_0340,ACC_0060_1,CLI_0060,FINX,sell,market,50.0,,91.14,filled,fifo,2026-01-21,2026-01-21,2026-01-22,False,386.64,Historical portfolio rebalance
+ORD_0341,ACC_0060_1,CLI_0060,AERO,sell,market,50.0,,207.28,filled,fifo,2026-07-18,2026-07-18,2026-07-20,False,482.33,Historical portfolio rebalance
+ORD_0342,ACC_0061_1,CLI_0061,MRBD,buy,market,40.0,,76.4,filled,fifo,2026-10-01,2026-10-01,2026-10-02,False,,Initial acquisition lot LOT_0300
+ORD_0343,ACC_0061_1,CLI_0061,STRM,buy,market,75.0,,107.87,filled,fifo,2026-02-18,2026-02-18,2026-02-19,False,,Initial acquisition lot LOT_0301
+ORD_0344,ACC_0061_1,CLI_0061,AMQQ,buy,market,100.0,,464.9,filled,fifo,2025-09-11,2025-09-11,2025-09-12,False,,Initial acquisition lot LOT_0302
+ORD_0345,ACC_0061_1,CLI_0061,MUNI,buy,limit,10.0,54.93,,cancelled,fifo,2026-05-29,,,False,,Expired day limit order
+ORD_0346,ACC_0061_1,CLI_0061,APXM,buy,limit,30.0,167.77,,cancelled,fifo,2026-07-19,,,False,,Expired day limit order
+ORD_0347,ACC_0062_1,CLI_0062,QBIT,buy,market,150.0,,32.37,filled,fifo,2025-01-06,2025-01-06,2025-01-07,False,,Initial acquisition lot LOT_0304
+ORD_0348,ACC_0062_1,CLI_0062,MRBD,buy,market,50.0,,116.12,filled,fifo,2026-05-26,2026-05-26,2026-05-27,False,,Initial acquisition lot LOT_0305
+ORD_0349,ACC_0062_1,CLI_0062,AERO,buy,market,100.0,,214.17,filled,fifo,2025-04-15,2025-04-15,2025-04-16,False,,Initial acquisition lot LOT_0306
+ORD_0350,ACC_0062_1,CLI_0062,QBIT,buy,limit,30.0,29.9,,cancelled,fifo,2026-02-11,,,False,,Expired day limit order
+ORD_0351,ACC_0063_1,CLI_0063,ENGY,buy,market,40.0,,94.85,filled,fifo,2025-08-12,2025-08-12,2025-08-13,False,,Initial acquisition lot LOT_0308
+ORD_0352,ACC_0063_1,CLI_0063,MUNI,buy,market,75.0,,59.38,filled,fifo,2024-12-31,2024-12-31,2025-01-01,False,,Initial acquisition lot LOT_0309
+ORD_0353,ACC_0063_1,CLI_0063,MRBD,buy,market,150.0,,100.53,filled,fifo,2026-05-28,2026-05-28,2026-05-29,False,,Initial acquisition lot LOT_0310
+ORD_0354,ACC_0063_1,CLI_0063,CLDX,buy,market,25.0,,189.16,filled,fifo,2026-06-06,2026-06-06,2026-06-08,False,,Initial acquisition lot LOT_0311
+ORD_0355,ACC_0063_1,CLI_0063,ENGY,buy,limit,30.0,86.93,,cancelled,fifo,2026-06-27,,,False,,Expired day limit order
+ORD_0356,ACC_0064_1,CLI_0064,AMDV,buy,market,150.0,,108.65,filled,fifo,2026-03-04,2026-03-04,2026-03-05,False,,Initial acquisition lot LOT_0312
+ORD_0357,ACC_0064_1,CLI_0064,AMVX,buy,market,75.0,,65.2,filled,fifo,2025-05-11,2025-05-11,2025-05-12,False,,Initial acquisition lot LOT_0313
+ORD_0358,ACC_0064_1,CLI_0064,ENGY,buy,market,40.0,,84.25,filled,fifo,2026-08-23,2026-08-23,2026-08-24,False,,Initial acquisition lot LOT_0314
+ORD_0359,ACC_0064_1,CLI_0064,RETL,sell,market,20.0,,88.34,filled,fifo,2026-01-29,2026-01-29,2026-01-30,False,-335.23,Historical portfolio rebalance
+ORD_0360,ACC_0064_1,CLI_0064,MUNI,sell,market,50.0,,47.59,filled,fifo,2026-08-10,2026-08-10,2026-08-11,False,1124.59,Historical portfolio rebalance
+ORD_0361,ACC_0065_1,CLI_0065,AMDV,buy,market,150.0,,91.17,filled,fifo,2026-09-06,2026-09-06,2026-09-07,False,,Initial acquisition lot LOT_0315
+ORD_0362,ACC_0065_1,CLI_0065,MRQQ,buy,market,40.0,,581.83,filled,fifo,2025-01-09,2025-01-09,2025-01-10,False,,Initial acquisition lot LOT_0316
+ORD_0363,ACC_0065_1,CLI_0065,AMQQ,buy,market,40.0,,589.32,filled,fifo,2026-06-21,2026-06-21,2026-06-22,False,,Initial acquisition lot LOT_0317
+ORD_0364,ACC_0065_1,CLI_0065,HLTH,buy,limit,50.0,167.26,,cancelled,fifo,2026-07-29,,,False,,Expired day limit order
+ORD_0365,ACC_0066_1,CLI_0066,ENGY,buy,market,75.0,,96.89,filled,fifo,2025-12-22,2025-12-22,2025-12-23,False,,Initial acquisition lot LOT_0318
+ORD_0366,ACC_0066_1,CLI_0066,AMSP,buy,market,50.0,,473.23,filled,fifo,2026-08-07,2026-08-07,2026-08-10,False,,Initial acquisition lot LOT_0319
+ORD_0367,ACC_0066_1,CLI_0066,FINX,buy,market,25.0,,80.35,filled,fifo,2025-05-30,2025-05-30,2025-06-02,False,,Initial acquisition lot LOT_0320
+ORD_0368,ACC_0066_1,CLI_0066,STRM,buy,market,50.0,,101.28,filled,fifo,2025-09-02,2025-09-02,2025-09-03,False,,Initial acquisition lot LOT_0321
+ORD_0369,ACC_0066_1,CLI_0066,SGOV,sell,market,30.0,,95.1,filled,fifo,2026-06-04,2026-06-04,2026-06-05,False,842.93,Historical portfolio rebalance
+ORD_0370,ACC_0067_1,CLI_0067,MUNI,buy,market,75.0,,43.67,filled,fifo,2025-01-19,2025-01-19,2025-01-20,False,,Initial acquisition lot LOT_0323
+ORD_0371,ACC_0067_1,CLI_0067,QBIT,buy,market,100.0,,32.1,filled,fifo,2025-02-24,2025-02-24,2025-02-25,False,,Initial acquisition lot LOT_0324
+ORD_0372,ACC_0067_1,CLI_0067,STRM,buy,market,25.0,,100.69,filled,fifo,2025-12-31,2025-12-31,2026-01-01,False,,Initial acquisition lot LOT_0325
+ORD_0373,ACC_0067_1,CLI_0067,HLTH,buy,market,100.0,,164.35,filled,fifo,2026-03-14,2026-03-14,2026-03-16,False,,Initial acquisition lot LOT_0326
+ORD_0374,ACC_0067_1,CLI_0067,QBIT,sell,market,20.0,,30.13,filled,fifo,2026-07-18,2026-07-18,2026-07-20,False,-286.84,Historical portfolio rebalance
+ORD_0375,ACC_0067_1,CLI_0067,ENGY,sell,market,20.0,,87.95,filled,fifo,2026-04-08,2026-04-08,2026-04-09,False,138.63,Historical portfolio rebalance
+ORD_0376,ACC_0068_1,CLI_0068,AERO,buy,market,150.0,,189.25,filled,fifo,2025-12-07,2025-12-07,2025-12-08,False,,Initial acquisition lot LOT_0328
+ORD_0377,ACC_0068_1,CLI_0068,STRM,buy,market,25.0,,136.52,filled,fifo,2026-06-19,2026-06-19,2026-06-22,False,,Initial acquisition lot LOT_0329
+ORD_0378,ACC_0068_1,CLI_0068,HLTH,buy,market,40.0,,148.55,filled,fifo,2025-07-21,2025-07-21,2025-07-22,False,,Initial acquisition lot LOT_0330
+ORD_0379,ACC_0068_1,CLI_0068,MRSP,buy,market,40.0,,448.31,filled,fifo,2026-05-23,2026-05-23,2026-05-25,False,,Initial acquisition lot LOT_0331
+ORD_0380,ACC_0068_1,CLI_0068,AMSP,buy,market,150.0,,440.82,filled,fifo,2025-09-02,2025-09-02,2025-09-03,False,,Initial acquisition lot LOT_0332
+ORD_0381,ACC_0068_1,CLI_0068,ENGY,sell,market,10.0,,84.58,filled,fifo,2026-03-07,2026-03-07,2026-03-09,False,-132.02,Historical portfolio rebalance
+ORD_0382,ACC_0069_1,CLI_0069,MRQQ,buy,market,50.0,,519.96,filled,fifo,2026-06-02,2026-06-02,2026-06-03,False,,Initial acquisition lot LOT_0334
+ORD_0383,ACC_0069_1,CLI_0069,MUNI,buy,market,150.0,,43.55,filled,fifo,2025-12-12,2025-12-12,2025-12-15,False,,Initial acquisition lot LOT_0335
+ORD_0384,ACC_0069_1,CLI_0069,FINX,buy,market,25.0,,109.0,filled,fifo,2026-02-25,2026-02-25,2026-02-26,False,,Initial acquisition lot LOT_0336
+ORD_0385,ACC_0069_1,CLI_0069,AMSP,buy,market,50.0,,541.74,filled,fifo,2026-05-24,2026-05-24,2026-05-25,False,,Initial acquisition lot LOT_0337
+ORD_0386,ACC_0069_1,CLI_0069,AMQQ,buy,market,40.0,,374.6,filled,fifo,2025-11-27,2025-11-27,2025-11-28,False,,Initial acquisition lot LOT_0338
+ORD_0387,ACC_0069_1,CLI_0069,ENGY,sell,market,20.0,,87.04,filled,fifo,2026-05-10,2026-05-10,2026-05-11,False,345.27,Historical portfolio rebalance
+ORD_0388,ACC_0069_1,CLI_0069,AMVX,sell,market,50.0,,57.6,filled,fifo,2025-12-26,2025-12-26,2025-12-29,False,890.0,Historical portfolio rebalance
+ORD_0389,ACC_0070_1,CLI_0070,MRBD,buy,market,25.0,,77.16,filled,fifo,2025-01-24,2025-01-24,2025-01-27,False,,Initial acquisition lot LOT_0339
+ORD_0390,ACC_0070_1,CLI_0070,AMSP,buy,market,75.0,,446.25,filled,fifo,2024-12-25,2024-12-25,2024-12-26,False,,Initial acquisition lot LOT_0340
+ORD_0391,ACC_0070_1,CLI_0070,APXM,buy,market,100.0,,141.84,filled,fifo,2025-04-09,2025-04-09,2025-04-10,False,,Initial acquisition lot LOT_0341
+ORD_0392,ACC_0070_1,CLI_0070,AMQQ,buy,market,150.0,,583.07,filled,fifo,2025-04-10,2025-04-10,2025-04-11,False,,Initial acquisition lot LOT_0342
+ORD_0393,ACC_0070_1,CLI_0070,BIOV,buy,limit,10.0,44.74,,cancelled,fifo,2026-05-27,,,False,,Expired day limit order
+ORD_0394,ACC_0070_1,CLI_0070,AERO,buy,limit,20.0,200.96,,cancelled,fifo,2026-03-11,,,False,,Expired day limit order
+ORD_0395,ACC_0071_1,CLI_0071,AERO,buy,market,150.0,,221.24,filled,fifo,2025-12-17,2025-12-17,2025-12-18,False,,Initial acquisition lot LOT_0344
+ORD_0396,ACC_0071_1,CLI_0071,RETL,buy,market,50.0,,65.28,filled,fifo,2025-10-09,2025-10-09,2025-10-10,False,,Initial acquisition lot LOT_0345
+ORD_0397,ACC_0071_1,CLI_0071,FINX,buy,market,75.0,,115.68,filled,fifo,2025-09-03,2025-09-03,2025-09-04,False,,Initial acquisition lot LOT_0346
+ORD_0398,ACC_0071_1,CLI_0071,MRBD,buy,market,150.0,,120.13,filled,fifo,2025-08-28,2025-08-28,2025-08-29,False,,Initial acquisition lot LOT_0347
+ORD_0399,ACC_0071_1,CLI_0071,MUNI,buy,market,40.0,,50.14,filled,fifo,2026-09-02,2026-09-02,2026-09-03,False,,Initial acquisition lot LOT_0348
+ORD_0400,ACC_0071_1,CLI_0071,HLTH,sell,market,20.0,,145.99,filled,fifo,2026-06-24,2026-06-24,2026-06-25,False,152.64,Historical portfolio rebalance
+ORD_0401,ACC_0071_1,CLI_0071,AMVX,buy,limit,20.0,68.05,,cancelled,fifo,2026-07-14,,,False,,Expired day limit order
+ORD_0402,ACC_0072_1,CLI_0072,BIOV,buy,market,50.0,,37.41,filled,fifo,2025-04-16,2025-04-16,2025-04-17,False,,Initial acquisition lot LOT_0350
+ORD_0403,ACC_0072_1,CLI_0072,HLTH,buy,market,100.0,,160.16,filled,fifo,2026-08-17,2026-08-17,2026-08-18,False,,Initial acquisition lot LOT_0351
+ORD_0404,ACC_0072_1,CLI_0072,AERO,buy,market,15.0,,215.55,filled,fifo,2025-05-14,2025-05-14,2025-05-15,False,,Initial acquisition lot LOT_0352
+ORD_0405,ACC_0072_1,CLI_0072,AMQQ,sell,market,20.0,,516.27,filled,fifo,2026-03-19,2026-03-19,2026-03-20,False,601.98,Historical portfolio rebalance
+ORD_0406,ACC_0073_1,CLI_0073,SGOV,buy,market,15.0,,92.5,filled,fifo,2025-02-09,2025-02-09,2025-02-10,False,,Initial acquisition lot LOT_0354
+ORD_0407,ACC_0073_1,CLI_0073,ENGY,buy,market,25.0,,103.22,filled,fifo,2025-10-20,2025-10-20,2025-10-21,False,,Initial acquisition lot LOT_0355
+ORD_0408,ACC_0073_1,CLI_0073,MRSP,buy,market,100.0,,488.8,filled,fifo,2026-08-21,2026-08-21,2026-08-24,False,,Initial acquisition lot LOT_0356
+ORD_0409,ACC_0073_1,CLI_0073,AERO,buy,market,50.0,,237.15,filled,fifo,2026-07-14,2026-07-14,2026-07-15,False,,Initial acquisition lot LOT_0357
+ORD_0410,ACC_0073_1,CLI_0073,BIOV,buy,market,25.0,,43.22,filled,fifo,2025-06-26,2025-06-26,2025-06-27,False,,Initial acquisition lot LOT_0358
+ORD_0411,ACC_0073_1,CLI_0073,MRQQ,sell,market,30.0,,469.17,filled,fifo,2026-10-05,2026-10-05,2026-10-06,False,791.71,Historical portfolio rebalance
+ORD_0412,ACC_0074_1,CLI_0074,SGOV,buy,market,150.0,,88.69,filled,fifo,2026-09-19,2026-09-19,2026-09-21,False,,Initial acquisition lot LOT_0360
+ORD_0413,ACC_0074_1,CLI_0074,SOLR,buy,market,40.0,,77.51,filled,fifo,2026-08-21,2026-08-21,2026-08-24,False,,Initial acquisition lot LOT_0361
+ORD_0414,ACC_0074_1,CLI_0074,AMTI,buy,market,50.0,,227.66,filled,fifo,2026-04-27,2026-04-27,2026-04-28,False,,Initial acquisition lot LOT_0362
+ORD_0415,ACC_0074_1,CLI_0074,STRM,buy,market,150.0,,114.8,filled,fifo,2025-11-17,2025-11-17,2025-11-18,False,,Initial acquisition lot LOT_0363
+ORD_0416,ACC_0074_1,CLI_0074,AMDV,sell,market,50.0,,108.09,filled,fifo,2026-03-12,2026-03-12,2026-03-13,False,-244.6,Historical portfolio rebalance
+ORD_0417,ACC_0075_1,CLI_0075,BIOV,buy,market,150.0,,50.7,filled,fifo,2025-12-16,2025-12-16,2025-12-17,False,,Initial acquisition lot LOT_0364
+ORD_0418,ACC_0075_1,CLI_0075,RETL,buy,market,25.0,,73.48,filled,fifo,2026-04-09,2026-04-09,2026-04-10,False,,Initial acquisition lot LOT_0365
+ORD_0419,ACC_0075_1,CLI_0075,ENGY,buy,market,150.0,,107.29,filled,fifo,2026-05-09,2026-05-09,2026-05-11,False,,Initial acquisition lot LOT_0366
+ORD_0420,ACC_0075_1,CLI_0075,MRBD,buy,market,15.0,,114.06,filled,fifo,2026-10-24,2026-10-24,2026-10-26,False,,Initial acquisition lot LOT_0367
+ORD_0421,ACC_0075_1,CLI_0075,AMBD,sell,market,20.0,,99.3,filled,fifo,2026-08-31,2026-08-31,2026-09-01,False,-12.57,Historical portfolio rebalance
+ORD_0422,ACC_0076_1,CLI_0076,MRQQ,buy,market,40.0,,471.88,filled,fifo,2026-01-22,2026-01-22,2026-01-23,False,,Initial acquisition lot LOT_0369
+ORD_0423,ACC_0076_1,CLI_0076,FINX,buy,market,40.0,,90.92,filled,fifo,2026-07-14,2026-07-14,2026-07-15,False,,Initial acquisition lot LOT_0370
+ORD_0424,ACC_0076_1,CLI_0076,QBIT,buy,market,40.0,,31.09,filled,fifo,2026-02-18,2026-02-18,2026-02-19,False,,Initial acquisition lot LOT_0371
+ORD_0425,ACC_0076_1,CLI_0076,STRM,buy,market,25.0,,138.13,filled,fifo,2025-05-01,2025-05-01,2025-05-02,False,,Initial acquisition lot LOT_0372
+ORD_0426,ACC_0076_1,CLI_0076,BIOV,buy,market,40.0,,35.51,filled,fifo,2026-06-17,2026-06-17,2026-06-18,False,,Initial acquisition lot LOT_0373
+ORD_0427,ACC_0076_1,CLI_0076,AMQQ,buy,limit,10.0,453.77,,cancelled,fifo,2026-10-02,,,False,,Expired day limit order
+ORD_0428,ACC_0077_1,CLI_0077,MRBD,buy,market,40.0,,108.09,filled,fifo,2024-12-21,2024-12-21,2024-12-23,False,,Initial acquisition lot LOT_0375
+ORD_0429,ACC_0077_1,CLI_0077,ENGY,buy,market,75.0,,72.79,filled,fifo,2025-03-30,2025-03-30,2025-03-31,False,,Initial acquisition lot LOT_0376
+ORD_0430,ACC_0077_1,CLI_0077,AMVX,buy,market,75.0,,65.47,filled,fifo,2024-12-27,2024-12-27,2024-12-30,False,,Initial acquisition lot LOT_0377
+ORD_0431,ACC_0077_1,CLI_0077,QBIT,buy,market,100.0,,34.4,filled,fifo,2025-03-05,2025-03-05,2025-03-06,False,,Initial acquisition lot LOT_0378
+ORD_0432,ACC_0077_1,CLI_0077,APXM,sell,market,50.0,,185.73,filled,fifo,2026-09-05,2026-09-05,2026-09-07,False,722.1,Historical portfolio rebalance
+ORD_0433,ACC_0077_1,CLI_0077,FINX,buy,limit,50.0,87.84,,cancelled,fifo,2026-02-02,,,False,,Expired day limit order
+ORD_0434,ACC_0078_1,CLI_0078,AMTI,buy,market,25.0,,220.92,filled,fifo,2026-10-04,2026-10-04,2026-10-05,False,,Initial acquisition lot LOT_0379
+ORD_0435,ACC_0078_1,CLI_0078,ENGY,buy,market,100.0,,77.27,filled,fifo,2025-02-15,2025-02-15,2025-02-17,False,,Initial acquisition lot LOT_0380
+ORD_0436,ACC_0078_1,CLI_0078,APXM,buy,market,15.0,,151.39,filled,fifo,2026-02-02,2026-02-02,2026-02-03,False,,Initial acquisition lot LOT_0381
+ORD_0437,ACC_0078_1,CLI_0078,RETL,buy,market,40.0,,91.66,filled,fifo,2026-07-21,2026-07-21,2026-07-22,False,,Initial acquisition lot LOT_0382
+ORD_0438,ACC_0078_1,CLI_0078,HLTH,buy,limit,30.0,171.98,,cancelled,fifo,2026-06-04,,,False,,Expired day limit order
+ORD_0439,ACC_0078_1,CLI_0078,AMTI,sell,market,10.0,,313.62,filled,fifo,2026-07-01,2026-07-01,2026-07-02,False,-383.97,Historical portfolio rebalance
+ORD_0440,ACC_0079_1,CLI_0079,CLDX,buy,market,100.0,,194.41,filled,fifo,2026-07-29,2026-07-29,2026-07-30,False,,Initial acquisition lot LOT_0384
+ORD_0441,ACC_0079_1,CLI_0079,HLTH,buy,market,15.0,,121.09,filled,fifo,2026-10-23,2026-10-23,2026-10-26,False,,Initial acquisition lot LOT_0385
+ORD_0442,ACC_0079_1,CLI_0079,AMVX,buy,market,75.0,,62.92,filled,fifo,2025-08-15,2025-08-15,2025-08-18,False,,Initial acquisition lot LOT_0386
+ORD_0443,ACC_0079_1,CLI_0079,ENGY,buy,market,50.0,,97.57,filled,fifo,2025-12-08,2025-12-08,2025-12-09,False,,Initial acquisition lot LOT_0387
+ORD_0444,ACC_0079_1,CLI_0079,NVTX,sell,market,50.0,,117.55,filled,fifo,2026-03-24,2026-03-24,2026-03-25,False,196.73,Historical portfolio rebalance
+ORD_0445,ACC_0079_1,CLI_0079,MUNI,sell,market,50.0,,54.86,filled,fifo,2026-08-01,2026-08-01,2026-08-03,False,914.74,Historical portfolio rebalance
+ORD_0446,ACC_0080_1,CLI_0080,STRM,buy,market,25.0,,128.73,filled,fifo,2025-01-01,2025-01-01,2025-01-02,False,,Initial acquisition lot LOT_0388
+ORD_0447,ACC_0080_1,CLI_0080,RETL,buy,market,40.0,,94.06,filled,fifo,2026-01-15,2026-01-15,2026-01-16,False,,Initial acquisition lot LOT_0389
+ORD_0448,ACC_0080_1,CLI_0080,FINX,buy,market,50.0,,85.68,filled,fifo,2026-10-10,2026-10-10,2026-10-12,False,,Initial acquisition lot LOT_0390
+ORD_0449,ACC_0080_1,CLI_0080,MRSP,sell,market,10.0,,554.22,filled,fifo,2026-10-26,2026-10-26,2026-10-27,False,54.18,Historical portfolio rebalance
+ORD_0450,ACC_0080_1,CLI_0080,AMSP,sell,market,10.0,,533.13,filled,fifo,2026-03-31,2026-03-31,2026-04-01,False,-389.11,Historical portfolio rebalance
+ORD_0451,ACC_0081_1,CLI_0081,AMSP,buy,market,15.0,,617.48,filled,fifo,2025-02-24,2025-02-24,2025-02-25,False,,Initial acquisition lot LOT_0392
+ORD_0452,ACC_0081_1,CLI_0081,AERO,buy,market,50.0,,206.8,filled,fifo,2025-05-28,2025-05-28,2025-05-29,False,,Initial acquisition lot LOT_0393
+ORD_0453,ACC_0081_1,CLI_0081,NVTX,buy,market,50.0,,110.92,filled,fifo,2026-05-06,2026-05-06,2026-05-07,False,,Initial acquisition lot LOT_0394
+ORD_0454,ACC_0081_1,CLI_0081,MRQQ,buy,market,150.0,,404.24,filled,fifo,2025-07-07,2025-07-07,2025-07-08,False,,Initial acquisition lot LOT_0395
+ORD_0455,ACC_0081_1,CLI_0081,HLTH,buy,market,40.0,,180.85,filled,fifo,2026-08-05,2026-08-05,2026-08-06,False,,Initial acquisition lot LOT_0396
+ORD_0456,ACC_0081_1,CLI_0081,AMDV,buy,limit,20.0,99.68,,cancelled,fifo,2026-01-03,,,False,,Expired day limit order
+ORD_0457,ACC_0081_1,CLI_0081,HLTH,buy,limit,50.0,148.08,,cancelled,fifo,2026-08-03,,,False,,Expired day limit order
+ORD_0458,ACC_0082_1,CLI_0082,MUNI,buy,market,75.0,,55.62,filled,fifo,2026-03-17,2026-03-17,2026-03-18,False,,Initial acquisition lot LOT_0398
+ORD_0459,ACC_0082_1,CLI_0082,HLTH,buy,market,100.0,,172.84,filled,fifo,2025-05-13,2025-05-13,2025-05-14,False,,Initial acquisition lot LOT_0399
+ORD_0460,ACC_0082_1,CLI_0082,AMDV,buy,market,50.0,,87.84,filled,fifo,2026-01-02,2026-01-02,2026-01-05,False,,Initial acquisition lot LOT_0400
+ORD_0461,ACC_0082_1,CLI_0082,AMBD,sell,market,10.0,,104.11,filled,fifo,2026-07-10,2026-07-10,2026-07-13,False,1162.43,Historical portfolio rebalance
+ORD_0462,ACC_0083_1,CLI_0083,STRM,buy,market,150.0,,153.79,filled,fifo,2026-06-11,2026-06-11,2026-06-12,False,,Initial acquisition lot LOT_0402
+ORD_0463,ACC_0083_1,CLI_0083,AMSP,buy,market,40.0,,567.88,filled,fifo,2026-01-20,2026-01-20,2026-01-21,False,,Initial acquisition lot LOT_0403
+ORD_0464,ACC_0083_1,CLI_0083,SOLR,buy,market,15.0,,70.73,filled,fifo,2025-10-17,2025-10-17,2025-10-20,False,,Initial acquisition lot LOT_0404
+ORD_0465,ACC_0083_1,CLI_0083,NVTX,sell,market,10.0,,122.01,filled,fifo,2026-05-01,2026-05-01,2026-05-04,False,-192.15,Historical portfolio rebalance
+ORD_0466,ACC_0084_1,CLI_0084,SGOV,buy,market,50.0,,119.52,filled,fifo,2025-05-20,2025-05-20,2025-05-21,False,,Initial acquisition lot LOT_0406
+ORD_0467,ACC_0084_1,CLI_0084,AMQQ,buy,market,25.0,,394.61,filled,fifo,2025-11-21,2025-11-21,2025-11-24,False,,Initial acquisition lot LOT_0407
+ORD_0468,ACC_0084_1,CLI_0084,MRSP,buy,market,150.0,,523.59,filled,fifo,2026-01-20,2026-01-20,2026-01-21,False,,Initial acquisition lot LOT_0408
+ORD_0469,ACC_0084_1,CLI_0084,FINX,sell,market,30.0,,101.28,filled,fifo,2026-04-01,2026-04-01,2026-04-02,False,292.8,Historical portfolio rebalance
+ORD_0470,ACC_0085_1,CLI_0085,AMVX,buy,market,50.0,,68.73,filled,fifo,2026-02-14,2026-02-14,2026-02-16,False,,Initial acquisition lot LOT_0410
+ORD_0471,ACC_0085_1,CLI_0085,NVTX,buy,market,75.0,,150.18,filled,fifo,2025-11-29,2025-11-29,2025-12-01,False,,Initial acquisition lot LOT_0411
+ORD_0472,ACC_0085_1,CLI_0085,ENGY,buy,market,75.0,,98.16,filled,fifo,2025-06-09,2025-06-09,2025-06-10,False,,Initial acquisition lot LOT_0412
+ORD_0473,ACC_0085_1,CLI_0085,HLTH,buy,limit,50.0,148.85,,cancelled,fifo,2026-02-09,,,False,,Expired day limit order
+ORD_0474,ACC_0086_1,CLI_0086,AMBD,buy,market,150.0,,98.67,filled,fifo,2025-12-30,2025-12-30,2025-12-31,False,,Initial acquisition lot LOT_0414
+ORD_0475,ACC_0086_1,CLI_0086,BIOV,buy,market,150.0,,48.21,filled,fifo,2025-05-01,2025-05-01,2025-05-02,False,,Initial acquisition lot LOT_0415
+ORD_0476,ACC_0086_1,CLI_0086,HLTH,buy,market,25.0,,154.48,filled,fifo,2026-02-15,2026-02-15,2026-02-16,False,,Initial acquisition lot LOT_0416
+ORD_0477,ACC_0086_1,CLI_0086,STRM,buy,market,50.0,,131.49,filled,fifo,2025-10-29,2025-10-29,2025-10-30,False,,Initial acquisition lot LOT_0417
+ORD_0478,ACC_0086_1,CLI_0086,BIOV,sell,market,10.0,,38.34,filled,fifo,2026-09-02,2026-09-02,2026-09-03,False,725.5,Historical portfolio rebalance
+ORD_0479,ACC_0087_1,CLI_0087,BIOV,buy,market,75.0,,52.86,filled,fifo,2026-03-31,2026-03-31,2026-04-01,False,,Initial acquisition lot LOT_0419
+ORD_0480,ACC_0087_1,CLI_0087,STRM,buy,market,40.0,,99.74,filled,fifo,2025-10-06,2025-10-06,2025-10-07,False,,Initial acquisition lot LOT_0420
+ORD_0481,ACC_0087_1,CLI_0087,APXM,buy,market,40.0,,153.19,filled,fifo,2025-02-11,2025-02-11,2025-02-12,False,,Initial acquisition lot LOT_0421
+ORD_0482,ACC_0087_1,CLI_0087,RETL,sell,market,20.0,,83.57,filled,fifo,2026-01-18,2026-01-18,2026-01-19,False,925.38,Historical portfolio rebalance
+ORD_0483,ACC_0088_1,CLI_0088,AERO,buy,market,100.0,,180.46,filled,fifo,2025-02-07,2025-02-07,2025-02-10,False,,Initial acquisition lot LOT_0423
+ORD_0484,ACC_0088_1,CLI_0088,BIOV,buy,market,40.0,,49.72,filled,fifo,2026-07-04,2026-07-04,2026-07-06,False,,Initial acquisition lot LOT_0424
+ORD_0485,ACC_0088_1,CLI_0088,AMVX,buy,market,150.0,,56.52,filled,fifo,2025-12-02,2025-12-02,2025-12-03,False,,Initial acquisition lot LOT_0425
+ORD_0486,ACC_0088_1,CLI_0088,AERO,sell,market,20.0,,238.55,filled,fifo,2026-10-08,2026-10-08,2026-10-09,False,210.54,Historical portfolio rebalance
+ORD_0487,ACC_0088_1,CLI_0088,SOLR,sell,market,50.0,,74.82,filled,fifo,2026-07-07,2026-07-07,2026-07-08,False,993.29,Historical portfolio rebalance
+ORD_0488,ACC_0089_1,CLI_0089,AMVX,buy,market,40.0,,74.58,filled,fifo,2026-03-04,2026-03-04,2026-03-05,False,,Initial acquisition lot LOT_0427
+ORD_0489,ACC_0089_1,CLI_0089,NVTX,buy,market,25.0,,132.53,filled,fifo,2026-08-30,2026-08-30,2026-08-31,False,,Initial acquisition lot LOT_0428
+ORD_0490,ACC_0089_1,CLI_0089,AERO,buy,market,100.0,,188.75,filled,fifo,2026-02-04,2026-02-04,2026-02-05,False,,Initial acquisition lot LOT_0429
+ORD_0491,ACC_0089_1,CLI_0089,FINX,buy,market,40.0,,115.42,filled,fifo,2025-02-02,2025-02-02,2025-02-03,False,,Initial acquisition lot LOT_0430
+ORD_0492,ACC_0089_1,CLI_0089,BIOV,buy,limit,50.0,46.46,,cancelled,fifo,2026-06-14,,,False,,Expired day limit order
+ORD_0493,ACC_0090_1,CLI_0090,SGOV,buy,market,150.0,,82.64,filled,fifo,2025-12-03,2025-12-03,2025-12-04,False,,Initial acquisition lot LOT_0432
+ORD_0494,ACC_0090_1,CLI_0090,ENGY,buy,market,25.0,,70.12,filled,fifo,2025-09-20,2025-09-20,2025-09-22,False,,Initial acquisition lot LOT_0433
+ORD_0495,ACC_0090_1,CLI_0090,AMTI,buy,market,15.0,,310.08,filled,fifo,2025-11-24,2025-11-24,2025-11-25,False,,Initial acquisition lot LOT_0434
+ORD_0496,ACC_0090_1,CLI_0090,ENGY,buy,limit,10.0,83.26,,cancelled,fifo,2026-04-15,,,False,,Expired day limit order
+ORD_0497,ACC_0091_1,CLI_0091,SGOV,buy,market,50.0,,85.2,filled,fifo,2025-12-19,2025-12-19,2025-12-22,False,,Initial acquisition lot LOT_0435
+ORD_0498,ACC_0091_1,CLI_0091,AERO,buy,market,75.0,,258.88,filled,fifo,2025-05-27,2025-05-27,2025-05-28,False,,Initial acquisition lot LOT_0436
+ORD_0499,ACC_0091_1,CLI_0091,MUNI,buy,market,50.0,,58.1,filled,fifo,2025-08-19,2025-08-19,2025-08-20,False,,Initial acquisition lot LOT_0437
+ORD_0500,ACC_0091_1,CLI_0091,MRSP,buy,market,25.0,,652.02,filled,fifo,2026-05-05,2026-05-05,2026-05-06,False,,Initial acquisition lot LOT_0438
+ORD_0501,ACC_0091_1,CLI_0091,QBIT,buy,market,75.0,,23.1,filled,fifo,2026-06-04,2026-06-04,2026-06-05,False,,Initial acquisition lot LOT_0439
+ORD_0502,ACC_0091_1,CLI_0091,MUNI,buy,limit,10.0,49.79,,cancelled,fifo,2026-09-27,,,False,,Expired day limit order
+ORD_0503,ACC_0092_1,CLI_0092,APXM,buy,market,150.0,,192.69,filled,fifo,2026-10-18,2026-10-18,2026-10-19,False,,Initial acquisition lot LOT_0441
+ORD_0504,ACC_0092_1,CLI_0092,HLTH,buy,market,100.0,,174.77,filled,fifo,2026-07-09,2026-07-09,2026-07-10,False,,Initial acquisition lot LOT_0442
+ORD_0505,ACC_0092_1,CLI_0092,AMQQ,buy,market,75.0,,600.74,filled,fifo,2025-03-08,2025-03-08,2025-03-10,False,,Initial acquisition lot LOT_0443
+ORD_0506,ACC_0092_1,CLI_0092,AMVX,sell,market,50.0,,63.34,filled,fifo,2026-05-30,2026-05-30,2026-06-01,False,103.75,Historical portfolio rebalance
+ORD_0507,ACC_0093_1,CLI_0093,MRBD,buy,market,100.0,,119.93,filled,fifo,2026-03-06,2026-03-06,2026-03-09,False,,Initial acquisition lot LOT_0445
+ORD_0508,ACC_0093_1,CLI_0093,AMVX,buy,market,40.0,,72.48,filled,fifo,2025-08-17,2025-08-17,2025-08-18,False,,Initial acquisition lot LOT_0446
+ORD_0509,ACC_0093_1,CLI_0093,SGOV,buy,market,75.0,,88.55,filled,fifo,2025-08-31,2025-08-31,2025-09-01,False,,Initial acquisition lot LOT_0447
+ORD_0510,ACC_0093_1,CLI_0093,AERO,buy,market,100.0,,244.02,filled,fifo,2025-03-23,2025-03-23,2025-03-24,False,,Initial acquisition lot LOT_0448
+ORD_0511,ACC_0093_1,CLI_0093,MRQQ,buy,market,40.0,,463.16,filled,fifo,2025-03-07,2025-03-07,2025-03-10,False,,Initial acquisition lot LOT_0449
+ORD_0512,ACC_0093_1,CLI_0093,APXM,buy,limit,20.0,185.62,,cancelled,fifo,2026-06-08,,,False,,Expired day limit order
+ORD_0513,ACC_0093_1,CLI_0093,ENGY,sell,market,20.0,,90.6,filled,fifo,2026-05-24,2026-05-24,2026-05-25,False,-279.72,Historical portfolio rebalance
+ORD_0514,ACC_0094_1,CLI_0094,AMSP,buy,market,25.0,,533.73,filled,fifo,2025-08-12,2025-08-12,2025-08-13,False,,Initial acquisition lot LOT_0450
+ORD_0515,ACC_0094_1,CLI_0094,MRBD,buy,market,15.0,,94.66,filled,fifo,2025-02-09,2025-02-09,2025-02-10,False,,Initial acquisition lot LOT_0451
+ORD_0516,ACC_0094_1,CLI_0094,MRQQ,buy,market,25.0,,409.68,filled,fifo,2026-06-22,2026-06-22,2026-06-23,False,,Initial acquisition lot LOT_0452
+ORD_0517,ACC_0094_1,CLI_0094,SGOV,buy,market,100.0,,100.57,filled,fifo,2026-03-26,2026-03-26,2026-03-27,False,,Initial acquisition lot LOT_0453
+ORD_0518,ACC_0094_1,CLI_0094,AERO,buy,market,100.0,,233.76,filled,fifo,2026-04-26,2026-04-26,2026-04-27,False,,Initial acquisition lot LOT_0454
+ORD_0519,ACC_0094_1,CLI_0094,FINX,buy,limit,50.0,100.46,,cancelled,fifo,2026-10-07,,,False,,Expired day limit order
+ORD_0520,ACC_0094_1,CLI_0094,AMTI,sell,market,20.0,,251.54,filled,fifo,2026-02-25,2026-02-25,2026-02-26,False,-37.2,Historical portfolio rebalance
+ORD_0521,ACC_0095_1,CLI_0095,STRM,buy,market,25.0,,102.18,filled,fifo,2026-10-01,2026-10-01,2026-10-02,False,,Initial acquisition lot LOT_0456
+ORD_0522,ACC_0095_1,CLI_0095,AERO,buy,market,40.0,,180.58,filled,fifo,2025-08-31,2025-08-31,2025-09-01,False,,Initial acquisition lot LOT_0457
+ORD_0523,ACC_0095_1,CLI_0095,MRBD,buy,market,40.0,,118.74,filled,fifo,2025-07-09,2025-07-09,2025-07-10,False,,Initial acquisition lot LOT_0458
+ORD_0524,ACC_0095_1,CLI_0095,NVTX,buy,market,150.0,,131.52,filled,fifo,2025-01-07,2025-01-07,2025-01-08,False,,Initial acquisition lot LOT_0459
+ORD_0525,ACC_0095_1,CLI_0095,AMQQ,sell,market,30.0,,441.53,filled,fifo,2026-05-04,2026-05-04,2026-05-05,False,239.94,Historical portfolio rebalance
+ORD_0526,ACC_0096_1,CLI_0096,FINX,buy,market,50.0,,115.47,filled,fifo,2026-04-19,2026-04-19,2026-04-20,False,,Initial acquisition lot LOT_0460
+ORD_0527,ACC_0096_1,CLI_0096,MRSP,buy,market,50.0,,541.16,filled,fifo,2026-02-08,2026-02-08,2026-02-09,False,,Initial acquisition lot LOT_0461
+ORD_0528,ACC_0096_1,CLI_0096,AMSP,buy,market,150.0,,563.05,filled,fifo,2025-11-04,2025-11-04,2025-11-05,False,,Initial acquisition lot LOT_0462
+ORD_0529,ACC_0096_1,CLI_0096,RETL,buy,market,40.0,,60.85,filled,fifo,2025-10-02,2025-10-02,2025-10-03,False,,Initial acquisition lot LOT_0463
+ORD_0530,ACC_0096_1,CLI_0096,AMTI,buy,market,40.0,,227.89,filled,fifo,2025-12-24,2025-12-24,2025-12-25,False,,Initial acquisition lot LOT_0464
+ORD_0531,ACC_0096_1,CLI_0096,AMVX,sell,market,10.0,,63.87,filled,fifo,2026-10-22,2026-10-22,2026-10-23,False,-302.81,Historical portfolio rebalance
+ORD_0532,ACC_0096_1,CLI_0096,AMTI,buy,limit,30.0,301.13,,cancelled,fifo,2026-03-31,,,False,,Expired day limit order
+ORD_0533,ACC_0097_1,CLI_0097,HLTH,buy,market,25.0,,136.02,filled,fifo,2025-07-02,2025-07-02,2025-07-03,False,,Initial acquisition lot LOT_0466
+ORD_0534,ACC_0097_1,CLI_0097,STRM,buy,market,40.0,,139.37,filled,fifo,2025-05-19,2025-05-19,2025-05-20,False,,Initial acquisition lot LOT_0467
+ORD_0535,ACC_0097_1,CLI_0097,SOLR,buy,market,100.0,,81.69,filled,fifo,2026-06-15,2026-06-15,2026-06-16,False,,Initial acquisition lot LOT_0468
+ORD_0536,ACC_0097_1,CLI_0097,AMBD,buy,market,75.0,,79.41,filled,fifo,2024-12-30,2024-12-30,2024-12-31,False,,Initial acquisition lot LOT_0469
+ORD_0537,ACC_0097_1,CLI_0097,APXM,sell,market,20.0,,182.86,filled,fifo,2026-02-10,2026-02-10,2026-02-11,False,-89.64,Historical portfolio rebalance
+ORD_0538,ACC_0097_1,CLI_0097,MRQQ,sell,market,10.0,,522.54,filled,fifo,2026-04-26,2026-04-26,2026-04-27,False,367.79,Historical portfolio rebalance
+ORD_0539,ACC_0098_1,CLI_0098,AMTI,buy,market,150.0,,278.0,filled,fifo,2026-05-16,2026-05-16,2026-05-18,False,,Initial acquisition lot LOT_0471
+ORD_0540,ACC_0098_1,CLI_0098,MUNI,buy,market,25.0,,52.32,filled,fifo,2026-10-09,2026-10-09,2026-10-12,False,,Initial acquisition lot LOT_0472
+ORD_0541,ACC_0098_1,CLI_0098,SOLR,buy,market,100.0,,63.45,filled,fifo,2025-09-07,2025-09-07,2025-09-08,False,,Initial acquisition lot LOT_0473
+ORD_0542,ACC_0098_1,CLI_0098,AERO,sell,market,20.0,,214.82,filled,fifo,2026-04-06,2026-04-06,2026-04-07,False,1052.98,Historical portfolio rebalance
+ORD_0543,ACC_0099_1,CLI_0099,BIOV,buy,market,25.0,,35.53,filled,fifo,2025-07-05,2025-07-05,2025-07-07,False,,Initial acquisition lot LOT_0475
+ORD_0544,ACC_0099_1,CLI_0099,AMVX,buy,market,40.0,,72.78,filled,fifo,2025-05-05,2025-05-05,2025-05-06,False,,Initial acquisition lot LOT_0476
+ORD_0545,ACC_0099_1,CLI_0099,ENGY,buy,market,75.0,,97.03,filled,fifo,2025-08-01,2025-08-01,2025-08-04,False,,Initial acquisition lot LOT_0477
+ORD_0546,ACC_0099_1,CLI_0099,NVTX,sell,market,20.0,,136.64,filled,fifo,2026-09-09,2026-09-09,2026-09-10,False,846.57,Historical portfolio rebalance
+ORD_0547,ACC_0100_1,CLI_0100,RETL,buy,market,15.0,,78.9,filled,fifo,2025-02-13,2025-02-13,2025-02-14,False,,Initial acquisition lot LOT_0478
+ORD_0548,ACC_0100_1,CLI_0100,BIOV,buy,market,100.0,,40.48,filled,fifo,2025-04-02,2025-04-02,2025-04-03,False,,Initial acquisition lot LOT_0479
+ORD_0549,ACC_0100_1,CLI_0100,MRQQ,buy,market,50.0,,549.71,filled,fifo,2025-06-21,2025-06-21,2025-06-23,False,,Initial acquisition lot LOT_0480
+ORD_0550,ACC_0100_1,CLI_0100,APXM,buy,market,100.0,,212.94,filled,fifo,2025-09-01,2025-09-01,2025-09-02,False,,Initial acquisition lot LOT_0481
+ORD_0551,ACC_0100_1,CLI_0100,QBIT,buy,market,15.0,,25.91,filled,fifo,2026-03-25,2026-03-25,2026-03-26,False,,Initial acquisition lot LOT_0482
+ORD_0552,ACC_0100_1,CLI_0100,HLTH,sell,market,20.0,,141.21,filled,fifo,2026-05-10,2026-05-10,2026-05-11,False,861.05,Historical portfolio rebalance
+ORD_0553,ACC_0101_1,CLI_0101,AMSP,buy,market,25.0,,636.03,filled,fifo,2026-07-07,2026-07-07,2026-07-08,False,,Initial acquisition lot LOT_0484
+ORD_0554,ACC_0101_1,CLI_0101,NVTX,buy,market,25.0,,114.51,filled,fifo,2026-05-11,2026-05-11,2026-05-12,False,,Initial acquisition lot LOT_0485
+ORD_0555,ACC_0101_1,CLI_0101,AERO,buy,market,50.0,,178.45,filled,fifo,2026-03-09,2026-03-09,2026-03-10,False,,Initial acquisition lot LOT_0486
+ORD_0556,ACC_0101_1,CLI_0101,CLDX,buy,market,75.0,,267.27,filled,fifo,2025-04-13,2025-04-13,2025-04-14,False,,Initial acquisition lot LOT_0487
+ORD_0557,ACC_0101_1,CLI_0101,MUNI,buy,market,25.0,,52.33,filled,fifo,2026-09-29,2026-09-29,2026-09-30,False,,Initial acquisition lot LOT_0488
+ORD_0558,ACC_0101_1,CLI_0101,FINX,sell,market,10.0,,83.83,filled,fifo,2025-12-24,2025-12-24,2025-12-25,False,875.35,Historical portfolio rebalance
+ORD_0559,ACC_0101_1,CLI_0101,SOLR,buy,limit,10.0,70.93,,cancelled,fifo,2026-03-12,,,False,,Expired day limit order
+ORD_0560,ACC_0102_1,CLI_0102,ENGY,buy,market,40.0,,84.63,filled,fifo,2025-08-03,2025-08-03,2025-08-04,False,,Initial acquisition lot LOT_0490
+ORD_0561,ACC_0102_1,CLI_0102,AMDV,buy,market,100.0,,134.95,filled,fifo,2025-05-15,2025-05-15,2025-05-16,False,,Initial acquisition lot LOT_0491
+ORD_0562,ACC_0102_1,CLI_0102,HLTH,buy,market,25.0,,161.28,filled,fifo,2025-09-26,2025-09-26,2025-09-29,False,,Initial acquisition lot LOT_0492
+ORD_0563,ACC_0102_1,CLI_0102,ENGY,buy,limit,50.0,90.4,,cancelled,fifo,2026-08-11,,,False,,Expired day limit order
+ORD_0564,ACC_0103_1,CLI_0103,AMVX,buy,market,25.0,,77.71,filled,fifo,2025-03-04,2025-03-04,2025-03-05,False,,Initial acquisition lot LOT_0494
+ORD_0565,ACC_0103_1,CLI_0103,QBIT,buy,market,25.0,,24.14,filled,fifo,2025-02-08,2025-02-08,2025-02-10,False,,Initial acquisition lot LOT_0495
+ORD_0566,ACC_0103_1,CLI_0103,AMQQ,buy,market,100.0,,570.57,filled,fifo,2026-06-02,2026-06-02,2026-06-03,False,,Initial acquisition lot LOT_0496
+ORD_0567,ACC_0103_1,CLI_0103,AMSP,buy,market,25.0,,463.65,filled,fifo,2025-05-31,2025-05-31,2025-06-02,False,,Initial acquisition lot LOT_0497
+ORD_0568,ACC_0103_1,CLI_0103,RETL,buy,market,40.0,,62.94,filled,fifo,2026-08-28,2026-08-28,2026-08-31,False,,Initial acquisition lot LOT_0498
+ORD_0569,ACC_0103_1,CLI_0103,AMQQ,sell,market,50.0,,535.55,filled,fifo,2026-03-23,2026-03-23,2026-03-24,False,1161.22,Historical portfolio rebalance
+ORD_0570,ACC_0104_1,CLI_0104,ENGY,buy,market,40.0,,102.69,filled,fifo,2025-10-13,2025-10-13,2025-10-14,False,,Initial acquisition lot LOT_0500
+ORD_0571,ACC_0104_1,CLI_0104,FINX,buy,market,40.0,,87.95,filled,fifo,2026-05-28,2026-05-28,2026-05-29,False,,Initial acquisition lot LOT_0501
+ORD_0572,ACC_0104_1,CLI_0104,AERO,buy,market,50.0,,228.74,filled,fifo,2025-07-21,2025-07-21,2025-07-22,False,,Initial acquisition lot LOT_0502
+ORD_0573,ACC_0104_1,CLI_0104,SOLR,buy,limit,30.0,68.85,,cancelled,fifo,2025-12-19,,,False,,Expired day limit order
+ORD_0574,ACC_0104_1,CLI_0104,AMQQ,buy,limit,50.0,449.9,,cancelled,fifo,2026-03-04,,,False,,Expired day limit order
+ORD_0575,ACC_0105_1,CLI_0105,HLTH,buy,market,40.0,,191.85,filled,fifo,2026-08-26,2026-08-26,2026-08-27,False,,Initial acquisition lot LOT_0504
+ORD_0576,ACC_0105_1,CLI_0105,MRBD,buy,market,40.0,,90.74,filled,fifo,2025-11-30,2025-11-30,2025-12-01,False,,Initial acquisition lot LOT_0505
+ORD_0577,ACC_0105_1,CLI_0105,AMBD,buy,market,75.0,,106.9,filled,fifo,2026-08-23,2026-08-23,2026-08-24,False,,Initial acquisition lot LOT_0506
+ORD_0578,ACC_0105_1,CLI_0105,SGOV,buy,market,40.0,,107.1,filled,fifo,2025-12-21,2025-12-21,2025-12-22,False,,Initial acquisition lot LOT_0507
+ORD_0579,ACC_0105_1,CLI_0105,MRQQ,buy,limit,50.0,437.23,,cancelled,fifo,2026-01-05,,,False,,Expired day limit order
+ORD_0580,ACC_0105_1,CLI_0105,QBIT,buy,limit,30.0,29.22,,cancelled,fifo,2026-06-16,,,False,,Expired day limit order
+ORD_0581,ACC_0106_1,CLI_0106,AMSP,buy,market,15.0,,551.2,filled,fifo,2025-03-17,2025-03-17,2025-03-18,False,,Initial acquisition lot LOT_0509
+ORD_0582,ACC_0106_1,CLI_0106,AMTI,buy,market,75.0,,306.27,filled,fifo,2026-02-23,2026-02-23,2026-02-24,False,,Initial acquisition lot LOT_0510
+ORD_0583,ACC_0106_1,CLI_0106,STRM,buy,market,150.0,,100.61,filled,fifo,2025-02-17,2025-02-17,2025-02-18,False,,Initial acquisition lot LOT_0511
+ORD_0584,ACC_0106_1,CLI_0106,HLTH,buy,market,15.0,,136.92,filled,fifo,2025-01-27,2025-01-27,2025-01-28,False,,Initial acquisition lot LOT_0512
+ORD_0585,ACC_0106_1,CLI_0106,CLDX,buy,market,150.0,,244.87,filled,fifo,2025-03-24,2025-03-24,2025-03-25,False,,Initial acquisition lot LOT_0513
+ORD_0586,ACC_0106_1,CLI_0106,AMTI,buy,limit,10.0,272.26,,cancelled,fifo,2026-09-27,,,False,,Expired day limit order
+ORD_0587,ACC_0106_1,CLI_0106,SOLR,sell,market,30.0,,70.57,filled,fifo,2026-02-17,2026-02-17,2026-02-18,False,501.35,Historical portfolio rebalance
+ORD_0588,ACC_0107_1,CLI_0107,QBIT,buy,market,150.0,,31.2,filled,fifo,2026-09-09,2026-09-09,2026-09-10,False,,Initial acquisition lot LOT_0515
+ORD_0589,ACC_0107_1,CLI_0107,HLTH,buy,market,50.0,,188.1,filled,fifo,2026-09-22,2026-09-22,2026-09-23,False,,Initial acquisition lot LOT_0516
+ORD_0590,ACC_0107_1,CLI_0107,AMQQ,buy,market,40.0,,383.13,filled,fifo,2026-01-30,2026-01-30,2026-02-02,False,,Initial acquisition lot LOT_0517
+ORD_0591,ACC_0107_1,CLI_0107,SOLR,sell,market,10.0,,75.17,filled,fifo,2026-08-06,2026-08-06,2026-08-07,False,343.92,Historical portfolio rebalance
+ORD_0592,ACC_0108_1,CLI_0108,SGOV,buy,market,150.0,,117.79,filled,fifo,2026-10-03,2026-10-03,2026-10-05,False,,Initial acquisition lot LOT_0518
+ORD_0593,ACC_0108_1,CLI_0108,AMTI,buy,market,100.0,,328.82,filled,fifo,2025-07-01,2025-07-01,2025-07-02,False,,Initial acquisition lot LOT_0519
+ORD_0594,ACC_0108_1,CLI_0108,BIOV,buy,market,150.0,,36.91,filled,fifo,2026-07-04,2026-07-04,2026-07-06,False,,Initial acquisition lot LOT_0520
+ORD_0595,ACC_0108_1,CLI_0108,MRSP,sell,market,20.0,,601.32,filled,fifo,2026-05-14,2026-05-14,2026-05-15,False,179.84,Historical portfolio rebalance
+ORD_0596,ACC_0108_1,CLI_0108,AMVX,buy,limit,30.0,58.79,,cancelled,fifo,2026-06-21,,,False,,Expired day limit order
+ORD_0597,ACC_0109_1,CLI_0109,BIOV,buy,market,50.0,,33.1,filled,fifo,2026-07-23,2026-07-23,2026-07-24,False,,Initial acquisition lot LOT_0522
+ORD_0598,ACC_0109_1,CLI_0109,MRSP,buy,market,75.0,,644.64,filled,fifo,2025-04-04,2025-04-04,2025-04-07,False,,Initial acquisition lot LOT_0523
+ORD_0599,ACC_0109_1,CLI_0109,AMSP,buy,market,150.0,,520.4,filled,fifo,2026-07-04,2026-07-04,2026-07-06,False,,Initial acquisition lot LOT_0524
+ORD_0600,ACC_0109_1,CLI_0109,AERO,buy,market,50.0,,176.67,filled,fifo,2025-08-22,2025-08-22,2025-08-25,False,,Initial acquisition lot LOT_0525
+ORD_0601,ACC_0109_1,CLI_0109,AMDV,buy,limit,20.0,121.34,,cancelled,fifo,2026-09-24,,,False,,Expired day limit order
+ORD_0602,ACC_0110_1,CLI_0110,MUNI,buy,market,50.0,,60.71,filled,fifo,2025-01-13,2025-01-13,2025-01-14,False,,Initial acquisition lot LOT_0527
+ORD_0603,ACC_0110_1,CLI_0110,AMDV,buy,market,100.0,,135.3,filled,fifo,2025-03-29,2025-03-29,2025-03-31,False,,Initial acquisition lot LOT_0528
+ORD_0604,ACC_0110_1,CLI_0110,AMTI,buy,market,150.0,,333.95,filled,fifo,2025-01-15,2025-01-15,2025-01-16,False,,Initial acquisition lot LOT_0529
+ORD_0605,ACC_0110_1,CLI_0110,CLDX,sell,market,30.0,,220.86,filled,fifo,2026-10-10,2026-10-10,2026-10-12,False,100.24,Historical portfolio rebalance
+ORD_0606,ACC_0111_1,CLI_0111,QBIT,buy,market,75.0,,29.29,filled,fifo,2026-05-10,2026-05-10,2026-05-11,False,,Initial acquisition lot LOT_0531
+ORD_0607,ACC_0111_1,CLI_0111,HLTH,buy,market,25.0,,166.74,filled,fifo,2025-03-03,2025-03-03,2025-03-04,False,,Initial acquisition lot LOT_0532
+ORD_0608,ACC_0111_1,CLI_0111,APXM,buy,market,40.0,,182.74,filled,fifo,2025-10-15,2025-10-15,2025-10-16,False,,Initial acquisition lot LOT_0533
+ORD_0609,ACC_0111_1,CLI_0111,AMTI,buy,market,40.0,,322.64,filled,fifo,2025-03-30,2025-03-30,2025-03-31,False,,Initial acquisition lot LOT_0534
+ORD_0610,ACC_0111_1,CLI_0111,SOLR,buy,market,50.0,,57.64,filled,fifo,2025-08-07,2025-08-07,2025-08-08,False,,Initial acquisition lot LOT_0535
+ORD_0611,ACC_0111_1,CLI_0111,RETL,buy,limit,50.0,84.33,,cancelled,fifo,2026-02-18,,,False,,Expired day limit order
+ORD_0612,ACC_0111_1,CLI_0111,APXM,sell,market,10.0,,195.35,filled,fifo,2026-08-27,2026-08-27,2026-08-28,False,680.9,Historical portfolio rebalance
+ORD_0613,ACC_0112_1,CLI_0112,ENGY,buy,market,40.0,,88.58,filled,fifo,2026-09-02,2026-09-02,2026-09-03,False,,Initial acquisition lot LOT_0537
+ORD_0614,ACC_0112_1,CLI_0112,CLDX,buy,market,50.0,,240.67,filled,fifo,2025-03-26,2025-03-26,2025-03-27,False,,Initial acquisition lot LOT_0538
+ORD_0615,ACC_0112_1,CLI_0112,MUNI,buy,market,15.0,,56.1,filled,fifo,2025-12-28,2025-12-28,2025-12-29,False,,Initial acquisition lot LOT_0539
+ORD_0616,ACC_0112_1,CLI_0112,MRQQ,buy,market,100.0,,571.03,filled,fifo,2025-09-16,2025-09-16,2025-09-17,False,,Initial acquisition lot LOT_0540
+ORD_0617,ACC_0112_1,CLI_0112,QBIT,buy,limit,10.0,31.41,,cancelled,fifo,2026-04-04,,,False,,Expired day limit order
+ORD_0618,ACC_0112_1,CLI_0112,AMVX,sell,market,10.0,,72.19,filled,fifo,2026-01-21,2026-01-21,2026-01-22,False,1127.27,Historical portfolio rebalance
+ORD_0619,ACC_0113_1,CLI_0113,AERO,buy,market,25.0,,172.91,filled,fifo,2025-03-04,2025-03-04,2025-03-05,False,,Initial acquisition lot LOT_0542
+ORD_0620,ACC_0113_1,CLI_0113,STRM,buy,market,25.0,,154.31,filled,fifo,2025-05-31,2025-05-31,2025-06-02,False,,Initial acquisition lot LOT_0543
+ORD_0621,ACC_0113_1,CLI_0113,AMSP,buy,market,15.0,,423.12,filled,fifo,2026-04-10,2026-04-10,2026-04-13,False,,Initial acquisition lot LOT_0544
+ORD_0622,ACC_0113_1,CLI_0113,MRQQ,buy,market,75.0,,487.69,filled,fifo,2025-08-20,2025-08-20,2025-08-21,False,,Initial acquisition lot LOT_0545
+ORD_0623,ACC_0113_1,CLI_0113,AMTI,buy,market,75.0,,304.62,filled,fifo,2025-06-10,2025-06-10,2025-06-11,False,,Initial acquisition lot LOT_0546
+ORD_0624,ACC_0113_1,CLI_0113,MUNI,sell,market,50.0,,52.13,filled,fifo,2026-10-17,2026-10-17,2026-10-19,False,-61.08,Historical portfolio rebalance
+ORD_0625,ACC_0113_1,CLI_0113,SGOV,sell,market,10.0,,112.38,filled,fifo,2026-03-16,2026-03-16,2026-03-17,False,952.94,Historical portfolio rebalance
+ORD_0626,ACC_0114_1,CLI_0114,MRQQ,buy,market,50.0,,483.55,filled,fifo,2025-07-20,2025-07-20,2025-07-21,False,,Initial acquisition lot LOT_0548
+ORD_0627,ACC_0114_1,CLI_0114,MRSP,buy,market,50.0,,652.22,filled,fifo,2026-03-19,2026-03-19,2026-03-20,False,,Initial acquisition lot LOT_0549
+ORD_0628,ACC_0114_1,CLI_0114,AMVX,buy,market,75.0,,61.1,filled,fifo,2026-03-09,2026-03-09,2026-03-10,False,,Initial acquisition lot LOT_0550
+ORD_0629,ACC_0114_1,CLI_0114,SGOV,buy,market,15.0,,118.18,filled,fifo,2026-10-13,2026-10-13,2026-10-14,False,,Initial acquisition lot LOT_0551
+ORD_0630,ACC_0114_1,CLI_0114,AMBD,buy,market,50.0,,111.38,filled,fifo,2026-08-18,2026-08-18,2026-08-19,False,,Initial acquisition lot LOT_0552
+ORD_0631,ACC_0114_1,CLI_0114,APXM,buy,limit,20.0,168.78,,cancelled,fifo,2026-02-11,,,False,,Expired day limit order
+ORD_0632,ACC_0115_1,CLI_0115,MRSP,buy,market,15.0,,417.55,filled,fifo,2025-09-02,2025-09-02,2025-09-03,False,,Initial acquisition lot LOT_0554
+ORD_0633,ACC_0115_1,CLI_0115,AMSP,buy,market,75.0,,540.6,filled,fifo,2025-03-05,2025-03-05,2025-03-06,False,,Initial acquisition lot LOT_0555
+ORD_0634,ACC_0115_1,CLI_0115,AERO,buy,market,50.0,,223.86,filled,fifo,2026-03-10,2026-03-10,2026-03-11,False,,Initial acquisition lot LOT_0556
+ORD_0635,ACC_0115_1,CLI_0115,AMBD,buy,market,75.0,,75.28,filled,fifo,2025-02-12,2025-02-12,2025-02-13,False,,Initial acquisition lot LOT_0557
+ORD_0636,ACC_0115_1,CLI_0115,APXM,buy,limit,20.0,191.96,,cancelled,fifo,2026-03-22,,,False,,Expired day limit order
+ORD_0637,ACC_0115_1,CLI_0115,AMTI,sell,market,50.0,,269.18,filled,fifo,2026-04-16,2026-04-16,2026-04-17,False,494.63,Historical portfolio rebalance
+ORD_0638,ACC_0116_1,CLI_0116,FINX,buy,market,75.0,,92.33,filled,fifo,2025-10-05,2025-10-05,2025-10-06,False,,Initial acquisition lot LOT_0559
+ORD_0639,ACC_0116_1,CLI_0116,SOLR,buy,market,50.0,,71.8,filled,fifo,2025-09-22,2025-09-22,2025-09-23,False,,Initial acquisition lot LOT_0560
+ORD_0640,ACC_0116_1,CLI_0116,HLTH,buy,market,25.0,,131.86,filled,fifo,2025-03-07,2025-03-07,2025-03-10,False,,Initial acquisition lot LOT_0561
+ORD_0641,ACC_0116_1,CLI_0116,AMBD,buy,market,25.0,,91.61,filled,fifo,2026-08-16,2026-08-16,2026-08-17,False,,Initial acquisition lot LOT_0562
+ORD_0642,ACC_0116_1,CLI_0116,AMTI,sell,market,10.0,,261.59,filled,fifo,2026-10-08,2026-10-08,2026-10-09,False,647.32,Historical portfolio rebalance
+ORD_0643,ACC_0117_1,CLI_0117,FINX,buy,market,25.0,,101.24,filled,fifo,2026-01-31,2026-01-31,2026-02-02,False,,Initial acquisition lot LOT_0563
+ORD_0644,ACC_0117_1,CLI_0117,SGOV,buy,market,15.0,,105.98,filled,fifo,2025-11-17,2025-11-17,2025-11-18,False,,Initial acquisition lot LOT_0564
+ORD_0645,ACC_0117_1,CLI_0117,SOLR,buy,market,15.0,,71.06,filled,fifo,2025-04-23,2025-04-23,2025-04-24,False,,Initial acquisition lot LOT_0565
+ORD_0646,ACC_0117_1,CLI_0117,MRSP,buy,limit,50.0,569.5,,cancelled,fifo,2026-02-25,,,False,,Expired day limit order
+ORD_0647,ACC_0118_1,CLI_0118,MRQQ,buy,market,150.0,,592.7,filled,fifo,2026-03-11,2026-03-11,2026-03-12,False,,Initial acquisition lot LOT_0567
+ORD_0648,ACC_0118_1,CLI_0118,HLTH,buy,market,75.0,,166.37,filled,fifo,2025-09-01,2025-09-01,2025-09-02,False,,Initial acquisition lot LOT_0568
+ORD_0649,ACC_0118_1,CLI_0118,MRBD,buy,market,15.0,,105.79,filled,fifo,2025-07-19,2025-07-19,2025-07-21,False,,Initial acquisition lot LOT_0569
+ORD_0650,ACC_0118_1,CLI_0118,SGOV,buy,market,40.0,,115.91,filled,fifo,2025-04-02,2025-04-02,2025-04-03,False,,Initial acquisition lot LOT_0570
+ORD_0651,ACC_0118_1,CLI_0118,SOLR,sell,market,10.0,,61.88,filled,fifo,2026-01-02,2026-01-02,2026-01-05,False,462.82,Historical portfolio rebalance
+ORD_0652,ACC_0119_1,CLI_0119,STRM,buy,market,100.0,,151.67,filled,fifo,2025-10-10,2025-10-10,2025-10-13,False,,Initial acquisition lot LOT_0571
+ORD_0653,ACC_0119_1,CLI_0119,AMVX,buy,market,50.0,,65.09,filled,fifo,2026-03-01,2026-03-01,2026-03-02,False,,Initial acquisition lot LOT_0572
+ORD_0654,ACC_0119_1,CLI_0119,FINX,buy,market,150.0,,92.8,filled,fifo,2025-07-15,2025-07-15,2025-07-16,False,,Initial acquisition lot LOT_0573
+ORD_0655,ACC_0119_1,CLI_0119,MRBD,buy,market,15.0,,118.44,filled,fifo,2025-06-06,2025-06-06,2025-06-09,False,,Initial acquisition lot LOT_0574
+ORD_0656,ACC_0119_1,CLI_0119,AMBD,sell,market,20.0,,86.98,filled,fifo,2026-09-03,2026-09-03,2026-09-04,False,116.78,Historical portfolio rebalance
+ORD_0657,ACC_0120_1,CLI_0120,RETL,buy,market,25.0,,90.21,filled,fifo,2025-01-22,2025-01-22,2025-01-23,False,,Initial acquisition lot LOT_0575
+ORD_0658,ACC_0120_1,CLI_0120,MRSP,buy,market,40.0,,652.2,filled,fifo,2026-09-09,2026-09-09,2026-09-10,False,,Initial acquisition lot LOT_0576
+ORD_0659,ACC_0120_1,CLI_0120,QBIT,buy,market,100.0,,30.8,filled,fifo,2025-05-07,2025-05-07,2025-05-08,False,,Initial acquisition lot LOT_0577
+ORD_0660,ACC_0120_1,CLI_0120,APXM,buy,market,25.0,,201.52,filled,fifo,2026-02-06,2026-02-06,2026-02-09,False,,Initial acquisition lot LOT_0578
+ORD_0661,ACC_0120_1,CLI_0120,SOLR,buy,market,75.0,,68.45,filled,fifo,2024-12-25,2024-12-25,2024-12-26,False,,Initial acquisition lot LOT_0579
+ORD_0662,ACC_0120_1,CLI_0120,NVTX,sell,market,50.0,,119.48,filled,fifo,2026-07-27,2026-07-27,2026-07-28,False,964.24,Historical portfolio rebalance
+ORD_0663,ACC_0121_1,CLI_0121,SGOV,buy,market,50.0,,106.45,filled,fifo,2025-08-26,2025-08-26,2025-08-27,False,,Initial acquisition lot LOT_0581
+ORD_0664,ACC_0121_1,CLI_0121,AMDV,buy,market,100.0,,104.14,filled,fifo,2026-01-06,2026-01-06,2026-01-07,False,,Initial acquisition lot LOT_0582
+ORD_0665,ACC_0121_1,CLI_0121,AERO,buy,market,50.0,,249.45,filled,fifo,2025-08-29,2025-08-29,2025-09-01,False,,Initial acquisition lot LOT_0583
+ORD_0666,ACC_0121_1,CLI_0121,AMQQ,buy,market,15.0,,568.99,filled,fifo,2025-02-20,2025-02-20,2025-02-21,False,,Initial acquisition lot LOT_0584
+ORD_0667,ACC_0121_1,CLI_0121,MRQQ,buy,limit,30.0,524.47,,cancelled,fifo,2026-01-15,,,False,,Expired day limit order
+ORD_0668,ACC_0122_1,CLI_0122,CLDX,buy,market,25.0,,185.56,filled,fifo,2025-06-15,2025-06-15,2025-06-16,False,,Initial acquisition lot LOT_0586
+ORD_0669,ACC_0122_1,CLI_0122,HLTH,buy,market,100.0,,140.93,filled,fifo,2026-06-30,2026-06-30,2026-07-01,False,,Initial acquisition lot LOT_0587
+ORD_0670,ACC_0122_1,CLI_0122,MRSP,buy,market,100.0,,618.38,filled,fifo,2026-08-17,2026-08-17,2026-08-18,False,,Initial acquisition lot LOT_0588
+ORD_0671,ACC_0122_1,CLI_0122,STRM,buy,market,15.0,,101.59,filled,fifo,2026-01-30,2026-01-30,2026-02-02,False,,Initial acquisition lot LOT_0589
+ORD_0672,ACC_0122_1,CLI_0122,FINX,sell,market,30.0,,93.59,filled,fifo,2025-12-23,2025-12-23,2025-12-24,False,943.46,Historical portfolio rebalance
+ORD_0673,ACC_0122_1,CLI_0122,AMQQ,buy,limit,50.0,458.67,,cancelled,fifo,2026-01-29,,,False,,Expired day limit order
+ORD_0674,ACC_0123_1,CLI_0123,BIOV,buy,market,100.0,,41.14,filled,fifo,2025-04-20,2025-04-20,2025-04-21,False,,Initial acquisition lot LOT_0591
+ORD_0675,ACC_0123_1,CLI_0123,AMTI,buy,market,75.0,,325.35,filled,fifo,2026-01-28,2026-01-28,2026-01-29,False,,Initial acquisition lot LOT_0592
+ORD_0676,ACC_0123_1,CLI_0123,RETL,buy,market,40.0,,86.09,filled,fifo,2025-09-13,2025-09-13,2025-09-15,False,,Initial acquisition lot LOT_0593
+ORD_0677,ACC_0123_1,CLI_0123,SOLR,buy,market,40.0,,63.03,filled,fifo,2026-02-13,2026-02-13,2026-02-16,False,,Initial acquisition lot LOT_0594
+ORD_0678,ACC_0123_1,CLI_0123,MUNI,sell,market,30.0,,46.3,filled,fifo,2026-07-23,2026-07-23,2026-07-24,False,-296.61,Historical portfolio rebalance
+ORD_0679,ACC_0124_1,CLI_0124,CLDX,buy,market,75.0,,184.04,filled,fifo,2025-07-03,2025-07-03,2025-07-04,False,,Initial acquisition lot LOT_0596
+ORD_0680,ACC_0124_1,CLI_0124,AMDV,buy,market,25.0,,100.88,filled,fifo,2025-12-03,2025-12-03,2025-12-04,False,,Initial acquisition lot LOT_0597
+ORD_0681,ACC_0124_1,CLI_0124,BIOV,buy,market,40.0,,32.98,filled,fifo,2025-07-24,2025-07-24,2025-07-25,False,,Initial acquisition lot LOT_0598
+ORD_0682,ACC_0124_1,CLI_0124,MUNI,buy,limit,50.0,54.47,,cancelled,fifo,2026-02-26,,,False,,Expired day limit order
+ORD_0683,ACC_0124_1,CLI_0124,AMVX,sell,market,30.0,,63.3,filled,fifo,2025-12-27,2025-12-27,2025-12-29,False,11.7,Historical portfolio rebalance
+ORD_0684,ACC_0125_1,CLI_0125,SOLR,buy,market,50.0,,76.78,filled,fifo,2026-09-07,2026-09-07,2026-09-08,False,,Initial acquisition lot LOT_0600
+ORD_0685,ACC_0125_1,CLI_0125,CLDX,buy,market,150.0,,273.47,filled,fifo,2025-05-27,2025-05-27,2025-05-28,False,,Initial acquisition lot LOT_0601
+ORD_0686,ACC_0125_1,CLI_0125,SGOV,buy,market,75.0,,108.81,filled,fifo,2025-02-27,2025-02-27,2025-02-28,False,,Initial acquisition lot LOT_0602
+ORD_0687,ACC_0125_1,CLI_0125,AMQQ,sell,market,20.0,,525.21,filled,fifo,2026-10-05,2026-10-05,2026-10-06,False,129.64,Historical portfolio rebalance
+ORD_0688,ACC_0125_1,CLI_0125,STRM,buy,limit,30.0,119.94,,cancelled,fifo,2026-04-07,,,False,,Expired day limit order
+ORD_0689,ACC_0126_1,CLI_0126,AMDV,buy,market,25.0,,117.55,filled,fifo,2026-02-09,2026-02-09,2026-02-10,False,,Initial acquisition lot LOT_0604
+ORD_0690,ACC_0126_1,CLI_0126,FINX,buy,market,75.0,,80.15,filled,fifo,2025-01-21,2025-01-21,2025-01-22,False,,Initial acquisition lot LOT_0605
+ORD_0691,ACC_0126_1,CLI_0126,AMVX,buy,market,50.0,,54.51,filled,fifo,2026-10-10,2026-10-10,2026-10-12,False,,Initial acquisition lot LOT_0606
+ORD_0692,ACC_0126_1,CLI_0126,AMSP,sell,market,20.0,,492.41,filled,fifo,2026-08-04,2026-08-04,2026-08-05,False,-198.42,Historical portfolio rebalance
+ORD_0693,ACC_0127_1,CLI_0127,MUNI,buy,market,15.0,,46.55,filled,fifo,2026-01-23,2026-01-23,2026-01-26,False,,Initial acquisition lot LOT_0608
+ORD_0694,ACC_0127_1,CLI_0127,APXM,buy,market,40.0,,176.71,filled,fifo,2026-05-07,2026-05-07,2026-05-08,False,,Initial acquisition lot LOT_0609
+ORD_0695,ACC_0127_1,CLI_0127,AERO,buy,market,15.0,,207.03,filled,fifo,2026-01-28,2026-01-28,2026-01-29,False,,Initial acquisition lot LOT_0610
+ORD_0696,ACC_0127_1,CLI_0127,AMQQ,sell,market,30.0,,520.39,filled,fifo,2026-09-02,2026-09-02,2026-09-03,False,1190.98,Historical portfolio rebalance
+ORD_0697,ACC_0127_1,CLI_0127,APXM,sell,market,20.0,,205.25,filled,fifo,2026-10-19,2026-10-19,2026-10-20,False,625.93,Historical portfolio rebalance
+ORD_0698,ACC_0128_1,CLI_0128,MUNI,buy,market,40.0,,55.87,filled,fifo,2026-04-07,2026-04-07,2026-04-08,False,,Initial acquisition lot LOT_0612
+ORD_0699,ACC_0128_1,CLI_0128,ENGY,buy,market,25.0,,81.05,filled,fifo,2025-08-09,2025-08-09,2025-08-11,False,,Initial acquisition lot LOT_0613
+ORD_0700,ACC_0128_1,CLI_0128,FINX,buy,market,40.0,,99.78,filled,fifo,2026-05-08,2026-05-08,2026-05-11,False,,Initial acquisition lot LOT_0614
+ORD_0701,ACC_0128_1,CLI_0128,AMDV,buy,limit,20.0,109.4,,cancelled,fifo,2025-12-30,,,False,,Expired day limit order
+ORD_0702,ACC_0129_1,CLI_0129,APXM,buy,market,40.0,,200.23,filled,fifo,2025-11-28,2025-11-28,2025-12-01,False,,Initial acquisition lot LOT_0616
+ORD_0703,ACC_0129_1,CLI_0129,AMSP,buy,market,15.0,,457.03,filled,fifo,2025-07-27,2025-07-27,2025-07-28,False,,Initial acquisition lot LOT_0617
+ORD_0704,ACC_0129_1,CLI_0129,AMDV,buy,market,25.0,,137.37,filled,fifo,2025-08-10,2025-08-10,2025-08-11,False,,Initial acquisition lot LOT_0618
+ORD_0705,ACC_0129_1,CLI_0129,QBIT,buy,market,150.0,,36.03,filled,fifo,2026-09-18,2026-09-18,2026-09-21,False,,Initial acquisition lot LOT_0619
+ORD_0706,ACC_0129_1,CLI_0129,MRBD,sell,market,20.0,,90.05,filled,fifo,2026-06-12,2026-06-12,2026-06-15,False,792.99,Historical portfolio rebalance
+ORD_0707,ACC_0129_1,CLI_0129,STRM,sell,market,30.0,,137.95,filled,fifo,2026-03-03,2026-03-03,2026-03-04,False,965.94,Historical portfolio rebalance
+ORD_0708,ACC_0130_1,CLI_0130,SOLR,buy,market,40.0,,76.47,filled,fifo,2026-06-29,2026-06-29,2026-06-30,False,,Initial acquisition lot LOT_0621
+ORD_0709,ACC_0130_1,CLI_0130,AMVX,buy,market,150.0,,79.66,filled,fifo,2025-04-18,2025-04-18,2025-04-21,False,,Initial acquisition lot LOT_0622
+ORD_0710,ACC_0130_1,CLI_0130,MRQQ,buy,market,15.0,,400.1,filled,fifo,2026-02-19,2026-02-19,2026-02-20,False,,Initial acquisition lot LOT_0623
+ORD_0711,ACC_0130_1,CLI_0130,AMDV,buy,market,150.0,,115.28,filled,fifo,2026-03-21,2026-03-21,2026-03-23,False,,Initial acquisition lot LOT_0624
+ORD_0712,ACC_0130_1,CLI_0130,APXM,buy,market,15.0,,227.23,filled,fifo,2025-03-23,2025-03-23,2025-03-24,False,,Initial acquisition lot LOT_0625
+ORD_0713,ACC_0130_1,CLI_0130,QBIT,buy,limit,20.0,28.32,,cancelled,fifo,2026-05-12,,,False,,Expired day limit order
+ORD_0714,ACC_0130_1,CLI_0130,MRSP,sell,market,50.0,,497.65,filled,fifo,2025-12-30,2025-12-30,2025-12-31,False,250.04,Historical portfolio rebalance
+ORD_0715,ACC_0131_1,CLI_0131,AMDV,buy,market,150.0,,129.66,filled,fifo,2026-06-19,2026-06-19,2026-06-22,False,,Initial acquisition lot LOT_0627
+ORD_0716,ACC_0131_1,CLI_0131,RETL,buy,market,75.0,,69.56,filled,fifo,2025-05-12,2025-05-12,2025-05-13,False,,Initial acquisition lot LOT_0628
+ORD_0717,ACC_0131_1,CLI_0131,AMQQ,buy,market,150.0,,594.75,filled,fifo,2025-08-07,2025-08-07,2025-08-08,False,,Initial acquisition lot LOT_0629
+ORD_0718,ACC_0131_1,CLI_0131,AMSP,buy,market,100.0,,624.99,filled,fifo,2025-03-25,2025-03-25,2025-03-26,False,,Initial acquisition lot LOT_0630
+ORD_0719,ACC_0131_1,CLI_0131,QBIT,buy,market,75.0,,29.79,filled,fifo,2024-12-23,2024-12-23,2024-12-24,False,,Initial acquisition lot LOT_0631
+ORD_0720,ACC_0131_1,CLI_0131,RETL,buy,limit,50.0,76.63,,cancelled,fifo,2026-06-06,,,False,,Expired day limit order
+ORD_0721,ACC_0132_1,CLI_0132,AMTI,buy,market,150.0,,252.54,filled,fifo,2026-09-03,2026-09-03,2026-09-04,False,,Initial acquisition lot LOT_0633
+ORD_0722,ACC_0132_1,CLI_0132,AMBD,buy,market,100.0,,116.95,filled,fifo,2025-02-19,2025-02-19,2025-02-20,False,,Initial acquisition lot LOT_0634
+ORD_0723,ACC_0132_1,CLI_0132,STRM,buy,market,100.0,,99.75,filled,fifo,2026-10-09,2026-10-09,2026-10-12,False,,Initial acquisition lot LOT_0635
+ORD_0724,ACC_0132_1,CLI_0132,AMDV,buy,market,100.0,,104.13,filled,fifo,2025-11-25,2025-11-25,2025-11-26,False,,Initial acquisition lot LOT_0636
+ORD_0725,ACC_0132_1,CLI_0132,HLTH,sell,market,10.0,,156.12,filled,fifo,2026-07-07,2026-07-07,2026-07-08,False,-246.12,Historical portfolio rebalance
+ORD_0726,ACC_0132_1,CLI_0132,SOLR,buy,limit,10.0,75.95,,cancelled,fifo,2026-02-11,,,False,,Expired day limit order
+ORD_0727,ACC_0133_1,CLI_0133,QBIT,buy,market,40.0,,34.19,filled,fifo,2025-05-31,2025-05-31,2025-06-02,False,,Initial acquisition lot LOT_0638
+ORD_0728,ACC_0133_1,CLI_0133,AERO,buy,market,75.0,,237.37,filled,fifo,2026-06-20,2026-06-20,2026-06-22,False,,Initial acquisition lot LOT_0639
+ORD_0729,ACC_0133_1,CLI_0133,AMQQ,buy,market,25.0,,509.09,filled,fifo,2026-03-03,2026-03-03,2026-03-04,False,,Initial acquisition lot LOT_0640
+ORD_0730,ACC_0133_1,CLI_0133,ENGY,sell,market,50.0,,92.03,filled,fifo,2026-03-11,2026-03-11,2026-03-12,False,219.75,Historical portfolio rebalance
+ORD_0731,ACC_0133_1,CLI_0133,QBIT,sell,market,50.0,,26.54,filled,fifo,2026-02-16,2026-02-16,2026-02-17,False,985.35,Historical portfolio rebalance
+ORD_0732,ACC_0134_1,CLI_0134,AMSP,buy,market,100.0,,536.61,filled,fifo,2025-03-19,2025-03-19,2025-03-20,False,,Initial acquisition lot LOT_0642
+ORD_0733,ACC_0134_1,CLI_0134,AERO,buy,market,15.0,,248.91,filled,fifo,2025-10-26,2025-10-26,2025-10-27,False,,Initial acquisition lot LOT_0643
+ORD_0734,ACC_0134_1,CLI_0134,MRBD,buy,market,40.0,,105.55,filled,fifo,2025-01-07,2025-01-07,2025-01-08,False,,Initial acquisition lot LOT_0644
+ORD_0735,ACC_0134_1,CLI_0134,SGOV,buy,limit,20.0,89.67,,cancelled,fifo,2026-07-07,,,False,,Expired day limit order
+ORD_0736,ACC_0135_1,CLI_0135,ENGY,buy,market,40.0,,107.54,filled,fifo,2026-04-26,2026-04-26,2026-04-27,False,,Initial acquisition lot LOT_0646
+ORD_0737,ACC_0135_1,CLI_0135,MRBD,buy,market,100.0,,98.11,filled,fifo,2026-07-09,2026-07-09,2026-07-10,False,,Initial acquisition lot LOT_0647
+ORD_0738,ACC_0135_1,CLI_0135,SOLR,buy,market,15.0,,61.14,filled,fifo,2026-02-04,2026-02-04,2026-02-05,False,,Initial acquisition lot LOT_0648
+ORD_0739,ACC_0135_1,CLI_0135,AERO,buy,market,15.0,,212.79,filled,fifo,2025-08-25,2025-08-25,2025-08-26,False,,Initial acquisition lot LOT_0649
+ORD_0740,ACC_0135_1,CLI_0135,SGOV,buy,limit,50.0,104.94,,cancelled,fifo,2026-05-21,,,False,,Expired day limit order
+ORD_0741,ACC_0135_1,CLI_0135,ENGY,buy,limit,50.0,95.2,,cancelled,fifo,2026-06-25,,,False,,Expired day limit order
+ORD_0742,ACC_0136_1,CLI_0136,AMVX,buy,market,150.0,,52.01,filled,fifo,2026-01-10,2026-01-10,2026-01-12,False,,Initial acquisition lot LOT_0650
+ORD_0743,ACC_0136_1,CLI_0136,RETL,buy,market,40.0,,82.45,filled,fifo,2026-06-01,2026-06-01,2026-06-02,False,,Initial acquisition lot LOT_0651
+ORD_0744,ACC_0136_1,CLI_0136,CLDX,buy,market,40.0,,200.23,filled,fifo,2026-03-01,2026-03-01,2026-03-02,False,,Initial acquisition lot LOT_0652
+ORD_0745,ACC_0136_1,CLI_0136,MRSP,buy,market,15.0,,553.43,filled,fifo,2026-01-07,2026-01-07,2026-01-08,False,,Initial acquisition lot LOT_0653
+ORD_0746,ACC_0136_1,CLI_0136,STRM,sell,market,10.0,,129.64,filled,fifo,2026-08-02,2026-08-02,2026-08-03,False,1172.76,Historical portfolio rebalance
+ORD_0747,ACC_0137_1,CLI_0137,AERO,buy,market,40.0,,255.78,filled,fifo,2025-01-15,2025-01-15,2025-01-16,False,,Initial acquisition lot LOT_0655
+ORD_0748,ACC_0137_1,CLI_0137,AMQQ,buy,market,100.0,,477.28,filled,fifo,2026-06-19,2026-06-19,2026-06-22,False,,Initial acquisition lot LOT_0656
+ORD_0749,ACC_0137_1,CLI_0137,MRSP,buy,market,50.0,,576.53,filled,fifo,2026-02-13,2026-02-13,2026-02-16,False,,Initial acquisition lot LOT_0657
+ORD_0750,ACC_0137_1,CLI_0137,ENGY,buy,market,50.0,,76.91,filled,fifo,2025-09-08,2025-09-08,2025-09-09,False,,Initial acquisition lot LOT_0658
+ORD_0751,ACC_0137_1,CLI_0137,AMVX,sell,market,10.0,,67.76,filled,fifo,2026-05-13,2026-05-13,2026-05-14,False,1127.82,Historical portfolio rebalance
+ORD_0752,ACC_0137_1,CLI_0137,MRQQ,buy,limit,50.0,455.36,,cancelled,fifo,2026-10-12,,,False,,Expired day limit order
+ORD_0753,ACC_0138_1,CLI_0138,ENGY,buy,market,150.0,,103.39,filled,fifo,2025-11-25,2025-11-25,2025-11-26,False,,Initial acquisition lot LOT_0659
+ORD_0754,ACC_0138_1,CLI_0138,MRQQ,buy,market,40.0,,372.14,filled,fifo,2025-06-30,2025-06-30,2025-07-01,False,,Initial acquisition lot LOT_0660
+ORD_0755,ACC_0138_1,CLI_0138,QBIT,buy,market,15.0,,32.63,filled,fifo,2025-11-14,2025-11-14,2025-11-17,False,,Initial acquisition lot LOT_0661
+ORD_0756,ACC_0138_1,CLI_0138,FINX,buy,limit,20.0,84.42,,cancelled,fifo,2026-03-03,,,False,,Expired day limit order
+ORD_0757,ACC_0139_1,CLI_0139,RETL,buy,market,25.0,,91.54,filled,fifo,2025-05-26,2025-05-26,2025-05-27,False,,Initial acquisition lot LOT_0663
+ORD_0758,ACC_0139_1,CLI_0139,ENGY,buy,market,150.0,,104.07,filled,fifo,2026-09-27,2026-09-27,2026-09-28,False,,Initial acquisition lot LOT_0664
+ORD_0759,ACC_0139_1,CLI_0139,HLTH,buy,market,50.0,,155.22,filled,fifo,2025-09-06,2025-09-06,2025-09-08,False,,Initial acquisition lot LOT_0665
+ORD_0760,ACC_0139_1,CLI_0139,MRBD,sell,market,10.0,,96.52,filled,fifo,2026-03-25,2026-03-25,2026-03-26,False,1017.0,Historical portfolio rebalance
+ORD_0761,ACC_0139_1,CLI_0139,HLTH,buy,limit,50.0,167.63,,cancelled,fifo,2026-09-27,,,False,,Expired day limit order
+ORD_0762,ACC_0140_1,CLI_0140,STRM,buy,market,40.0,,107.0,filled,fifo,2025-08-02,2025-08-02,2025-08-04,False,,Initial acquisition lot LOT_0666
+ORD_0763,ACC_0140_1,CLI_0140,AMQQ,buy,market,15.0,,377.91,filled,fifo,2026-02-22,2026-02-22,2026-02-23,False,,Initial acquisition lot LOT_0667
+ORD_0764,ACC_0140_1,CLI_0140,MUNI,buy,market,100.0,,46.3,filled,fifo,2025-04-15,2025-04-15,2025-04-16,False,,Initial acquisition lot LOT_0668
+ORD_0765,ACC_0140_1,CLI_0140,FINX,buy,limit,50.0,98.53,,cancelled,fifo,2026-07-27,,,False,,Expired day limit order
+ORD_0766,ACC_0140_1,CLI_0140,NVTX,sell,market,30.0,,123.47,filled,fifo,2026-01-01,2026-01-01,2026-01-02,False,-356.8,Historical portfolio rebalance
+ORD_0767,ACC_0141_1,CLI_0141,CLDX,buy,market,150.0,,272.35,filled,fifo,2025-04-28,2025-04-28,2025-04-29,False,,Initial acquisition lot LOT_0669
+ORD_0768,ACC_0141_1,CLI_0141,AMQQ,buy,market,25.0,,395.78,filled,fifo,2026-06-26,2026-06-26,2026-06-29,False,,Initial acquisition lot LOT_0670
+ORD_0769,ACC_0141_1,CLI_0141,AMTI,buy,market,150.0,,277.62,filled,fifo,2026-01-17,2026-01-17,2026-01-19,False,,Initial acquisition lot LOT_0671
+ORD_0770,ACC_0141_1,CLI_0141,AMDV,buy,market,150.0,,101.23,filled,fifo,2025-07-05,2025-07-05,2025-07-07,False,,Initial acquisition lot LOT_0672
+ORD_0771,ACC_0141_1,CLI_0141,HLTH,buy,limit,30.0,170.91,,cancelled,fifo,2026-10-12,,,False,,Expired day limit order
+ORD_0772,ACC_0142_1,CLI_0142,SGOV,buy,market,100.0,,91.34,filled,fifo,2026-03-30,2026-03-30,2026-03-31,False,,Initial acquisition lot LOT_0674
+ORD_0773,ACC_0142_1,CLI_0142,AMSP,buy,market,40.0,,500.57,filled,fifo,2025-06-23,2025-06-23,2025-06-24,False,,Initial acquisition lot LOT_0675
+ORD_0774,ACC_0142_1,CLI_0142,APXM,buy,market,100.0,,188.84,filled,fifo,2026-09-11,2026-09-11,2026-09-14,False,,Initial acquisition lot LOT_0676
+ORD_0775,ACC_0142_1,CLI_0142,MRBD,buy,market,15.0,,115.65,filled,fifo,2025-11-13,2025-11-13,2025-11-14,False,,Initial acquisition lot LOT_0677
+ORD_0776,ACC_0142_1,CLI_0142,AMVX,sell,market,30.0,,72.09,filled,fifo,2026-07-13,2026-07-13,2026-07-14,False,552.02,Historical portfolio rebalance
+ORD_0777,ACC_0142_1,CLI_0142,SOLR,buy,limit,10.0,65.44,,cancelled,fifo,2026-01-08,,,False,,Expired day limit order
+ORD_0778,ACC_0143_1,CLI_0143,AMVX,buy,market,40.0,,63.81,filled,fifo,2026-04-15,2026-04-15,2026-04-16,False,,Initial acquisition lot LOT_0678
+ORD_0779,ACC_0143_1,CLI_0143,MRBD,buy,market,15.0,,94.82,filled,fifo,2025-10-25,2025-10-25,2025-10-27,False,,Initial acquisition lot LOT_0679
+ORD_0780,ACC_0143_1,CLI_0143,AMTI,buy,market,100.0,,247.97,filled,fifo,2026-05-25,2026-05-25,2026-05-26,False,,Initial acquisition lot LOT_0680
+ORD_0781,ACC_0143_1,CLI_0143,AMDV,buy,market,150.0,,101.27,filled,fifo,2026-03-03,2026-03-03,2026-03-04,False,,Initial acquisition lot LOT_0681
+ORD_0782,ACC_0143_1,CLI_0143,SGOV,buy,market,100.0,,83.48,filled,fifo,2025-02-07,2025-02-07,2025-02-10,False,,Initial acquisition lot LOT_0682
+ORD_0783,ACC_0143_1,CLI_0143,AERO,buy,limit,30.0,223.87,,cancelled,fifo,2026-05-11,,,False,,Expired day limit order
+ORD_0784,ACC_0143_1,CLI_0143,AMDV,buy,limit,50.0,102.38,,cancelled,fifo,2026-08-28,,,False,,Expired day limit order
+ORD_0785,ACC_0144_1,CLI_0144,STRM,buy,market,15.0,,155.13,filled,fifo,2026-07-18,2026-07-18,2026-07-20,False,,Initial acquisition lot LOT_0684
+ORD_0786,ACC_0144_1,CLI_0144,AMVX,buy,market,15.0,,58.68,filled,fifo,2026-06-01,2026-06-01,2026-06-02,False,,Initial acquisition lot LOT_0685
+ORD_0787,ACC_0144_1,CLI_0144,MUNI,buy,market,50.0,,47.8,filled,fifo,2026-05-17,2026-05-17,2026-05-18,False,,Initial acquisition lot LOT_0686
+ORD_0788,ACC_0144_1,CLI_0144,AMSP,buy,market,25.0,,470.64,filled,fifo,2025-08-02,2025-08-02,2025-08-04,False,,Initial acquisition lot LOT_0687
+ORD_0789,ACC_0144_1,CLI_0144,MRSP,sell,market,10.0,,504.11,filled,fifo,2026-07-11,2026-07-11,2026-07-13,False,188.87,Historical portfolio rebalance
+ORD_0790,ACC_0144_1,CLI_0144,MRBD,sell,market,20.0,,96.69,filled,fifo,2026-03-12,2026-03-12,2026-03-13,False,-424.66,Historical portfolio rebalance
+ORD_0791,ACC_0145_1,CLI_0145,APXM,buy,market,40.0,,196.76,filled,fifo,2026-06-03,2026-06-03,2026-06-04,False,,Initial acquisition lot LOT_0688
+ORD_0792,ACC_0145_1,CLI_0145,MRSP,buy,market,40.0,,441.53,filled,fifo,2025-10-08,2025-10-08,2025-10-09,False,,Initial acquisition lot LOT_0689
+ORD_0793,ACC_0145_1,CLI_0145,AMQQ,buy,market,15.0,,389.55,filled,fifo,2026-07-29,2026-07-29,2026-07-30,False,,Initial acquisition lot LOT_0690
+ORD_0794,ACC_0145_1,CLI_0145,AERO,buy,market,25.0,,216.45,filled,fifo,2025-06-06,2025-06-06,2025-06-09,False,,Initial acquisition lot LOT_0691
+ORD_0795,ACC_0145_1,CLI_0145,BIOV,buy,market,50.0,,41.94,filled,fifo,2026-09-02,2026-09-02,2026-09-03,False,,Initial acquisition lot LOT_0692
+ORD_0796,ACC_0145_1,CLI_0145,MUNI,buy,limit,50.0,46.51,,cancelled,fifo,2026-02-19,,,False,,Expired day limit order
+ORD_0797,ACC_0145_1,CLI_0145,AERO,sell,market,10.0,,233.55,filled,fifo,2026-03-24,2026-03-24,2026-03-25,False,99.17,Historical portfolio rebalance
+ORD_0798,ACC_0146_1,CLI_0146,APXM,buy,market,150.0,,169.74,filled,fifo,2025-02-25,2025-02-25,2025-02-26,False,,Initial acquisition lot LOT_0694
+ORD_0799,ACC_0146_1,CLI_0146,AERO,buy,market,15.0,,249.22,filled,fifo,2025-07-09,2025-07-09,2025-07-10,False,,Initial acquisition lot LOT_0695
+ORD_0800,ACC_0146_1,CLI_0146,BIOV,buy,market,15.0,,32.73,filled,fifo,2026-07-25,2026-07-25,2026-07-27,False,,Initial acquisition lot LOT_0696
+ORD_0801,ACC_0146_1,CLI_0146,STRM,buy,market,75.0,,137.38,filled,fifo,2026-03-03,2026-03-03,2026-03-04,False,,Initial acquisition lot LOT_0697
+ORD_0802,ACC_0146_1,CLI_0146,AMVX,buy,limit,20.0,69.94,,cancelled,fifo,2026-03-08,,,False,,Expired day limit order
+ORD_0803,ACC_0147_1,CLI_0147,AMBD,buy,market,25.0,,85.01,filled,fifo,2025-08-18,2025-08-18,2025-08-19,False,,Initial acquisition lot LOT_0698
+ORD_0804,ACC_0147_1,CLI_0147,QBIT,buy,market,100.0,,33.44,filled,fifo,2026-10-08,2026-10-08,2026-10-09,False,,Initial acquisition lot LOT_0699
+ORD_0805,ACC_0147_1,CLI_0147,CLDX,buy,market,150.0,,228.19,filled,fifo,2024-12-27,2024-12-27,2024-12-30,False,,Initial acquisition lot LOT_0700
+ORD_0806,ACC_0147_1,CLI_0147,NVTX,buy,market,25.0,,142.82,filled,fifo,2026-10-25,2026-10-25,2026-10-26,False,,Initial acquisition lot LOT_0701
+ORD_0807,ACC_0147_1,CLI_0147,SOLR,buy,market,150.0,,82.22,filled,fifo,2025-03-01,2025-03-01,2025-03-03,False,,Initial acquisition lot LOT_0702
+ORD_0808,ACC_0147_1,CLI_0147,SGOV,buy,limit,10.0,107.36,,cancelled,fifo,2026-01-19,,,False,,Expired day limit order
+ORD_0809,ACC_0147_1,CLI_0147,SGOV,sell,market,20.0,,92.8,filled,fifo,2026-02-22,2026-02-22,2026-02-23,False,-42.39,Historical portfolio rebalance
+ORD_0810,ACC_0148_1,CLI_0148,MRQQ,buy,market,75.0,,505.43,filled,fifo,2026-06-12,2026-06-12,2026-06-15,False,,Initial acquisition lot LOT_0704
+ORD_0811,ACC_0148_1,CLI_0148,MRSP,buy,market,50.0,,588.24,filled,fifo,2026-05-14,2026-05-14,2026-05-15,False,,Initial acquisition lot LOT_0705
+ORD_0812,ACC_0148_1,CLI_0148,CLDX,buy,market,50.0,,247.57,filled,fifo,2025-02-09,2025-02-09,2025-02-10,False,,Initial acquisition lot LOT_0706
+ORD_0813,ACC_0148_1,CLI_0148,SOLR,buy,market,15.0,,78.83,filled,fifo,2025-06-24,2025-06-24,2025-06-25,False,,Initial acquisition lot LOT_0707
+ORD_0814,ACC_0148_1,CLI_0148,QBIT,buy,market,15.0,,29.5,filled,fifo,2025-12-25,2025-12-25,2025-12-26,False,,Initial acquisition lot LOT_0708
+ORD_0815,ACC_0148_1,CLI_0148,APXM,sell,market,50.0,,163.18,filled,fifo,2026-06-11,2026-06-11,2026-06-12,False,1013.4,Historical portfolio rebalance
+ORD_0816,ACC_0149_1,CLI_0149,RETL,buy,market,150.0,,76.63,filled,fifo,2026-05-26,2026-05-26,2026-05-27,False,,Initial acquisition lot LOT_0709
+ORD_0817,ACC_0149_1,CLI_0149,STRM,buy,market,150.0,,148.82,filled,fifo,2025-11-19,2025-11-19,2025-11-20,False,,Initial acquisition lot LOT_0710
+ORD_0818,ACC_0149_1,CLI_0149,SGOV,buy,market,15.0,,108.11,filled,fifo,2026-08-11,2026-08-11,2026-08-12,False,,Initial acquisition lot LOT_0711
+ORD_0819,ACC_0149_1,CLI_0149,BIOV,buy,market,100.0,,46.97,filled,fifo,2025-10-10,2025-10-10,2025-10-13,False,,Initial acquisition lot LOT_0712
+ORD_0820,ACC_0149_1,CLI_0149,MRBD,buy,limit,20.0,102.35,,cancelled,fifo,2026-10-14,,,False,,Expired day limit order
+ORD_0821,ACC_0150_1,CLI_0150,SGOV,buy,market,150.0,,100.02,filled,fifo,2025-07-04,2025-07-04,2025-07-07,False,,Initial acquisition lot LOT_0714
+ORD_0822,ACC_0150_1,CLI_0150,HLTH,buy,market,50.0,,152.54,filled,fifo,2026-02-24,2026-02-24,2026-02-25,False,,Initial acquisition lot LOT_0715
+ORD_0823,ACC_0150_1,CLI_0150,FINX,buy,market,100.0,,102.49,filled,fifo,2026-08-06,2026-08-06,2026-08-07,False,,Initial acquisition lot LOT_0716
+ORD_0824,ACC_0150_1,CLI_0150,APXM,buy,market,75.0,,212.12,filled,fifo,2026-04-30,2026-04-30,2026-05-01,False,,Initial acquisition lot LOT_0717
+ORD_0825,ACC_0150_1,CLI_0150,AERO,buy,market,75.0,,182.69,filled,fifo,2025-04-24,2025-04-24,2025-04-25,False,,Initial acquisition lot LOT_0718
+ORD_0826,ACC_0150_1,CLI_0150,APXM,buy,limit,30.0,163.94,,cancelled,fifo,2026-01-02,,,False,,Expired day limit order
+ORD_0827,ACC_0150_1,CLI_0150,MRQQ,buy,limit,20.0,465.01,,cancelled,fifo,2025-12-24,,,False,,Expired day limit order
+ORD_0828,ACC_0151_1,CLI_0151,AMDV,buy,market,100.0,,120.61,filled,fifo,2026-01-13,2026-01-13,2026-01-14,False,,Initial acquisition lot LOT_0719
+ORD_0829,ACC_0151_1,CLI_0151,RETL,buy,market,50.0,,71.19,filled,fifo,2026-07-20,2026-07-20,2026-07-21,False,,Initial acquisition lot LOT_0720
+ORD_0830,ACC_0151_1,CLI_0151,AERO,buy,market,75.0,,187.03,filled,fifo,2026-07-14,2026-07-14,2026-07-15,False,,Initial acquisition lot LOT_0721
+ORD_0831,ACC_0151_1,CLI_0151,AMTI,buy,limit,30.0,314.01,,cancelled,fifo,2026-09-09,,,False,,Expired day limit order
+ORD_0832,ACC_0151_1,CLI_0151,CLDX,sell,market,10.0,,257.43,filled,fifo,2026-04-29,2026-04-29,2026-04-30,False,-20.67,Historical portfolio rebalance
+ORD_0833,ACC_0152_1,CLI_0152,SOLR,buy,market,100.0,,74.57,filled,fifo,2025-10-11,2025-10-11,2025-10-13,False,,Initial acquisition lot LOT_0722
+ORD_0834,ACC_0152_1,CLI_0152,AMSP,buy,market,40.0,,418.27,filled,fifo,2025-09-04,2025-09-04,2025-09-05,False,,Initial acquisition lot LOT_0723
+ORD_0835,ACC_0152_1,CLI_0152,HLTH,buy,market,100.0,,190.5,filled,fifo,2025-01-16,2025-01-16,2025-01-17,False,,Initial acquisition lot LOT_0724
+ORD_0836,ACC_0152_1,CLI_0152,AMTI,buy,market,50.0,,294.29,filled,fifo,2025-12-26,2025-12-26,2025-12-29,False,,Initial acquisition lot LOT_0725
+ORD_0837,ACC_0152_1,CLI_0152,MRBD,buy,market,75.0,,116.96,filled,fifo,2025-08-28,2025-08-28,2025-08-29,False,,Initial acquisition lot LOT_0726
+ORD_0838,ACC_0152_1,CLI_0152,MRSP,buy,limit,50.0,597.28,,cancelled,fifo,2026-01-05,,,False,,Expired day limit order
+ORD_0839,ACC_0153_1,CLI_0153,RETL,buy,market,75.0,,62.57,filled,fifo,2026-08-08,2026-08-08,2026-08-10,False,,Initial acquisition lot LOT_0728
+ORD_0840,ACC_0153_1,CLI_0153,AMVX,buy,market,25.0,,69.77,filled,fifo,2025-07-27,2025-07-27,2025-07-28,False,,Initial acquisition lot LOT_0729
+ORD_0841,ACC_0153_1,CLI_0153,AMTI,buy,market,25.0,,228.02,filled,fifo,2026-06-13,2026-06-13,2026-06-15,False,,Initial acquisition lot LOT_0730
+ORD_0842,ACC_0153_1,CLI_0153,MRQQ,sell,market,30.0,,460.58,filled,fifo,2026-02-15,2026-02-15,2026-02-16,False,808.15,Historical portfolio rebalance
+ORD_0843,ACC_0154_1,CLI_0154,AMQQ,buy,market,100.0,,559.43,filled,fifo,2026-10-07,2026-10-07,2026-10-08,False,,Initial acquisition lot LOT_0732
+ORD_0844,ACC_0154_1,CLI_0154,MRBD,buy,market,150.0,,86.32,filled,fifo,2025-07-22,2025-07-22,2025-07-23,False,,Initial acquisition lot LOT_0733
+ORD_0845,ACC_0154_1,CLI_0154,HLTH,buy,market,25.0,,169.62,filled,fifo,2025-06-23,2025-06-23,2025-06-24,False,,Initial acquisition lot LOT_0734
+ORD_0846,ACC_0154_1,CLI_0154,AMSP,sell,market,10.0,,511.24,filled,fifo,2026-10-13,2026-10-13,2026-10-14,False,154.32,Historical portfolio rebalance
+ORD_0847,ACC_0154_1,CLI_0154,STRM,sell,market,10.0,,124.2,filled,fifo,2026-04-08,2026-04-08,2026-04-09,False,-446.5,Historical portfolio rebalance
+ORD_0848,ACC_0155_1,CLI_0155,RETL,buy,market,100.0,,80.45,filled,fifo,2025-01-30,2025-01-30,2025-01-31,False,,Initial acquisition lot LOT_0736
+ORD_0849,ACC_0155_1,CLI_0155,AMVX,buy,market,15.0,,58.68,filled,fifo,2025-12-25,2025-12-25,2025-12-26,False,,Initial acquisition lot LOT_0737
+ORD_0850,ACC_0155_1,CLI_0155,AMQQ,buy,market,75.0,,475.82,filled,fifo,2025-05-23,2025-05-23,2025-05-26,False,,Initial acquisition lot LOT_0738
+ORD_0851,ACC_0155_1,CLI_0155,AMSP,buy,market,25.0,,496.05,filled,fifo,2026-08-11,2026-08-11,2026-08-12,False,,Initial acquisition lot LOT_0739
+ORD_0852,ACC_0155_1,CLI_0155,APXM,buy,market,150.0,,170.1,filled,fifo,2026-04-27,2026-04-27,2026-04-28,False,,Initial acquisition lot LOT_0740
+ORD_0853,ACC_0155_1,CLI_0155,AMSP,sell,market,20.0,,530.03,filled,fifo,2026-02-14,2026-02-14,2026-02-16,False,303.92,Historical portfolio rebalance
+ORD_0854,ACC_0155_1,CLI_0155,FINX,buy,limit,30.0,93.12,,cancelled,fifo,2026-09-08,,,False,,Expired day limit order
+ORD_0855,ACC_0156_1,CLI_0156,NVTX,buy,market,75.0,,106.91,filled,fifo,2025-10-29,2025-10-29,2025-10-30,False,,Initial acquisition lot LOT_0742
+ORD_0856,ACC_0156_1,CLI_0156,BIOV,buy,market,150.0,,38.57,filled,fifo,2026-01-18,2026-01-18,2026-01-19,False,,Initial acquisition lot LOT_0743
+ORD_0857,ACC_0156_1,CLI_0156,MRQQ,buy,market,100.0,,481.46,filled,fifo,2026-10-10,2026-10-10,2026-10-12,False,,Initial acquisition lot LOT_0744
+ORD_0858,ACC_0156_1,CLI_0156,FINX,buy,market,100.0,,99.39,filled,fifo,2025-06-29,2025-06-29,2025-06-30,False,,Initial acquisition lot LOT_0745
+ORD_0859,ACC_0156_1,CLI_0156,AMDV,buy,market,75.0,,111.12,filled,fifo,2026-10-26,2026-10-26,2026-10-27,False,,Initial acquisition lot LOT_0746
+ORD_0860,ACC_0156_1,CLI_0156,BIOV,buy,limit,20.0,47.77,,cancelled,fifo,2026-05-01,,,False,,Expired day limit order
+ORD_0861,ACC_0157_1,CLI_0157,MRBD,buy,market,100.0,,82.0,filled,fifo,2025-06-26,2025-06-26,2025-06-27,False,,Initial acquisition lot LOT_0747
+ORD_0862,ACC_0157_1,CLI_0157,CLDX,buy,market,150.0,,256.79,filled,fifo,2025-03-28,2025-03-28,2025-03-31,False,,Initial acquisition lot LOT_0748
+ORD_0863,ACC_0157_1,CLI_0157,AMVX,buy,market,75.0,,74.78,filled,fifo,2025-05-21,2025-05-21,2025-05-22,False,,Initial acquisition lot LOT_0749
+ORD_0864,ACC_0157_1,CLI_0157,AMTI,sell,market,30.0,,257.36,filled,fifo,2026-05-14,2026-05-14,2026-05-15,False,-343.54,Historical portfolio rebalance
+ORD_0865,ACC_0157_1,CLI_0157,AMTI,buy,limit,10.0,256.43,,cancelled,fifo,2026-10-19,,,False,,Expired day limit order
+ORD_0866,ACC_0158_1,CLI_0158,AERO,buy,market,25.0,,226.84,filled,fifo,2026-02-12,2026-02-12,2026-02-13,False,,Initial acquisition lot LOT_0751
+ORD_0867,ACC_0158_1,CLI_0158,ENGY,buy,market,75.0,,108.52,filled,fifo,2025-04-10,2025-04-10,2025-04-11,False,,Initial acquisition lot LOT_0752
+ORD_0868,ACC_0158_1,CLI_0158,SOLR,buy,market,150.0,,78.45,filled,fifo,2025-08-03,2025-08-03,2025-08-04,False,,Initial acquisition lot LOT_0753
+ORD_0869,ACC_0158_1,CLI_0158,AMVX,sell,market,20.0,,62.13,filled,fifo,2026-09-27,2026-09-27,2026-09-28,False,1041.73,Historical portfolio rebalance
+ORD_0870,ACC_0158_1,CLI_0158,APXM,sell,market,30.0,,183.3,filled,fifo,2026-07-19,2026-07-19,2026-07-20,False,409.09,Historical portfolio rebalance
+ORD_0871,ACC_0159_1,CLI_0159,QBIT,buy,market,40.0,,25.54,filled,fifo,2025-04-16,2025-04-16,2025-04-17,False,,Initial acquisition lot LOT_0755
+ORD_0872,ACC_0159_1,CLI_0159,RETL,buy,market,75.0,,77.27,filled,fifo,2026-09-30,2026-09-30,2026-10-01,False,,Initial acquisition lot LOT_0756
+ORD_0873,ACC_0159_1,CLI_0159,AMBD,buy,market,40.0,,97.68,filled,fifo,2025-06-07,2025-06-07,2025-06-09,False,,Initial acquisition lot LOT_0757
+ORD_0874,ACC_0159_1,CLI_0159,NVTX,buy,market,25.0,,123.47,filled,fifo,2025-11-14,2025-11-14,2025-11-17,False,,Initial acquisition lot LOT_0758
+ORD_0875,ACC_0159_1,CLI_0159,HLTH,buy,limit,20.0,153.45,,cancelled,fifo,2026-07-10,,,False,,Expired day limit order
+ORD_0876,ACC_0159_1,CLI_0159,AMBD,buy,limit,10.0,91.93,,cancelled,fifo,2026-01-17,,,False,,Expired day limit order
+ORD_0877,ACC_0160_1,CLI_0160,CLDX,buy,market,50.0,,282.85,filled,fifo,2025-02-26,2025-02-26,2025-02-27,False,,Initial acquisition lot LOT_0760
+ORD_0878,ACC_0160_1,CLI_0160,MUNI,buy,market,50.0,,50.8,filled,fifo,2025-03-05,2025-03-05,2025-03-06,False,,Initial acquisition lot LOT_0761
+ORD_0879,ACC_0160_1,CLI_0160,AERO,buy,market,75.0,,189.1,filled,fifo,2025-02-07,2025-02-07,2025-02-10,False,,Initial acquisition lot LOT_0762
+ORD_0880,ACC_0160_1,CLI_0160,AMDV,buy,limit,30.0,108.34,,cancelled,fifo,2026-04-27,,,False,,Expired day limit order
+ORD_0881,ACC_0160_1,CLI_0160,AMVX,sell,market,10.0,,71.66,filled,fifo,2026-04-26,2026-04-26,2026-04-27,False,150.11,Historical portfolio rebalance
+ORD_0882,ACC_0161_1,CLI_0161,MRBD,buy,market,75.0,,109.58,filled,fifo,2024-12-22,2024-12-22,2024-12-23,False,,Initial acquisition lot LOT_0763
+ORD_0883,ACC_0161_1,CLI_0161,AMQQ,buy,market,75.0,,588.87,filled,fifo,2025-03-10,2025-03-10,2025-03-11,False,,Initial acquisition lot LOT_0764
+ORD_0884,ACC_0161_1,CLI_0161,MRSP,buy,market,75.0,,468.88,filled,fifo,2025-11-23,2025-11-23,2025-11-24,False,,Initial acquisition lot LOT_0765
+ORD_0885,ACC_0161_1,CLI_0161,STRM,buy,limit,50.0,113.92,,cancelled,fifo,2026-01-05,,,False,,Expired day limit order
+ORD_0886,ACC_0162_1,CLI_0162,MRBD,buy,market,100.0,,106.83,filled,fifo,2025-02-24,2025-02-24,2025-02-25,False,,Initial acquisition lot LOT_0767
+ORD_0887,ACC_0162_1,CLI_0162,NVTX,buy,market,40.0,,138.67,filled,fifo,2026-03-16,2026-03-16,2026-03-17,False,,Initial acquisition lot LOT_0768
+ORD_0888,ACC_0162_1,CLI_0162,SOLR,buy,market,15.0,,57.67,filled,fifo,2026-07-11,2026-07-11,2026-07-13,False,,Initial acquisition lot LOT_0769
+ORD_0889,ACC_0162_1,CLI_0162,ENGY,buy,market,25.0,,94.72,filled,fifo,2025-09-29,2025-09-29,2025-09-30,False,,Initial acquisition lot LOT_0770
+ORD_0890,ACC_0162_1,CLI_0162,MRQQ,sell,market,50.0,,470.16,filled,fifo,2026-08-03,2026-08-03,2026-08-04,False,-157.87,Historical portfolio rebalance
+ORD_0891,ACC_0163_1,CLI_0163,MRBD,buy,market,100.0,,77.6,filled,fifo,2026-07-06,2026-07-06,2026-07-07,False,,Initial acquisition lot LOT_0771
+ORD_0892,ACC_0163_1,CLI_0163,QBIT,buy,market,100.0,,31.45,filled,fifo,2026-08-21,2026-08-21,2026-08-24,False,,Initial acquisition lot LOT_0772
+ORD_0893,ACC_0163_1,CLI_0163,CLDX,buy,market,50.0,,209.2,filled,fifo,2026-06-26,2026-06-26,2026-06-29,False,,Initial acquisition lot LOT_0773
+ORD_0894,ACC_0163_1,CLI_0163,AMDV,buy,market,25.0,,136.5,filled,fifo,2026-01-29,2026-01-29,2026-01-30,False,,Initial acquisition lot LOT_0774
+ORD_0895,ACC_0163_1,CLI_0163,AMQQ,buy,market,75.0,,499.54,filled,fifo,2025-01-15,2025-01-15,2025-01-16,False,,Initial acquisition lot LOT_0775
+ORD_0896,ACC_0163_1,CLI_0163,AMSP,buy,limit,50.0,549.27,,cancelled,fifo,2026-07-27,,,False,,Expired day limit order
+ORD_0897,ACC_0163_1,CLI_0163,FINX,sell,market,50.0,,90.61,filled,fifo,2026-08-10,2026-08-10,2026-08-11,False,730.17,Historical portfolio rebalance
+ORD_0898,ACC_0164_1,CLI_0164,MUNI,buy,market,150.0,,57.33,filled,fifo,2026-01-03,2026-01-03,2026-01-05,False,,Initial acquisition lot LOT_0777
+ORD_0899,ACC_0164_1,CLI_0164,AMBD,buy,market,75.0,,118.1,filled,fifo,2025-08-21,2025-08-21,2025-08-22,False,,Initial acquisition lot LOT_0778
+ORD_0900,ACC_0164_1,CLI_0164,STRM,buy,market,15.0,,142.5,filled,fifo,2026-04-02,2026-04-02,2026-04-03,False,,Initial acquisition lot LOT_0779
+ORD_0901,ACC_0164_1,CLI_0164,AMVX,buy,limit,50.0,64.72,,cancelled,fifo,2026-10-01,,,False,,Expired day limit order
+ORD_0902,ACC_0165_1,CLI_0165,FINX,buy,market,25.0,,108.92,filled,fifo,2026-04-06,2026-04-06,2026-04-07,False,,Initial acquisition lot LOT_0780
+ORD_0903,ACC_0165_1,CLI_0165,APXM,buy,market,75.0,,178.83,filled,fifo,2025-02-08,2025-02-08,2025-02-10,False,,Initial acquisition lot LOT_0781
+ORD_0904,ACC_0165_1,CLI_0165,CLDX,buy,market,50.0,,293.9,filled,fifo,2026-05-08,2026-05-08,2026-05-11,False,,Initial acquisition lot LOT_0782
+ORD_0905,ACC_0165_1,CLI_0165,MRBD,buy,market,25.0,,106.41,filled,fifo,2025-03-15,2025-03-15,2025-03-17,False,,Initial acquisition lot LOT_0783
+ORD_0906,ACC_0165_1,CLI_0165,SGOV,buy,limit,50.0,110.71,,cancelled,fifo,2026-01-30,,,False,,Expired day limit order
+ORD_0907,ACC_0166_1,CLI_0166,STRM,buy,market,50.0,,133.8,filled,fifo,2026-05-20,2026-05-20,2026-05-21,False,,Initial acquisition lot LOT_0784
+ORD_0908,ACC_0166_1,CLI_0166,BIOV,buy,market,40.0,,51.9,filled,fifo,2025-04-04,2025-04-04,2025-04-07,False,,Initial acquisition lot LOT_0785
+ORD_0909,ACC_0166_1,CLI_0166,AMVX,buy,market,15.0,,63.73,filled,fifo,2025-01-04,2025-01-04,2025-01-06,False,,Initial acquisition lot LOT_0786
+ORD_0910,ACC_0166_1,CLI_0166,MUNI,buy,market,25.0,,39.2,filled,fifo,2026-08-28,2026-08-28,2026-08-31,False,,Initial acquisition lot LOT_0787
+ORD_0911,ACC_0166_1,CLI_0166,AMQQ,buy,market,50.0,,542.97,filled,fifo,2025-04-21,2025-04-21,2025-04-22,False,,Initial acquisition lot LOT_0788
+ORD_0912,ACC_0166_1,CLI_0166,AMQQ,buy,limit,50.0,511.61,,cancelled,fifo,2026-05-09,,,False,,Expired day limit order
+ORD_0913,ACC_0166_1,CLI_0166,SGOV,sell,market,50.0,,107.84,filled,fifo,2026-09-15,2026-09-15,2026-09-16,False,975.97,Historical portfolio rebalance
+ORD_0914,ACC_0167_1,CLI_0167,MRQQ,buy,market,50.0,,554.68,filled,fifo,2026-03-29,2026-03-29,2026-03-30,False,,Initial acquisition lot LOT_0790
+ORD_0915,ACC_0167_1,CLI_0167,SGOV,buy,market,15.0,,90.18,filled,fifo,2025-04-10,2025-04-10,2025-04-11,False,,Initial acquisition lot LOT_0791
+ORD_0916,ACC_0167_1,CLI_0167,QBIT,buy,market,25.0,,26.97,filled,fifo,2026-04-07,2026-04-07,2026-04-08,False,,Initial acquisition lot LOT_0792
+ORD_0917,ACC_0167_1,CLI_0167,MUNI,buy,market,50.0,,44.55,filled,fifo,2025-12-02,2025-12-02,2025-12-03,False,,Initial acquisition lot LOT_0793
+ORD_0918,ACC_0167_1,CLI_0167,AMQQ,buy,market,150.0,,530.08,filled,fifo,2026-10-27,2026-10-27,2026-10-28,False,,Initial acquisition lot LOT_0794
+ORD_0919,ACC_0167_1,CLI_0167,NVTX,buy,limit,30.0,135.12,,cancelled,fifo,2026-05-30,,,False,,Expired day limit order
+ORD_0920,ACC_0167_1,CLI_0167,MRSP,buy,limit,20.0,515.73,,cancelled,fifo,2026-05-08,,,False,,Expired day limit order
+ORD_0921,ACC_0168_1,CLI_0168,MRQQ,buy,market,40.0,,407.58,filled,fifo,2025-08-07,2025-08-07,2025-08-08,False,,Initial acquisition lot LOT_0795
+ORD_0922,ACC_0168_1,CLI_0168,AMQQ,buy,market,50.0,,395.8,filled,fifo,2025-11-10,2025-11-10,2025-11-11,False,,Initial acquisition lot LOT_0796
+ORD_0923,ACC_0168_1,CLI_0168,AERO,buy,market,50.0,,220.08,filled,fifo,2025-11-25,2025-11-25,2025-11-26,False,,Initial acquisition lot LOT_0797
+ORD_0924,ACC_0168_1,CLI_0168,STRM,buy,market,100.0,,154.9,filled,fifo,2025-12-27,2025-12-27,2025-12-29,False,,Initial acquisition lot LOT_0798
+ORD_0925,ACC_0168_1,CLI_0168,MUNI,buy,market,75.0,,60.7,filled,fifo,2025-07-29,2025-07-29,2025-07-30,False,,Initial acquisition lot LOT_0799
+ORD_0926,ACC_0168_1,CLI_0168,AMVX,sell,market,10.0,,60.77,filled,fifo,2026-01-03,2026-01-03,2026-01-05,False,42.86,Historical portfolio rebalance
+ORD_0927,ACC_0169_1,CLI_0169,NVTX,buy,market,100.0,,149.68,filled,fifo,2026-07-20,2026-07-20,2026-07-21,False,,Initial acquisition lot LOT_0801
+ORD_0928,ACC_0169_1,CLI_0169,AMBD,buy,market,150.0,,109.79,filled,fifo,2026-05-14,2026-05-14,2026-05-15,False,,Initial acquisition lot LOT_0802
+ORD_0929,ACC_0169_1,CLI_0169,AMQQ,buy,market,40.0,,462.0,filled,fifo,2025-05-18,2025-05-18,2025-05-19,False,,Initial acquisition lot LOT_0803
+ORD_0930,ACC_0169_1,CLI_0169,APXM,buy,market,100.0,,220.59,filled,fifo,2025-01-10,2025-01-10,2025-01-13,False,,Initial acquisition lot LOT_0804
+ORD_0931,ACC_0169_1,CLI_0169,MRQQ,buy,market,50.0,,463.3,filled,fifo,2026-02-11,2026-02-11,2026-02-12,False,,Initial acquisition lot LOT_0805
+ORD_0932,ACC_0169_1,CLI_0169,RETL,buy,limit,50.0,87.21,,cancelled,fifo,2026-04-07,,,False,,Expired day limit order
+ORD_0933,ACC_0169_1,CLI_0169,RETL,sell,market,50.0,,83.98,filled,fifo,2025-12-27,2025-12-27,2025-12-29,False,105.84,Historical portfolio rebalance
+ORD_0934,ACC_0170_1,CLI_0170,QBIT,buy,market,15.0,,23.12,filled,fifo,2026-04-02,2026-04-02,2026-04-03,False,,Initial acquisition lot LOT_0807
+ORD_0935,ACC_0170_1,CLI_0170,STRM,buy,market,100.0,,151.24,filled,fifo,2026-10-09,2026-10-09,2026-10-12,False,,Initial acquisition lot LOT_0808
+ORD_0936,ACC_0170_1,CLI_0170,AMSP,buy,market,150.0,,435.97,filled,fifo,2026-01-12,2026-01-12,2026-01-13,False,,Initial acquisition lot LOT_0809
+ORD_0937,ACC_0170_1,CLI_0170,MRSP,sell,market,50.0,,506.11,filled,fifo,2026-08-04,2026-08-04,2026-08-05,False,-131.7,Historical portfolio rebalance
+ORD_0938,ACC_0170_1,CLI_0170,AMVX,buy,limit,10.0,68.01,,cancelled,fifo,2026-08-19,,,False,,Expired day limit order
+ORD_0939,ACC_0171_1,CLI_0171,AMDV,buy,market,25.0,,103.87,filled,fifo,2026-07-17,2026-07-17,2026-07-20,False,,Initial acquisition lot LOT_0811
+ORD_0940,ACC_0171_1,CLI_0171,STRM,buy,market,40.0,,114.58,filled,fifo,2025-06-29,2025-06-29,2025-06-30,False,,Initial acquisition lot LOT_0812
+ORD_0941,ACC_0171_1,CLI_0171,SOLR,buy,market,15.0,,80.18,filled,fifo,2025-01-22,2025-01-22,2025-01-23,False,,Initial acquisition lot LOT_0813
+ORD_0942,ACC_0171_1,CLI_0171,MRBD,buy,market,50.0,,90.2,filled,fifo,2026-05-21,2026-05-21,2026-05-22,False,,Initial acquisition lot LOT_0814
+ORD_0943,ACC_0171_1,CLI_0171,AERO,buy,market,40.0,,217.41,filled,fifo,2026-09-24,2026-09-24,2026-09-25,False,,Initial acquisition lot LOT_0815
+ORD_0944,ACC_0171_1,CLI_0171,AMSP,buy,limit,30.0,544.86,,cancelled,fifo,2026-08-10,,,False,,Expired day limit order
+ORD_0945,ACC_0172_1,CLI_0172,AMBD,buy,market,25.0,,98.23,filled,fifo,2025-06-06,2025-06-06,2025-06-09,False,,Initial acquisition lot LOT_0817
+ORD_0946,ACC_0172_1,CLI_0172,NVTX,buy,market,150.0,,111.93,filled,fifo,2026-05-01,2026-05-01,2026-05-04,False,,Initial acquisition lot LOT_0818
+ORD_0947,ACC_0172_1,CLI_0172,QBIT,buy,market,40.0,,22.83,filled,fifo,2026-03-02,2026-03-02,2026-03-03,False,,Initial acquisition lot LOT_0819
+ORD_0948,ACC_0172_1,CLI_0172,HLTH,buy,market,75.0,,121.93,filled,fifo,2025-01-24,2025-01-24,2025-01-27,False,,Initial acquisition lot LOT_0820
+ORD_0949,ACC_0172_1,CLI_0172,AMQQ,sell,market,50.0,,464.34,filled,fifo,2025-12-18,2025-12-18,2025-12-19,False,1143.28,Historical portfolio rebalance
+ORD_0950,ACC_0172_1,CLI_0172,STRM,buy,limit,20.0,128.67,,cancelled,fifo,2026-01-24,,,False,,Expired day limit order
+ORD_0951,ACC_0173_1,CLI_0173,AMDV,buy,market,150.0,,85.31,filled,fifo,2026-06-29,2026-06-29,2026-06-30,False,,Initial acquisition lot LOT_0821
+ORD_0952,ACC_0173_1,CLI_0173,AMSP,buy,market,25.0,,640.81,filled,fifo,2026-02-16,2026-02-16,2026-02-17,False,,Initial acquisition lot LOT_0822
+ORD_0953,ACC_0173_1,CLI_0173,MRBD,buy,market,150.0,,82.34,filled,fifo,2025-07-24,2025-07-24,2025-07-25,False,,Initial acquisition lot LOT_0823
+ORD_0954,ACC_0173_1,CLI_0173,MUNI,buy,market,15.0,,45.37,filled,fifo,2024-12-29,2024-12-29,2024-12-30,False,,Initial acquisition lot LOT_0824
+ORD_0955,ACC_0173_1,CLI_0173,STRM,buy,market,40.0,,121.3,filled,fifo,2025-12-04,2025-12-04,2025-12-05,False,,Initial acquisition lot LOT_0825
+ORD_0956,ACC_0173_1,CLI_0173,AMBD,buy,limit,50.0,105.42,,cancelled,fifo,2026-10-05,,,False,,Expired day limit order
+ORD_0957,ACC_0173_1,CLI_0173,ENGY,buy,limit,50.0,82.6,,cancelled,fifo,2026-06-17,,,False,,Expired day limit order
+ORD_0958,ACC_0174_1,CLI_0174,BIOV,buy,market,150.0,,39.72,filled,fifo,2025-09-17,2025-09-17,2025-09-18,False,,Initial acquisition lot LOT_0827
+ORD_0959,ACC_0174_1,CLI_0174,SGOV,buy,market,50.0,,77.33,filled,fifo,2026-06-18,2026-06-18,2026-06-19,False,,Initial acquisition lot LOT_0828
+ORD_0960,ACC_0174_1,CLI_0174,AMDV,buy,market,40.0,,102.17,filled,fifo,2026-02-04,2026-02-04,2026-02-05,False,,Initial acquisition lot LOT_0829
+ORD_0961,ACC_0174_1,CLI_0174,STRM,buy,market,100.0,,110.78,filled,fifo,2026-08-28,2026-08-28,2026-08-31,False,,Initial acquisition lot LOT_0830
+ORD_0962,ACC_0174_1,CLI_0174,MRSP,buy,limit,20.0,501.17,,cancelled,fifo,2026-08-12,,,False,,Expired day limit order
+ORD_0963,ACC_0175_1,CLI_0175,AERO,buy,market,25.0,,255.82,filled,fifo,2025-06-22,2025-06-22,2025-06-23,False,,Initial acquisition lot LOT_0832
+ORD_0964,ACC_0175_1,CLI_0175,HLTH,buy,market,50.0,,191.52,filled,fifo,2025-09-04,2025-09-04,2025-09-05,False,,Initial acquisition lot LOT_0833
+ORD_0965,ACC_0175_1,CLI_0175,MRBD,buy,market,15.0,,83.98,filled,fifo,2025-10-04,2025-10-04,2025-10-06,False,,Initial acquisition lot LOT_0834
+ORD_0966,ACC_0175_1,CLI_0175,AMVX,buy,market,100.0,,76.26,filled,fifo,2025-08-13,2025-08-13,2025-08-14,False,,Initial acquisition lot LOT_0835
+ORD_0967,ACC_0175_1,CLI_0175,FINX,sell,market,30.0,,89.92,filled,fifo,2025-12-21,2025-12-21,2025-12-22,False,453.39,Historical portfolio rebalance
+ORD_0968,ACC_0176_1,CLI_0176,AMVX,buy,market,150.0,,50.25,filled,fifo,2026-03-03,2026-03-03,2026-03-04,False,,Initial acquisition lot LOT_0836
+ORD_0969,ACC_0176_1,CLI_0176,AERO,buy,market,15.0,,228.37,filled,fifo,2025-08-15,2025-08-15,2025-08-18,False,,Initial acquisition lot LOT_0837
+ORD_0970,ACC_0176_1,CLI_0176,QBIT,buy,market,15.0,,30.9,filled,fifo,2026-04-07,2026-04-07,2026-04-08,False,,Initial acquisition lot LOT_0838
+ORD_0971,ACC_0176_1,CLI_0176,MRSP,sell,market,50.0,,526.12,filled,fifo,2026-04-01,2026-04-01,2026-04-02,False,160.36,Historical portfolio rebalance
+ORD_0972,ACC_0177_1,CLI_0177,APXM,buy,market,50.0,,165.1,filled,fifo,2025-07-19,2025-07-19,2025-07-21,False,,Initial acquisition lot LOT_0840
+ORD_0973,ACC_0177_1,CLI_0177,MRBD,buy,market,15.0,,120.84,filled,fifo,2025-10-25,2025-10-25,2025-10-27,False,,Initial acquisition lot LOT_0841
+ORD_0974,ACC_0177_1,CLI_0177,AMSP,buy,market,15.0,,652.92,filled,fifo,2025-10-30,2025-10-30,2025-10-31,False,,Initial acquisition lot LOT_0842
+ORD_0975,ACC_0177_1,CLI_0177,MRSP,buy,market,25.0,,434.07,filled,fifo,2025-05-08,2025-05-08,2025-05-09,False,,Initial acquisition lot LOT_0843
+ORD_0976,ACC_0177_1,CLI_0177,SGOV,sell,market,10.0,,91.23,filled,fifo,2026-03-14,2026-03-14,2026-03-16,False,795.69,Historical portfolio rebalance
+ORD_0977,ACC_0177_1,CLI_0177,AERO,sell,market,20.0,,228.37,filled,fifo,2026-03-28,2026-03-28,2026-03-30,False,334.73,Historical portfolio rebalance
+ORD_0978,ACC_0178_1,CLI_0178,MRQQ,buy,market,50.0,,595.94,filled,fifo,2026-03-26,2026-03-26,2026-03-27,False,,Initial acquisition lot LOT_0845
+ORD_0979,ACC_0178_1,CLI_0178,AMBD,buy,market,15.0,,121.28,filled,fifo,2026-01-03,2026-01-03,2026-01-05,False,,Initial acquisition lot LOT_0846
+ORD_0980,ACC_0178_1,CLI_0178,AMSP,buy,market,75.0,,435.31,filled,fifo,2025-02-21,2025-02-21,2025-02-24,False,,Initial acquisition lot LOT_0847
+ORD_0981,ACC_0178_1,CLI_0178,AMDV,buy,market,25.0,,119.03,filled,fifo,2025-05-21,2025-05-21,2025-05-22,False,,Initial acquisition lot LOT_0848
+ORD_0982,ACC_0178_1,CLI_0178,MRBD,buy,market,25.0,,120.42,filled,fifo,2026-06-12,2026-06-12,2026-06-15,False,,Initial acquisition lot LOT_0849
+ORD_0983,ACC_0178_1,CLI_0178,AERO,sell,market,20.0,,218.95,filled,fifo,2026-03-27,2026-03-27,2026-03-30,False,595.44,Historical portfolio rebalance
+ORD_0984,ACC_0179_1,CLI_0179,NVTX,buy,market,150.0,,121.81,filled,fifo,2026-09-20,2026-09-20,2026-09-21,False,,Initial acquisition lot LOT_0851
+ORD_0985,ACC_0179_1,CLI_0179,AMQQ,buy,market,50.0,,600.08,filled,fifo,2026-06-12,2026-06-12,2026-06-15,False,,Initial acquisition lot LOT_0852
+ORD_0986,ACC_0179_1,CLI_0179,MRQQ,buy,market,100.0,,465.7,filled,fifo,2025-12-03,2025-12-03,2025-12-04,False,,Initial acquisition lot LOT_0853
+ORD_0987,ACC_0179_1,CLI_0179,SGOV,buy,limit,10.0,90.57,,cancelled,fifo,2026-03-10,,,False,,Expired day limit order
+ORD_0988,ACC_0180_1,CLI_0180,AERO,buy,market,50.0,,210.16,filled,fifo,2026-07-26,2026-07-26,2026-07-27,False,,Initial acquisition lot LOT_0855
+ORD_0989,ACC_0180_1,CLI_0180,SOLR,buy,market,50.0,,74.42,filled,fifo,2025-05-26,2025-05-26,2025-05-27,False,,Initial acquisition lot LOT_0856
+ORD_0990,ACC_0180_1,CLI_0180,SGOV,buy,market,40.0,,81.4,filled,fifo,2026-01-12,2026-01-12,2026-01-13,False,,Initial acquisition lot LOT_0857
+ORD_0991,ACC_0180_1,CLI_0180,STRM,buy,market,50.0,,137.35,filled,fifo,2025-03-24,2025-03-24,2025-03-25,False,,Initial acquisition lot LOT_0858
+ORD_0992,ACC_0180_1,CLI_0180,AMQQ,buy,market,50.0,,399.95,filled,fifo,2026-03-01,2026-03-01,2026-03-02,False,,Initial acquisition lot LOT_0859
+ORD_0993,ACC_0180_1,CLI_0180,APXM,buy,limit,20.0,167.86,,cancelled,fifo,2026-07-02,,,False,,Expired day limit order
+ORD_0994,ACC_0181_1,CLI_0181,AMBD,buy,market,25.0,,89.35,filled,fifo,2026-09-08,2026-09-08,2026-09-09,False,,Initial acquisition lot LOT_0861
+ORD_0995,ACC_0181_1,CLI_0181,BIOV,buy,market,40.0,,36.0,filled,fifo,2025-03-01,2025-03-01,2025-03-03,False,,Initial acquisition lot LOT_0862
+ORD_0996,ACC_0181_1,CLI_0181,MRQQ,buy,market,50.0,,550.56,filled,fifo,2025-04-19,2025-04-19,2025-04-21,False,,Initial acquisition lot LOT_0863
+ORD_0997,ACC_0181_1,CLI_0181,FINX,buy,limit,20.0,95.48,,cancelled,fifo,2026-01-05,,,False,,Expired day limit order
+ORD_0998,ACC_0181_1,CLI_0181,MRSP,buy,limit,50.0,500.41,,cancelled,fifo,2026-09-20,,,False,,Expired day limit order
+ORD_0999,ACC_0182_1,CLI_0182,BIOV,buy,market,75.0,,42.84,filled,fifo,2025-06-09,2025-06-09,2025-06-10,False,,Initial acquisition lot LOT_0864
+ORD_1000,ACC_0182_1,CLI_0182,STRM,buy,market,40.0,,137.29,filled,fifo,2026-07-30,2026-07-30,2026-07-31,False,,Initial acquisition lot LOT_0865
+ORD_1001,ACC_0182_1,CLI_0182,QBIT,buy,market,150.0,,27.71,filled,fifo,2026-08-20,2026-08-20,2026-08-21,False,,Initial acquisition lot LOT_0866
+ORD_1002,ACC_0182_1,CLI_0182,MRSP,sell,market,30.0,,510.09,filled,fifo,2026-09-09,2026-09-09,2026-09-10,False,1149.23,Historical portfolio rebalance
+ORD_1003,ACC_0183_1,CLI_0183,STRM,buy,market,75.0,,158.13,filled,fifo,2026-01-17,2026-01-17,2026-01-19,False,,Initial acquisition lot LOT_0868
+ORD_1004,ACC_0183_1,CLI_0183,AMQQ,buy,market,15.0,,449.72,filled,fifo,2025-10-13,2025-10-13,2025-10-14,False,,Initial acquisition lot LOT_0869
+ORD_1005,ACC_0183_1,CLI_0183,APXM,buy,market,50.0,,172.43,filled,fifo,2026-09-01,2026-09-01,2026-09-02,False,,Initial acquisition lot LOT_0870
+ORD_1006,ACC_0183_1,CLI_0183,MUNI,buy,market,15.0,,54.29,filled,fifo,2026-05-21,2026-05-21,2026-05-22,False,,Initial acquisition lot LOT_0871
+ORD_1007,ACC_0183_1,CLI_0183,AMSP,buy,market,40.0,,465.0,filled,fifo,2025-06-12,2025-06-12,2025-06-13,False,,Initial acquisition lot LOT_0872
+ORD_1008,ACC_0183_1,CLI_0183,STRM,sell,market,50.0,,131.34,filled,fifo,2026-10-17,2026-10-17,2026-10-19,False,-42.69,Historical portfolio rebalance
+ORD_1009,ACC_0183_1,CLI_0183,BIOV,buy,limit,20.0,43.16,,cancelled,fifo,2026-08-19,,,False,,Expired day limit order
+ORD_1010,ACC_0184_1,CLI_0184,MRBD,buy,market,100.0,,94.74,filled,fifo,2026-09-07,2026-09-07,2026-09-08,False,,Initial acquisition lot LOT_0873
+ORD_1011,ACC_0184_1,CLI_0184,CLDX,buy,market,100.0,,221.65,filled,fifo,2025-02-01,2025-02-01,2025-02-03,False,,Initial acquisition lot LOT_0874
+ORD_1012,ACC_0184_1,CLI_0184,NVTX,buy,market,15.0,,120.34,filled,fifo,2026-03-27,2026-03-27,2026-03-30,False,,Initial acquisition lot LOT_0875
+ORD_1013,ACC_0184_1,CLI_0184,AMBD,buy,market,40.0,,97.49,filled,fifo,2024-12-26,2024-12-26,2024-12-27,False,,Initial acquisition lot LOT_0876
+ORD_1014,ACC_0184_1,CLI_0184,FINX,buy,limit,20.0,94.13,,cancelled,fifo,2026-06-29,,,False,,Expired day limit order
+ORD_1015,ACC_0184_1,CLI_0184,BIOV,buy,limit,30.0,40.14,,cancelled,fifo,2025-12-18,,,False,,Expired day limit order
+ORD_1016,ACC_0185_1,CLI_0185,NVTX,buy,market,100.0,,152.24,filled,fifo,2025-10-05,2025-10-05,2025-10-06,False,,Initial acquisition lot LOT_0877
+ORD_1017,ACC_0185_1,CLI_0185,SGOV,buy,market,25.0,,116.07,filled,fifo,2025-03-24,2025-03-24,2025-03-25,False,,Initial acquisition lot LOT_0878
+ORD_1018,ACC_0185_1,CLI_0185,AMTI,buy,market,25.0,,232.5,filled,fifo,2025-12-24,2025-12-24,2025-12-25,False,,Initial acquisition lot LOT_0879
+ORD_1019,ACC_0185_1,CLI_0185,CLDX,sell,market,10.0,,223.02,filled,fifo,2026-07-16,2026-07-16,2026-07-17,False,1067.0,Historical portfolio rebalance
+ORD_1020,ACC_0185_1,CLI_0185,AMSP,sell,market,10.0,,510.07,filled,fifo,2026-09-11,2026-09-11,2026-09-14,False,-294.16,Historical portfolio rebalance
+ORD_1021,ACC_0186_1,CLI_0186,AMQQ,buy,market,150.0,,468.2,filled,fifo,2025-05-20,2025-05-20,2025-05-21,False,,Initial acquisition lot LOT_0880
+ORD_1022,ACC_0186_1,CLI_0186,MRBD,buy,market,150.0,,77.39,filled,fifo,2025-05-01,2025-05-01,2025-05-02,False,,Initial acquisition lot LOT_0881
+ORD_1023,ACC_0186_1,CLI_0186,CLDX,buy,market,25.0,,236.36,filled,fifo,2026-06-22,2026-06-22,2026-06-23,False,,Initial acquisition lot LOT_0882
+ORD_1024,ACC_0186_1,CLI_0186,MRQQ,sell,market,50.0,,537.17,filled,fifo,2026-01-26,2026-01-26,2026-01-27,False,900.0,Historical portfolio rebalance
+ORD_1025,ACC_0187_1,CLI_0187,AMVX,buy,market,50.0,,60.38,filled,fifo,2025-07-29,2025-07-29,2025-07-30,False,,Initial acquisition lot LOT_0883
+ORD_1026,ACC_0187_1,CLI_0187,AMDV,buy,market,15.0,,122.26,filled,fifo,2026-05-13,2026-05-13,2026-05-14,False,,Initial acquisition lot LOT_0884
+ORD_1027,ACC_0187_1,CLI_0187,ENGY,buy,market,100.0,,82.19,filled,fifo,2025-02-16,2025-02-16,2025-02-17,False,,Initial acquisition lot LOT_0885
+ORD_1028,ACC_0187_1,CLI_0187,BIOV,buy,market,75.0,,44.15,filled,fifo,2026-02-04,2026-02-04,2026-02-05,False,,Initial acquisition lot LOT_0886
+ORD_1029,ACC_0187_1,CLI_0187,CLDX,buy,limit,10.0,243.17,,cancelled,fifo,2026-09-25,,,False,,Expired day limit order
+ORD_1030,ACC_0187_1,CLI_0187,SOLR,buy,limit,30.0,74.86,,cancelled,fifo,2025-12-18,,,False,,Expired day limit order
+ORD_1031,ACC_0188_1,CLI_0188,SGOV,buy,market,150.0,,87.22,filled,fifo,2026-07-12,2026-07-12,2026-07-13,False,,Initial acquisition lot LOT_0888
+ORD_1032,ACC_0188_1,CLI_0188,NVTX,buy,market,75.0,,107.47,filled,fifo,2025-09-21,2025-09-21,2025-09-22,False,,Initial acquisition lot LOT_0889
+ORD_1033,ACC_0188_1,CLI_0188,RETL,buy,market,50.0,,96.82,filled,fifo,2026-04-06,2026-04-06,2026-04-07,False,,Initial acquisition lot LOT_0890
+ORD_1034,ACC_0188_1,CLI_0188,AERO,buy,limit,30.0,223.2,,cancelled,fifo,2026-06-29,,,False,,Expired day limit order
+ORD_1035,ACC_0189_1,CLI_0189,AMSP,buy,market,40.0,,483.02,filled,fifo,2026-07-16,2026-07-16,2026-07-17,False,,Initial acquisition lot LOT_0891
+ORD_1036,ACC_0189_1,CLI_0189,HLTH,buy,market,25.0,,188.79,filled,fifo,2026-10-12,2026-10-12,2026-10-13,False,,Initial acquisition lot LOT_0892
+ORD_1037,ACC_0189_1,CLI_0189,BIOV,buy,market,50.0,,41.03,filled,fifo,2025-01-29,2025-01-29,2025-01-30,False,,Initial acquisition lot LOT_0893
+ORD_1038,ACC_0189_1,CLI_0189,MRBD,buy,market,15.0,,80.69,filled,fifo,2026-04-30,2026-04-30,2026-05-01,False,,Initial acquisition lot LOT_0894
+ORD_1039,ACC_0189_1,CLI_0189,MRQQ,buy,market,50.0,,556.67,filled,fifo,2025-06-29,2025-06-29,2025-06-30,False,,Initial acquisition lot LOT_0895
+ORD_1040,ACC_0189_1,CLI_0189,NVTX,buy,limit,20.0,131.18,,cancelled,fifo,2026-09-01,,,False,,Expired day limit order
+ORD_1041,ACC_0190_1,CLI_0190,STRM,buy,market,25.0,,132.85,filled,fifo,2026-06-08,2026-06-08,2026-06-09,False,,Initial acquisition lot LOT_0897
+ORD_1042,ACC_0190_1,CLI_0190,RETL,buy,market,100.0,,86.58,filled,fifo,2025-03-06,2025-03-06,2025-03-07,False,,Initial acquisition lot LOT_0898
+ORD_1043,ACC_0190_1,CLI_0190,MUNI,buy,market,100.0,,40.7,filled,fifo,2025-04-06,2025-04-06,2025-04-07,False,,Initial acquisition lot LOT_0899
+ORD_1044,ACC_0190_1,CLI_0190,BIOV,buy,market,40.0,,48.35,filled,fifo,2025-10-02,2025-10-02,2025-10-03,False,,Initial acquisition lot LOT_0900
+ORD_1045,ACC_0190_1,CLI_0190,AMDV,buy,limit,20.0,107.63,,cancelled,fifo,2026-06-28,,,False,,Expired day limit order
+ORD_1046,ACC_0191_1,CLI_0191,MRBD,buy,market,25.0,,81.25,filled,fifo,2025-01-19,2025-01-19,2025-01-20,False,,Initial acquisition lot LOT_0902
+ORD_1047,ACC_0191_1,CLI_0191,AMTI,buy,market,15.0,,246.93,filled,fifo,2026-06-28,2026-06-28,2026-06-29,False,,Initial acquisition lot LOT_0903
+ORD_1048,ACC_0191_1,CLI_0191,NVTX,buy,market,150.0,,103.53,filled,fifo,2026-02-20,2026-02-20,2026-02-23,False,,Initial acquisition lot LOT_0904
+ORD_1049,ACC_0191_1,CLI_0191,AERO,buy,market,75.0,,229.48,filled,fifo,2026-04-25,2026-04-25,2026-04-27,False,,Initial acquisition lot LOT_0905
+ORD_1050,ACC_0191_1,CLI_0191,AMQQ,buy,market,25.0,,455.49,filled,fifo,2025-01-04,2025-01-04,2025-01-06,False,,Initial acquisition lot LOT_0906
+ORD_1051,ACC_0191_1,CLI_0191,HLTH,buy,limit,30.0,150.93,,cancelled,fifo,2026-04-19,,,False,,Expired day limit order
+ORD_1052,ACC_0192_1,CLI_0192,MUNI,buy,market,75.0,,42.92,filled,fifo,2025-05-15,2025-05-15,2025-05-16,False,,Initial acquisition lot LOT_0908
+ORD_1053,ACC_0192_1,CLI_0192,RETL,buy,market,50.0,,71.13,filled,fifo,2025-04-20,2025-04-20,2025-04-21,False,,Initial acquisition lot LOT_0909
+ORD_1054,ACC_0192_1,CLI_0192,BIOV,buy,market,15.0,,46.25,filled,fifo,2025-05-18,2025-05-18,2025-05-19,False,,Initial acquisition lot LOT_0910
+ORD_1055,ACC_0192_1,CLI_0192,AMTI,buy,market,100.0,,282.73,filled,fifo,2025-04-05,2025-04-05,2025-04-07,False,,Initial acquisition lot LOT_0911
+ORD_1056,ACC_0192_1,CLI_0192,MRSP,buy,limit,20.0,569.1,,cancelled,fifo,2026-07-15,,,False,,Expired day limit order
+ORD_1057,ACC_0192_1,CLI_0192,AMBD,sell,market,20.0,,100.77,filled,fifo,2026-07-18,2026-07-18,2026-07-20,False,7.06,Historical portfolio rebalance
+ORD_1058,ACC_0193_1,CLI_0193,SGOV,buy,market,50.0,,118.55,filled,fifo,2026-08-25,2026-08-25,2026-08-26,False,,Initial acquisition lot LOT_0913
+ORD_1059,ACC_0193_1,CLI_0193,AERO,buy,market,40.0,,174.83,filled,fifo,2025-07-10,2025-07-10,2025-07-11,False,,Initial acquisition lot LOT_0914
+ORD_1060,ACC_0193_1,CLI_0193,AMQQ,buy,market,150.0,,468.88,filled,fifo,2026-02-13,2026-02-13,2026-02-16,False,,Initial acquisition lot LOT_0915
+ORD_1061,ACC_0193_1,CLI_0193,ENGY,buy,market,75.0,,106.7,filled,fifo,2025-05-24,2025-05-24,2025-05-26,False,,Initial acquisition lot LOT_0916
+ORD_1062,ACC_0193_1,CLI_0193,AMBD,buy,market,150.0,,95.77,filled,fifo,2025-01-21,2025-01-21,2025-01-22,False,,Initial acquisition lot LOT_0917
+ORD_1063,ACC_0193_1,CLI_0193,APXM,sell,market,10.0,,177.27,filled,fifo,2026-06-16,2026-06-16,2026-06-17,False,713.95,Historical portfolio rebalance
+ORD_1064,ACC_0193_1,CLI_0193,MUNI,sell,market,50.0,,49.66,filled,fifo,2026-08-03,2026-08-03,2026-08-04,False,368.73,Historical portfolio rebalance
+ORD_1065,ACC_0194_1,CLI_0194,MUNI,buy,market,150.0,,51.95,filled,fifo,2024-12-30,2024-12-30,2024-12-31,False,,Initial acquisition lot LOT_0919
+ORD_1066,ACC_0194_1,CLI_0194,FINX,buy,market,75.0,,92.23,filled,fifo,2026-02-08,2026-02-08,2026-02-09,False,,Initial acquisition lot LOT_0920
+ORD_1067,ACC_0194_1,CLI_0194,AMTI,buy,market,150.0,,254.88,filled,fifo,2025-10-24,2025-10-24,2025-10-27,False,,Initial acquisition lot LOT_0921
+ORD_1068,ACC_0194_1,CLI_0194,BIOV,sell,market,10.0,,42.25,filled,fifo,2026-06-17,2026-06-17,2026-06-18,False,405.83,Historical portfolio rebalance
+ORD_1069,ACC_0195_1,CLI_0195,AMVX,buy,market,25.0,,64.67,filled,fifo,2026-06-01,2026-06-01,2026-06-02,False,,Initial acquisition lot LOT_0923
+ORD_1070,ACC_0195_1,CLI_0195,AMQQ,buy,market,50.0,,410.26,filled,fifo,2025-11-24,2025-11-24,2025-11-25,False,,Initial acquisition lot LOT_0924
+ORD_1071,ACC_0195_1,CLI_0195,BIOV,buy,market,150.0,,37.61,filled,fifo,2025-02-03,2025-02-03,2025-02-04,False,,Initial acquisition lot LOT_0925
+ORD_1072,ACC_0195_1,CLI_0195,QBIT,buy,market,75.0,,31.66,filled,fifo,2025-07-09,2025-07-09,2025-07-10,False,,Initial acquisition lot LOT_0926
+ORD_1073,ACC_0195_1,CLI_0195,MRSP,buy,limit,30.0,490.94,,cancelled,fifo,2026-04-19,,,False,,Expired day limit order
+ORD_1074,ACC_0195_1,CLI_0195,AMDV,buy,limit,30.0,122.15,,cancelled,fifo,2026-06-28,,,False,,Expired day limit order
+ORD_1075,ACC_0196_1,CLI_0196,MRSP,buy,market,100.0,,640.58,filled,fifo,2025-05-20,2025-05-20,2025-05-21,False,,Initial acquisition lot LOT_0928
+ORD_1076,ACC_0196_1,CLI_0196,AMSP,buy,market,100.0,,620.95,filled,fifo,2025-02-01,2025-02-01,2025-02-03,False,,Initial acquisition lot LOT_0929
+ORD_1077,ACC_0196_1,CLI_0196,MRBD,buy,market,75.0,,95.07,filled,fifo,2025-12-14,2025-12-14,2025-12-15,False,,Initial acquisition lot LOT_0930
+ORD_1078,ACC_0196_1,CLI_0196,AMBD,sell,market,30.0,,88.63,filled,fifo,2026-08-24,2026-08-24,2026-08-25,False,932.0,Historical portfolio rebalance
+ORD_1079,ACC_0196_1,CLI_0196,MRBD,buy,limit,50.0,99.68,,cancelled,fifo,2026-06-08,,,False,,Expired day limit order
+ORD_1080,ACC_0197_1,CLI_0197,RETL,buy,market,100.0,,76.54,filled,fifo,2025-06-05,2025-06-05,2025-06-06,False,,Initial acquisition lot LOT_0931
+ORD_1081,ACC_0197_1,CLI_0197,AMQQ,buy,market,50.0,,465.98,filled,fifo,2026-07-22,2026-07-22,2026-07-23,False,,Initial acquisition lot LOT_0932
+ORD_1082,ACC_0197_1,CLI_0197,MRBD,buy,market,40.0,,76.82,filled,fifo,2026-03-16,2026-03-16,2026-03-17,False,,Initial acquisition lot LOT_0933
+ORD_1083,ACC_0197_1,CLI_0197,APXM,buy,limit,20.0,203.42,,cancelled,fifo,2026-04-21,,,False,,Expired day limit order
+ORD_1084,ACC_0198_1,CLI_0198,APXM,buy,market,100.0,,202.08,filled,fifo,2026-05-11,2026-05-11,2026-05-12,False,,Initial acquisition lot LOT_0935
+ORD_1085,ACC_0198_1,CLI_0198,STRM,buy,market,50.0,,99.83,filled,fifo,2026-10-01,2026-10-01,2026-10-02,False,,Initial acquisition lot LOT_0936
+ORD_1086,ACC_0198_1,CLI_0198,AMQQ,buy,market,40.0,,587.54,filled,fifo,2025-12-18,2025-12-18,2025-12-19,False,,Initial acquisition lot LOT_0937
+ORD_1087,ACC_0198_1,CLI_0198,HLTH,buy,limit,50.0,170.78,,cancelled,fifo,2026-07-22,,,False,,Expired day limit order
+ORD_1088,ACC_0198_1,CLI_0198,QBIT,buy,limit,30.0,30.38,,cancelled,fifo,2026-07-23,,,False,,Expired day limit order
+ORD_1089,ACC_0199_1,CLI_0199,MRQQ,buy,market,150.0,,375.17,filled,fifo,2026-09-25,2026-09-25,2026-09-28,False,,Initial acquisition lot LOT_0939
+ORD_1090,ACC_0199_1,CLI_0199,SGOV,buy,market,15.0,,84.57,filled,fifo,2026-07-24,2026-07-24,2026-07-27,False,,Initial acquisition lot LOT_0940
+ORD_1091,ACC_0199_1,CLI_0199,BIOV,buy,market,100.0,,43.18,filled,fifo,2026-08-15,2026-08-15,2026-08-17,False,,Initial acquisition lot LOT_0941
+ORD_1092,ACC_0199_1,CLI_0199,AERO,buy,market,15.0,,206.96,filled,fifo,2025-07-05,2025-07-05,2025-07-07,False,,Initial acquisition lot LOT_0942
+ORD_1093,ACC_0199_1,CLI_0199,AMTI,sell,market,50.0,,311.21,filled,fifo,2026-03-03,2026-03-03,2026-03-04,False,340.82,Historical portfolio rebalance
+ORD_1094,ACC_0200_1,CLI_0200,APXM,buy,market,150.0,,194.18,filled,fifo,2026-06-27,2026-06-27,2026-06-29,False,,Initial acquisition lot LOT_0944
+ORD_1095,ACC_0200_1,CLI_0200,NVTX,buy,market,100.0,,135.11,filled,fifo,2026-06-01,2026-06-01,2026-06-02,False,,Initial acquisition lot LOT_0945
+ORD_1096,ACC_0200_1,CLI_0200,MRSP,buy,market,40.0,,544.71,filled,fifo,2025-05-29,2025-05-29,2025-05-30,False,,Initial acquisition lot LOT_0946
+ORD_1097,ACC_0200_1,CLI_0200,MRBD,buy,market,150.0,,103.36,filled,fifo,2025-08-18,2025-08-18,2025-08-19,False,,Initial acquisition lot LOT_0947
+ORD_1098,ACC_0200_1,CLI_0200,AMQQ,buy,market,100.0,,583.83,filled,fifo,2026-04-07,2026-04-07,2026-04-08,False,,Initial acquisition lot LOT_0948
+ORD_1099,ACC_0200_1,CLI_0200,MRQQ,buy,limit,20.0,523.82,,cancelled,fifo,2026-10-21,,,False,,Expired day limit order
+ORD_2001,ACC_0049_1,CLI_0049,NVTX,buy,market,5.0,,132.0,filled,fifo,2026-12-11,2026-12-11,2026-12-14,False,,Intraday buy today
+ORD_2002,ACC_0099_MRG99,CLI_0099,APXM,buy,market,5.0,,184.5,filled,fifo,2026-12-11,2026-12-11,2026-12-14,False,,Intraday buy today
+ORD_2003,ACC_0149_1,CLI_0149,NVTX,buy,market,5.0,,132.0,filled,fifo,2026-12-11,2026-12-11,2026-12-14,False,,Intraday buy today
