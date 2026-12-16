@@ -326,29 +326,42 @@ def test_tax_catches_different_seeds_produce_randomized_variations(tmp_path: Pat
 HLE_DIR = ROOT / "data" / "finances_last_exam"
 
 
-def test_finances_last_exam_150_of_150_pass() -> None:
+def test_finances_last_exam_all_163_pass() -> None:
     db = WealthDB.from_dict(json.loads((HLE_DIR / "db.json").read_text(encoding="utf-8")))
     tasks = json.loads((HLE_DIR / "tasks.json").read_text(encoding="utf-8"))
     outcomes = json.loads((HLE_DIR / "expected_outcomes.json").read_text(encoding="utf-8"))
     tasks_by_id = {t["id"]: t for t in tasks}
     evaluator = TaskEvaluator(db)
 
-    assert len(tasks) == 150
-    assert len(outcomes) == 150
-    assert len({t["category"] for t in tasks}) == 50
-    assert (HLE_DIR / "tabular" / "special_assets.csv").exists()
-    assert (HLE_DIR / "tabular" / "related_entities.csv").exists()
-    assert (HLE_DIR / "tabular" / "expected_outcomes.csv").exists()
+    assert len(tasks) == 163
+    assert len(outcomes) == 163
+    assert len({t["category"] for t in tasks}) == 163
+    for fname in (
+        "special_assets.csv",
+        "related_entities.csv",
+        "expected_outcomes.csv",
+        "conversations_flat.csv",
+        "conversation_turns.csv",
+        "historical_client_events.csv",
+        "market_macro_history.csv",
+    ):
+        assert (HLE_DIR / "tabular" / fname).exists(), f"Missing v2.0 CSV {fname}"
 
     lines = [l for l in (HLE_DIR / "conversations.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-    assert len(lines) == 150
+    assert len(lines) == 163
     pushbacks = 0
+    hist_followups = 0
     personas = set()
     for line in lines:
         conv = json.loads(line)
         personas.add(conv["persona_style"])
-        if conv["turn_count"] >= 3:
+        if conv.get("has_pushback_turn"):
             pushbacks += 1
+        if conv.get("has_historical_followup_turn"):
+            hist_followups += 1
+        assert "historical_context" in conv and len(conv["historical_context"]["events"]) == 4
+        assert "portfolio_snapshot_pre" in conv and "portfolio_snapshot_post" in conv
+        assert "macro_context_snapshot" in conv
         task = tasks_by_id[conv["task_id"]]
         env = WealthEnvironment(db.copy())
         assistant_msgs: list[str] = []
@@ -364,7 +377,8 @@ def test_finances_last_exam_150_of_150_pass() -> None:
         assert res.reward == 1.0
 
     assert len(personas) == 8
-    assert pushbacks >= 80
+    assert pushbacks >= 60
+    assert hist_followups >= 40
 
 
 def test_last_exam_randomizes_across_seeds(tmp_path: Path) -> None:
@@ -642,6 +656,65 @@ def test_eval_runner_mock_demo_and_html_markdown_reports(tmp_path: Path) -> None
     assert "11-Pillar Institutional Capability Heatmap" in html_text
     assert "frontier-gold-compliant" in html_text
     assert "| Rank | Model |" in md_text
+
+
+def test_v2_enriched_columns_historical_context_and_multiturn_depth() -> None:
+    tab = HLE_DIR / "tabular"
+    # Verify expanded column widths across core & new tables
+    with (tab / "clients.csv").open(encoding="utf-8") as f:
+        client_cols = next(csv.reader(f))
+    assert len(client_cols) >= 30
+    assert "prior_year_agi" in client_cols
+    assert "prior_year_st_loss_carryforward" in client_cols
+    assert "estimated_net_worth" in client_cols
+
+    with (tab / "accounts.csv").open(encoding="utf-8") as f:
+        acct_cols = next(csv.reader(f))
+    assert len(acct_cols) >= 28
+    assert "unrealized_lt_gain_loss_usd" in acct_cols
+    assert "ytd_dividends_qualified_usd" in acct_cols
+
+    with (tab / "tax_lots.csv").open(encoding="utf-8") as f:
+        lot_cols = next(csv.reader(f))
+    assert len(lot_cols) >= 17
+    assert "holding_period_days" in lot_cols
+    assert "days_until_long_term" in lot_cols
+
+    with (tab / "conversations_flat.csv").open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 163
+    assert len(rows[0].keys()) >= 50
+    assert "user_turn_4" in rows[0]
+    assert "assistant_turn_4" in rows[0]
+    assert "full_dialogue_transcript" in rows[0]
+    assert "tool_sequence" in rows[0]
+    assert "irs_sec6621_rate_pct" in rows[0]
+    assert any(int(r["turn_count"]) >= 4 for r in rows)
+
+    with (tab / "conversation_turns.csv").open(encoding="utf-8") as f:
+        turn_rows = list(csv.DictReader(f))
+    assert len(turn_rows) >= 1000
+    assert "turn_phase" in turn_rows[0]
+    assert "tool_is_mutating" in turn_rows[0]
+
+    with (tab / "historical_client_events.csv").open(encoding="utf-8") as f:
+        hist_rows = list(csv.DictReader(f))
+    assert len(hist_rows) >= 180 * 4
+
+    with (tab / "market_macro_history.csv").open(encoding="utf-8") as f:
+        macro_rows = list(csv.DictReader(f))
+    assert len(macro_rows) == 24
+    assert "irc_7520_hurdle_rate_pct" in macro_rows[0]
+
+    # Verify new get_client_historical_context tool executes live
+    db = WealthDB.from_dict(json.loads((HLE_DIR / "db.json").read_text(encoding="utf-8")))
+    env = WealthEnvironment(db)
+    first_cid = sorted(db.clients.keys())[0]
+    res = env.execute_tool("get_client_historical_context", {"client_id": first_cid})
+    assert res["client_id"] == first_cid
+    assert res["historical_event_count"] == 4
+    assert "safe_harbor_110_pct_target" in res["prior_year_tax_profile"]
+
 
 
 

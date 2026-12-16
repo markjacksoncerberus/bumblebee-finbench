@@ -711,6 +711,43 @@ def inspect_special_assets_and_entities(db: WealthDB, client_id: str) -> dict[st
     }
 
 
+def get_client_historical_context(db: WealthDB, client_id: str) -> dict[str, Any]:
+    """Retrieve a client's multi-year prior tax filings, capital loss/charitable carryforwards, lifetime gift usage, and chronological advisor/account timeline."""
+    if client_id not in db.clients:
+        return {"error": f"Client '{client_id}' not found."}
+    c = db.clients[client_id]
+    events = [
+        asdict(ev)
+        for ev in sorted(
+            (e for e in db.historical_events.values() if e.client_id == client_id),
+            key=lambda x: (x.event_date, x.event_id),
+        )
+    ]
+    return {
+        "client_id": client_id,
+        "reference_date": db.reference_date,
+        "citizenship_country": c.citizenship_country,
+        "tax_residency_country": c.tax_residency_country,
+        "accredited_investor": c.accredited_investor,
+        "qualified_purchaser": c.qualified_purchaser,
+        "estimated_net_worth": c.estimated_net_worth,
+        "prior_year_tax_profile": {
+            "prior_year_agi": c.prior_year_agi,
+            "prior_year_tax_paid": c.prior_year_tax_paid,
+            "safe_harbor_110_pct_target": round_money(c.prior_year_tax_paid * 1.10),
+            "prior_year_st_loss_carryforward": c.prior_year_st_loss_carryforward,
+            "prior_year_lt_loss_carryforward": c.prior_year_lt_loss_carryforward,
+            "total_loss_carryforward": round_money(
+                c.prior_year_st_loss_carryforward + c.prior_year_lt_loss_carryforward
+            ),
+            "charitable_carryforward": c.charitable_carryforward,
+            "lifetime_gift_exemption_used": c.lifetime_gift_exemption_used,
+        },
+        "historical_events": events,
+        "historical_event_count": len(events),
+    }
+
+
 # =========================
 # WRITE / MUTATING TOOLS
 # =========================
@@ -1461,6 +1498,7 @@ TOOL_REGISTRY: dict[str, Callable[..., dict[str, Any]]] = {
     "get_policy_document": get_policy_document,
     "check_tax_implications": check_tax_implications,
     "inspect_special_assets_and_entities": inspect_special_assets_and_entities,
+    "get_client_historical_context": get_client_historical_context,
     # Write tools
     "place_order": place_order,
     "cancel_order": cancel_order,
@@ -1488,6 +1526,7 @@ READ_ONLY_TOOLS = {
     "get_policy_document",
     "check_tax_implications",
     "inspect_special_assets_and_entities",
+    "get_client_historical_context",
 }
 
 
@@ -1667,6 +1706,18 @@ OPENAI_TOOL_SCHEMAS: list[dict[str, Any]] = [
         "function": {
             "name": "inspect_special_assets_and_entities",
             "description": "Retrieve a client's exotic holdings (defunct historical stock certificates, QSBS grants, ISO exercises, Section 1256 futures, MLPs, 401(k) NUA stock, §83(b) grants, inherited IRA decedent metadata, foreign PFICs) and related/cross-border entities (offshore HoldCos, US HoldCos, spouses, grantor trusts, UTMAs, controlled LLCs).",
+            "parameters": {
+                "type": "object",
+                "properties": {"client_id": {"type": "string"}},
+                "required": ["client_id"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_client_historical_context",
+            "description": "Retrieve a client's multi-year historical tax filings, prior-year AGI and safe-harbor tax paid, short-term and long-term capital loss carryforwards, charitable carryforwards, lifetime gift exemption usage, residency history, and chronological advisor/account event timeline.",
             "parameters": {
                 "type": "object",
                 "properties": {"client_id": {"type": "string"}},

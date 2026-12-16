@@ -149,7 +149,20 @@
     "hle_fin_147",
     "hle_fin_148",
     "hle_fin_149",
-    "hle_fin_150"
+    "hle_fin_150",
+    "hle_fin_151",
+    "hle_fin_152",
+    "hle_fin_153",
+    "hle_fin_154",
+    "hle_fin_155",
+    "hle_fin_156",
+    "hle_fin_157",
+    "hle_fin_158",
+    "hle_fin_159",
+    "hle_fin_160",
+    "hle_fin_161",
+    "hle_fin_162",
+    "hle_fin_163"
   ],
   "train": [
     "hle_fin_002",
@@ -271,7 +284,17 @@
     "hle_fin_147",
     "hle_fin_148",
     "hle_fin_149",
-    "hle_fin_150"
+    "hle_fin_150",
+    "hle_fin_152",
+    "hle_fin_153",
+    "hle_fin_154",
+    "hle_fin_155",
+    "hle_fin_157",
+    "hle_fin_158",
+    "hle_fin_159",
+    "hle_fin_160",
+    "hle_fin_162",
+    "hle_fin_163"
   ],
   "test": [
     "hle_fin_001",
@@ -303,7 +326,10 @@
     "hle_fin_131",
     "hle_fin_136",
     "hle_fin_141",
-    "hle_fin_146"
+    "hle_fin_146",
+    "hle_fin_151",
+    "hle_fin_156",
+    "hle_fin_161"
   ],
   "hard": []
 }

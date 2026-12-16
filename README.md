@@ -9,8 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/markjacksoncerberus/bumblebee-finbench/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0_10k_Corpus_(33MB)-f59e0b?style=for-the-badge&logo=github" alt="Release v1.0.0" /></a>
+  <a href="https://github.com/markjacksoncerberus/bumblebee-finbench/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/Release-v2.0.0_10k_Corpus_(65MB)-f59e0b?style=for-the-badge&logo=github" alt="Release v2.0.0" /></a>
   <img src="https://img.shields.io/badge/Verified_Chats-10%2C000_%2F_10%2C000_(100%25)-10b981?style=for-the-badge" alt="10,000 Verified Chats" />
+  <img src="https://img.shields.io/badge/Schema-14_Tables_%C2%B7_320_Columns-ec4899?style=for-the-badge" alt="320 Columns" />
   <img src="https://img.shields.io/badge/Scenarios-180_Across_11_Pillars-38bdf8?style=for-the-badge" alt="180 Scenarios" />
   <img src="https://img.shields.io/badge/FINRA_Rule_2210-0_Violations-8b5cf6?style=for-the-badge" alt="FINRA Rule 2210" />
   <img src="https://img.shields.io/badge/Python-3.10%2B_Zero_Deps-3776ab?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
@@ -19,8 +20,9 @@
 
 <p align="center">
   <a href="#-download-the-prebuilt-10000-chat-corpus">Download 10k Corpus</a> ·
-  <a href="#-11-institutional-leaderboard-pillars">11 Institutional Pillars</a> ·
-  <a href="#-sample-leaderboard-preview">Sample Leaderboard</a> ·
+  <a href="#-v20-data-dictionary-14-tables--320-columns">Data Dictionary</a> ·
+  <a href="#-11-institutional-leaderboard-pillars">11 Pillars</a> ·
+  <a href="#-sample-leaderboard-preview">Leaderboard</a> ·
   <a href="#-architecture">Architecture</a> ·
   <a href="#-quick-start">Quick Start</a> ·
   <a href="#-python-sdk--auto-verifier">Python SDK</a>
@@ -32,9 +34,9 @@
 
 In AI finance, teams can't evaluate or fine-tune brokerage, wealth-management, and tax-advisory agents on real client data because of privacy (SEC Reg S-P) and financial regulations. Inspired by **τ-bench / τ²-bench / τ³-Banking** ([taubench.com](https://taubench.com)), **Bumblebee FinBench** (`tau_wealth`) drops any LLM into a **fully runnable, stateful synthetic private-wealth brokerage** complete with:
 
-- 🏦 **Relational Brokerage Databases (`db.json`)** — Synthetic UHNW clients, taxable/margin/IRA accounts, tax lots, securities, orders, transfers, compliance cases, exotic special assets, and offshore related entities.
+- 🏦 **Relational Brokerage Databases (`db.json`)** — Synthetic UHNW clients, taxable/margin/IRA accounts, tax lots, securities, orders, transfers, compliance cases, exotic special assets, offshore entities, and **multi-year client historical timelines** (prior Form 1040 filings, capital loss carryforwards, Form 709 gift ledgers, advisor call notes).
 - 📚 **42 Interconnected Policy & Statutory KB Docs (`KB-001`–`KB-042`)** — Spanning IRS tax code, SCOTUS & Tax Court precedents, SEC/FINRA rules, 2026 SECURE 2.0 provisions, expat treaties, and security protocols.
-- 🛠️ **23 Real Runnable Tools (OpenAI Function-Calling Schemas)** — Live read/write brokerage tools that genuinely mutate balances, tax lots, orders, transfers, and compliance cases.
+- 🛠️ **24 Real Runnable Tools (OpenAI Function-Calling Schemas)** — Live read/write brokerage tools (including `get_client_historical_context`) that genuinely inspect historical records and mutate balances, tax lots, orders, transfers, and compliance cases.
 - ⚖️ **Strict FINRA Rule 2210 Non-Prescriptive Tone Gate** — Automatically fails models that issue directive personal advice (*"you should"*, *"I recommend"*, *"don't buy"*), rewarding neutral statutory facts, exact math, and balanced pros/cons.
 - 🎯 **Deterministic Auto-Grader + `pass^k` Reliability** — SHA-256 final DB state hashing, `ENV_ASSERTION`, weighted statutory rubric scoring, tool-leak detection, and τ-bench `pass^k` consistency across repeated trials.
 - 📊 **Zero-Dependency Live LLM Runner & Dark-Mode HTML/Markdown Leaderboard** — Point at OpenAI, Gemini, Anthropic gateways, vLLM, or Ollama and produce an instant 11-pillar executive scorecard.
@@ -44,29 +46,52 @@ In AI finance, teams can't evaluate or fine-tune brokerage, wealth-management, a
 ## 📦 Download the Prebuilt 10,000-Chat Corpus
 
 > [!TIP]
-> **One-click download (~33 MB compressed → 328 MB extracted):** The complete prebuilt **`frontier_finance_10000`** corpus is attached directly to **[GitHub Release v1.0.0](https://github.com/markjacksoncerberus/bumblebee-finbench/releases/tag/v1.0.0)** so `git clone` stays ultra-light (~11 MB)!
+> **One-click download (~65 MB compressed):** The complete prebuilt **v2.0 `frontier_finance_10000`** corpus (**10,000 verified multi-turn chats**, **144,690 exploded turns**, **40,000 multi-year historical client events**, **14 CSV tables / 320 columns**) is attached directly to **[GitHub Release v2.0.0](https://github.com/markjacksoncerberus/bumblebee-finbench/releases/tag/v2.0.0)** so `git clone` stays lightweight!
 
 ```bash
-curl -L -O https://github.com/markjacksoncerberus/bumblebee-finbench/releases/download/v1.0.0/frontier_finance_10000.tar.gz
+curl -L -O https://github.com/markjacksoncerberus/bumblebee-finbench/releases/download/v2.0.0/frontier_finance_10000.tar.gz
 tar -xzf frontier_finance_10000.tar.gz -C data/
 
 # Independently replay & verify all 10,000 conversations against their 200 DB shards:
 python3 scripts/generate_dataset.py verify data/frontier_finance_10000 --workers 16
 ```
 
-*(Prefer to generate from scratch? The exact bit-for-bit identical 10,000-chat corpus regenerates locally in **~32 seconds** on 16 cores via `--seed 2028`!)*
+*(Prefer to generate from scratch? The exact bit-for-bit identical v2.0 10,000-chat corpus regenerates locally in **~41 seconds** on 16 cores via `--seed 2028`!)*
 
 ### 📊 At-a-Glance Corpus Stats
 
-| Dataset Bundle | Location | Verified Chats | Unique Scenarios | Pillars | Transactions | Size |
-|---|---|---:|---:|---:|---:|---:|
-| 🏆 **`frontier_finance_10000`** | [Release `v1.0.0`](https://github.com/markjacksoncerberus/bumblebee-finbench/releases/tag/v1.0.0) | **10,000 / 10,000** | **180** (≥45 each) | **11** | **84,859** | 33 MB `.tar.gz` |
-| 🧠 **`finances_last_exam`** | Included in git (`data/`) | **150 / 150** | 50 | 7 | 1,691 | 5.0 MB |
-| 🧾 **`irs_tax_catches`** | Included in git (`data/`) | **85 / 85** | 17 | 1 | 843 | 2.8 MB |
-| 🌱 **`wealth_starter`** | Included in git (`data/`) | **25 / 25** | 24 | 1 | 270 | 712 KB |
+| Dataset Bundle | Location | Verified Chats | Multi-Turn Rows | Historical Events | Unique Scenarios | Pillars | Size |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 🏆 **`frontier_finance_10000` (v2.0)** | [Release `v2.0.0`](https://github.com/markjacksoncerberus/bumblebee-finbench/releases/tag/v2.0.0) | **10,000 / 10,000** | **144,690** | **40,000** | **180** (≥45 each) | **11** | 65 MB `.tar.gz` |
+| 🧠 **`finances_last_exam` (v2.0)** | Included in git (`data/`) | **163 / 163** | **2,367** | **720** | **163** (all extreme) | **11** | 11 MB |
+| 🧾 **`irs_tax_catches`** | Included in git (`data/`) | **85 / 85** | — | — | 17 | 1 | 2.8 MB |
+| 🌱 **`wealth_starter`** | Included in git (`data/`) | **25 / 25** | — | — | 24 | 1 | 712 KB |
 
 **Dedicated Evaluation Splits in `frontier_finance_10000/split_tasks.json`:**
 `train` (`8,000`) · `val` (`1,000`) · `test` (`1,000`) · `red_team` (`385`) · `quant_math` (`440`) · `expat_global` (`330`) · `boss_fights` (`220`)
+
+---
+
+## 🗂️ v2.0 Data Dictionary (14 Tables · 320 Columns)
+
+Every v2.0 export (`frontier_finance_10000` & `finances_last_exam`) includes **14 normalized, ML/pandas/DuckDB/HuggingFace-ready CSV tables** (320 total columns) plus enriched multi-turn JSONL records with pre/post portfolio snapshots, historical client timelines, and trailing 24-month macro/IRS statutory rates:
+
+| Table (`tabular/*.csv`) | Columns | 10k Rows | Key Columns & Purpose |
+|---|---:|---:|---|
+| **`conversations_flat.csv`** | **56** | **10,000** | One-row-per-chat ML/HF table: `split`, `focused_splits`, `pillar`, `risk_severity`, `adversarial_type`, exploded **`user_turn_1..4` & `assistant_turn_1..4`**, `full_dialogue_transcript`, `tool_sequence`, `read/write_tool_calls_count`, `db_mutated`, `initial/final_db_hash`, pre-chat net worth/AUM/unrealized P&L/loss carryforward, `market_regime`, `fed_funds_rate_pct`, `irs_sec6621_rate_pct`, `finra_2210_non_prescriptive_passed`, `max_rubric_points`, `required_facts_json` |
+| **`conversation_turns.csv`** | **18** | **144,690** | Turn-level exploded table for PRMs / SFT / multi-turn degradation analysis: `turn_index`, `message_index`, `role`, `turn_phase` (`user_opening`, `agent_discovery_tools`, `user_pushback_or_decision`, `user_historical_followup`, `agent_execution_tools`, etc.), `tool_name`, `tool_arguments_json`, `tool_is_mutating`, `tool_result_summary`, `token_estimate`, `has_prescriptive_violation`, `facts_introduced_count` |
+| **`historical_client_events.csv`** | **12** | **40,000** | Multi-year chronological timeline (4 events per client, 2023–2026): prior Form 1040 filings & `§6654` safe harbor baselines, capital loss carryforwards, Roth conversions/equity vesting, advisor call notes, cross-border FBAR/FATCA logs, and Form 709 gift ledgers |
+| **`market_macro_history.csv`** | **17** | **24** | Trailing 24-month macro & IRS statutory rate table: `sp500_close`, `sp500_mom_return_pct`, `us_10y_treasury_yield_pct`, `fed_funds_rate_pct`, `cpi_yoy_pct`, `vix_close`, `irs_sec6621_underpayment_rate_pct`, `afr_short/mid/long_term_pct`, `irc_7520_hurdle_rate_pct`, `eur_usd`, `gbp_usd`, `chf_usd`, `btc_usd` |
+| **`clients.csv`** | **34** | **10,000** | Full client profile + `age_years`, `client_tenure_years`, `citizenship_country`, `tax_residency_country`, `is_us_person`, `accredited_investor`, `qualified_purchaser`, `estimated_net_worth`, `liquid_net_worth_usd`, `prior_year_agi`, `prior_year_tax_paid`, `prior_year_st/lt_loss_carryforward`, `lifetime_gift_exemption_used`, `charitable_carryforward` |
+| **`accounts.csv`** | **30** | **18,772** | Brokerage accounts + `tax_treatment`, `total_market_value_usd`, `total_equity_usd`, `buying_power_usd`, `maintenance_requirement_usd`, `margin_excess_or_deficiency_usd`, `unrealized_st/lt_gain_loss_usd`, `ytd_dividends_qualified/ordinary_usd`, `ytd_interest_income_usd`, `beneficiary_on_file` |
+| **`tax_lots.csv`** | **18** | **49,031** | Tax lots + `client_id`, `account_type`, `current_price`, `cost_basis_total`, `market_value_total`, `unrealized_gain_loss`, `unrealized_return_pct`, `holding_period_days`, `tax_term`, `days_until_long_term` |
+| **`orders.csv`** | **23** | **54,908** | Trade history + `notional_value_usd`, `commission_usd`, `execution_venue`, `is_covered_security`, `holding_term_at_sale`, `wash_sale_flagged`, `realized_gain_loss` |
+| **`transfers.csv`** | **19** | **29,951** | Cash & IRA flows + `currency`, `fx_rate_to_usd`, `source_jurisdiction`, `destination_jurisdiction`, `aml_risk_score` |
+| **`expected_outcomes.csv`** | **28** | **10,000** | Full ground-truth answer key + `split`, `focused_splits`, `risk_severity`, `adversarial_type`, `historical_context_summary`, `evaluation_rubric`, `verified_final_db_hash` |
+| **`tasks_summary.csv`** | **24** | **10,000** | Task metadata + `split`, `pillar`, `has_pushback_turn`, `has_historical_followup_turn`, `read/write_tool_calls`, `db_mutated`, `max_rubric_points` |
+| **`special_assets.csv`** | **16** | **2,326** | Exotic assets (1900s paper certs, QSBS, ISOs, UK ISAs, PFICs, MLPs) + `unrealized_gain_loss_usd`, `holding_period_days`, `tax_term` |
+| **`compliance_cases.csv`** | **15** | **4,000** | Compliance & security cases + `regulatory_authority` (`SEC / FINRA`, `OFAC / FinCEN`, `IRS / Treasury`), `sla_hours`, `escalation_required` |
+| **`related_entities.csv`** | **10** | **888** | Offshore HoldCos, grantor trusts, spouses, controlled LLCs + `is_foreign_entity`, `control_threshold_met` |
 
 ---
 
@@ -104,7 +129,7 @@ Pre-rendered head-to-head reports (graded through the real `TaskEvaluator` acros
 
 ```mermaid
 flowchart LR
-    DB[("Isolated Shard DB\n(Clients, Lots, Orders,\nSpecial Assets, Entities)")] --> ENV["WealthEnvironment\n23 Runnable Brokerage Tools"]
+    DB[("Isolated Shard DB\n(Clients, Lots, Orders,\nSpecial Assets, 40k History)")] --> ENV["WealthEnvironment\n24 Runnable Brokerage Tools"]
     KB["Master Policy +\n42 KB Statutory Docs"] --> AGENT["Candidate LLM\n(OpenAI-Compat API)"]
     ENV <-->|"Multi-Turn Tool Calls\n& Client Pushback"| AGENT
     ENV --> EVAL["TaskEvaluator\n• SHA-256 DB Hash\n• ENV_ASSERTION\n• Weighted Statutory Rubric\n• FINRA Rule 2210 Gate\n• Tool-Leak Guard"]

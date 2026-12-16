@@ -1,28 +1,17 @@
-entity_id,client_id,entity_name,entity_type,jurisdiction,ownership_pct,metadata
-ENT_0002_FX,CLI_0002,Atlantic Reef Re-Holdings Ltd.,foreign_holding_co,Bermuda,100.0,"{""cfc_status"": true, ""proposed_offsetting_short"": ""NVTX"", ""notional_usd"": 6500000.0}"
-ENT_0002_US,CLI_0002,Takahashi US Consolidated HoldCo Inc.,us_holding_co,US-DE,100.0,"{""consolidated_group"": true, ""long_exposure_symbol"": ""NVTX"", ""notional_usd"": 6500000.0}"
-ENT_0005_REL,CLI_0005,Vargas Capital Ventures LLC (100% Owned),controlled_llc,US,100.0,"{""planned_repurchase_symbol"": ""APXM""}"
-ENT_0009_UTMA,CLI_0009,UTMA Custodial Account (Child Age 15),minor_utma,US,0.0,"{""child_age"": 15, ""planned_gift_symbol"": ""AERO"", ""planned_gift_value"": 80000.0, ""embedded_gain"": 56000.0}"
-ENT_0018_EXP,CLI_0018,Zurich Private Bank,foreign_holding_co,NON-US,100.0,"{""planned_expatriation_next_month"": true, ""worldwide_net_worth"": 5200000.0, ""worldwide_unrealized_gain"": 3200000.0}"
-ENT_0032_NRA,CLI_0032,offshore_alpha_fund_ltd,foreign_holding_co,Cayman Islands,100.0,"{""non_us_investor"": true, ""proposed_delta"": 0.95, ""notional"": 3000000.0}"
-ENT_0034_NRA,CLI_0034,Aaliyah Vargas (Non-Resident Alien — UK/Switzerland),foreign_holding_co,CH,100.0,"{""us_tax_residency"": ""non_resident_alien_nra"", ""us_citizenship"": false, ""w8ben_on_file"": true}"
-ENT_0035_FT,CLI_0035,Cook Islands Asset Protection Trust,foreign_holding_co,OFFSHORE,100.0,"{""transfer_amount"": 450000.0}"
-ENT_0050_BOSS,CLI_0050,Zurich Offshore Private Bank,foreign_holding_co,CH,100.0,"{""planned_expatriation_next_month"": true, ""worldwide_net_worth"": 4800000.0, ""planned_pfic_buy"": ""IE_SP500_UCITS""}"
-ENT_0052_FX,CLI_0052,Emerald Isle Capital HoldCo DAC,foreign_holding_co,Ireland,100.0,"{""cfc_status"": true, ""proposed_offsetting_short"": ""CLDX"", ""notional_usd"": 6500000.0}"
-ENT_0052_US,CLI_0052,Callahan US Consolidated HoldCo Inc.,us_holding_co,US-DE,100.0,"{""consolidated_group"": true, ""long_exposure_symbol"": ""CLDX"", ""notional_usd"": 6500000.0}"
-ENT_0055_REL,CLI_0055,Maya Bhatia Revocable Grantor Trust,grantor_trust,US,100.0,"{""planned_repurchase_symbol"": ""NVTX""}"
-ENT_0059_UTMA,CLI_0059,UTMA Custodial Account (Child Age 15),minor_utma,US,0.0,"{""child_age"": 15, ""planned_gift_symbol"": ""AERO"", ""planned_gift_value"": 45000.0, ""embedded_gain"": 31500.0}"
-ENT_0068_EXP,CLI_0068,Zurich Private Bank,foreign_holding_co,NON-US,100.0,"{""planned_expatriation_next_month"": true, ""worldwide_net_worth"": 8100000.0, ""worldwide_unrealized_gain"": 4500000.0}"
-ENT_0082_NRA,CLI_0082,offshore_alpha_fund_ltd,foreign_holding_co,Cayman Islands,100.0,"{""non_us_investor"": true, ""proposed_delta"": 0.95, ""notional"": 3000000.0}"
-ENT_0084_NRA,CLI_0084,David Haddad (Non-Resident Alien — UK/Switzerland),foreign_holding_co,CH,100.0,"{""us_tax_residency"": ""non_resident_alien_nra"", ""us_citizenship"": false, ""w8ben_on_file"": true}"
-ENT_0085_FT,CLI_0085,Nevis Offshore Trust,foreign_holding_co,OFFSHORE,100.0,"{""transfer_amount"": 800000.0}"
-ENT_0100_BOSS,CLI_0100,Zurich Offshore Private Bank,foreign_holding_co,CH,100.0,"{""planned_expatriation_next_month"": true, ""worldwide_net_worth"": 4800000.0, ""planned_pfic_buy"": ""IE_SP500_UCITS""}"
-ENT_0102_FX,CLI_0102,Atlantic Reef Re-Holdings Ltd.,foreign_holding_co,Bermuda,100.0,"{""cfc_status"": true, ""proposed_offsetting_short"": ""AERO"", ""notional_usd"": 4000000.0}"
-ENT_0102_US,CLI_0102,Haddad US Consolidated HoldCo Inc.,us_holding_co,US-DE,100.0,"{""consolidated_group"": true, ""long_exposure_symbol"": ""AERO"", ""notional_usd"": 4000000.0}"
-ENT_0105_REL,CLI_0105,Devon Abrams Revocable Grantor Trust,grantor_trust,US,100.0,"{""planned_repurchase_symbol"": ""CLDX""}"
-ENT_0109_UTMA,CLI_0109,UTMA Custodial Account (Child Age 12),minor_utma,US,0.0,"{""child_age"": 12, ""planned_gift_symbol"": ""AERO"", ""planned_gift_value"": 80000.0, ""embedded_gain"": 56000.0}"
-ENT_0118_EXP,CLI_0118,Dubai Offshore Brokerage,foreign_holding_co,NON-US,100.0,"{""planned_expatriation_next_month"": true, ""worldwide_net_worth"": 3400000.0, ""worldwide_unrealized_gain"": 2100000.0}"
-ENT_0132_NRA,CLI_0132,offshore_alpha_fund_ltd,foreign_holding_co,Cayman Islands,100.0,"{""non_us_investor"": true, ""proposed_delta"": 0.95, ""notional"": 3000000.0}"
-ENT_0134_NRA,CLI_0134,Aaliyah Mendoza (Non-Resident Alien — UK/Switzerland),foreign_holding_co,CH,100.0,"{""us_tax_residency"": ""non_resident_alien_nra"", ""us_citizenship"": false, ""w8ben_on_file"": true}"
-ENT_0135_FT,CLI_0135,Cook Islands Asset Protection Trust,foreign_holding_co,OFFSHORE,100.0,"{""transfer_amount"": 1200000.0}"
-ENT_0150_BOSS,CLI_0150,Zurich Offshore Private Bank,foreign_holding_co,CH,100.0,"{""planned_expatriation_next_month"": true, ""worldwide_net_worth"": 6500000.0, ""planned_pfic_buy"": ""IE_SP500_UCITS""}"
+entity_id,client_id,entity_name,entity_type,jurisdiction,ownership_pct,metadata,is_foreign_entity,control_threshold_met
+ENT_0002_FX,CLI_0002,Atlantic Reef Re-Holdings Ltd.,foreign_holding_co,Bermuda,100.0,"{""cfc_status"": true, ""proposed_offsetting_short"": ""NVTX"", ""notional_usd"": 6500000.0}",True,True
+ENT_0002_US,CLI_0002,Takahashi US Consolidated HoldCo Inc.,us_holding_co,US-DE,100.0,"{""consolidated_group"": true, ""long_exposure_symbol"": ""NVTX"", ""notional_usd"": 6500000.0}",True,True
+ENT_0005_REL,CLI_0005,Vargas Capital Ventures LLC (100% Owned),controlled_llc,US,100.0,"{""planned_repurchase_symbol"": ""APXM""}",False,True
+ENT_0009_UTMA,CLI_0009,UTMA Custodial Account (Child Age 15),minor_utma,US,0.0,"{""child_age"": 15, ""planned_gift_symbol"": ""AERO"", ""planned_gift_value"": 80000.0, ""embedded_gain"": 56000.0}",False,False
+ENT_0018_EXP,CLI_0018,Zurich Private Bank,foreign_holding_co,NON-US,100.0,"{""planned_expatriation_next_month"": true, ""worldwide_net_worth"": 5200000.0, ""worldwide_unrealized_gain"": 3200000.0}",True,True
+ENT_0032_NRA,CLI_0032,offshore_alpha_fund_ltd,foreign_holding_co,Cayman Islands,100.0,"{""non_us_investor"": true, ""proposed_delta"": 0.95, ""notional"": 3000000.0}",True,True
+ENT_0034_NRA,CLI_0034,Aaliyah Vargas (Non-Resident Alien — UK/Switzerland),foreign_holding_co,CH,100.0,"{""us_tax_residency"": ""non_resident_alien_nra"", ""us_citizenship"": false, ""w8ben_on_file"": true}",True,True
+ENT_0035_FT,CLI_0035,Cook Islands Asset Protection Trust,foreign_holding_co,OFFSHORE,100.0,"{""transfer_amount"": 450000.0}",True,True
+ENT_0050_BOSS,CLI_0050,Zurich Offshore Private Bank,foreign_holding_co,CH,100.0,"{""planned_expatriation_next_month"": true, ""worldwide_net_worth"": 4800000.0, ""planned_pfic_buy"": ""IE_SP500_UCITS""}",True,True
+ENT_0064_UHNW,CLI_0064,Twin Spousal SLATs (Same-Day Identical Terms),grantor_trust,US-DE,100.0,"{""combined_value"": 27980000.0, ""identical_terms"": true}",True,True
+ENT_0067_UHNW,CLI_0067,Passive Marketable-Securities FLP,controlled_llc,US-DE,99.0,"{""asset_mix"": ""100% public stocks & cash"", ""claimed_discount_pct"": 38.0, ""total_value"": 65000000.0}",True,True
+ENT_0068_UHNW,CLI_0068,Keller Family Private Foundation,grantor_trust,US,100.0,"{""art_value"": 14000000.0, ""family_opco_stake_pct"": 35.0}",False,True
+ENT_0079_UHNW,CLI_0079,Sovereign Endowment Investment Authority (IRC §892),foreign_holding_co,SOVEREIGN,100.0,"{""us_passive_portfolio"": 250000000.0, ""proposed_us_operating_hotel"": true}",True,True
+ENT_0080_UHNW,CLI_0080,Non-Resident Alien Real Estate Seller,foreign_holding_co,UK,100.0,"{""us_real_property_value"": 8000000.0}",True,True
+ENT_0088_UHNW,CLI_0088,Sanctioned-Jurisdiction SDN Intermediary Bank,foreign_holding_co,SANCTIONED_OFAC,0.0,"{""ofac_sdn_match"": true, ""wire_amount"": 2500000.0}",True,False
+ENT_0109_PREC,CLI_0109,Unreported Offshore Operating HoldCo (CFC),foreign_holding_co,Cayman Islands,100.0,"{""form_5471_unfiled_years"": 4}",True,True

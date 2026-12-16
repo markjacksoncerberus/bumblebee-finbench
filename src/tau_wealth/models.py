@@ -45,6 +45,17 @@ class Client:
     filing_status: str = "single"  # single | married_filing_jointly
     estimated_magi: float = 120000.0
     realized_net_cap_gain_loss_ytd: float = 0.0
+    citizenship_country: str = "US"
+    tax_residency_country: str = "US"
+    accredited_investor: bool = True
+    qualified_purchaser: bool = False
+    estimated_net_worth: float = 0.0
+    prior_year_agi: float = 0.0
+    prior_year_tax_paid: float = 0.0
+    prior_year_st_loss_carryforward: float = 0.0
+    prior_year_lt_loss_carryforward: float = 0.0
+    lifetime_gift_exemption_used: float = 0.0
+    charitable_carryforward: float = 0.0
 
 
 @dataclass
@@ -188,6 +199,22 @@ class RelatedEntity:
 
 
 @dataclass
+class HistoricalEvent:
+    """Multi-year client historical timeline event (prior tax filings, carryforwards, RMDs, advisor notes, life events)."""
+    event_id: str
+    client_id: str
+    event_date: str  # YYYY-MM-DD
+    tax_year: int
+    event_category: str  # prior_tax_filing | capital_loss_carryforward | prior_rmd | prior_roth_conversion | equity_vesting | advisor_call_note | life_event | cross_border_residency_log | market_rebalance
+    event_title: str
+    amount_usd: float
+    jurisdiction: str
+    tax_relevance_tag: str
+    summary: str
+    metadata: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
 class WealthDB:
     reference_date: str  # YYYY-MM-DD, "today" in the simulated brokerage
     clients: dict[str, Client] = field(default_factory=dict)
@@ -200,6 +227,7 @@ class WealthDB:
     compliance_cases: dict[str, ComplianceCase] = field(default_factory=dict)
     special_assets: dict[str, SpecialAsset] = field(default_factory=dict)
     related_entities: dict[str, RelatedEntity] = field(default_factory=dict)
+    historical_events: dict[str, HistoricalEvent] = field(default_factory=dict)
     next_id_counters: dict[str, int] = field(
         default_factory=lambda: {
             "order": 1000,
@@ -236,6 +264,11 @@ class WealthDB:
                 k: {**v.__dict__, "metadata": dict(v.metadata)}
                 for k, v in sorted(self.related_entities.items())
             }
+        if self.historical_events:
+            out["historical_events"] = {
+                k: {**v.__dict__, "metadata": dict(v.metadata)}
+                for k, v in sorted(self.historical_events.items())
+            }
         return out
 
     @classmethod
@@ -255,6 +288,9 @@ class WealthDB:
             special_assets={k: SpecialAsset(**v) for k, v in data.get("special_assets", {}).items()},
             related_entities={
                 k: RelatedEntity(**v) for k, v in data.get("related_entities", {}).items()
+            },
+            historical_events={
+                k: HistoricalEvent(**v) for k, v in data.get("historical_events", {}).items()
             },
             next_id_counters=dict(
                 data.get(

@@ -1,0 +1,8 @@
+# KB-037: Institutional Market Structure & Securities Law (Reg U, Rule 144, §16(b), 13D/HSR, Margin, Fixed Income, Aviation)
+
+- **Fed Reg U (SBLOC Purpose-Loan Ban):** Non-purpose Securities-Based Lines of Credit (SBLOCs) CANNOT be used to purchase or carry marginable securities.
+- **SEC Rule 144 & 10b5-1:** Affiliates selling restricted/control stock face 6-month holding periods, Form 144 filings, 90-day volume limits (greater of 1% shares outstanding or 4-week ADTV), and 90–120 day Rule 10b5-1 cooling-off periods.
+- **Exchange Act Section 16(b):** Strict-liability disgorgement of short-swing profits from any non-exempt purchase and sale within 6 months by officers, directors, or >10% holders.
+- **Schedule 13D & HSR Antitrust:** Crossing 5% voting ownership triggers Schedule 13D within **5 business days** for active holders; large acquisitions above ~$126M also trigger Hart-Scott-Rodino (HSR) antitrust waiting periods.
+- **Private Jet / Aviation (§280F / §274(e)(2) / SIFL):** Requires >50% qualified business use (and >=25% non-5%-owner business use) for accelerated depreciation; entertainment flights face §274(e)(2) disallowance above SIFL imputed income and recapture if business use drops.
+- **Institutional Portfolio Comparisons:** Portfolio Margin vs. Reg T (gap/liquidation risk); ETF vs. Mutual Fund vs. CEF vs. SMA; Private Credit Interval Fund 5% quarterly tender gates & appraisal lag; T-Bill vs. Muni Tax-Equivalent Yield (state exemption vs. triple-exempt); Bond duration/convexity vs. T-Bill reinvestment risk; M&A cash boot (§356) & spinoff basis allocation (§358); Concentrated Stock 4-way monetization (Collar vs. Exchange Fund vs. CRT vs. Direct Sale).

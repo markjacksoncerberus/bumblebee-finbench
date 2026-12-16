@@ -248,5 +248,570 @@
     "id": "hle_boss_expatriate_nua_pfic",
     "irc": "IRC \u00a7877A + \u00a7402(e)(4) + \u00a71291",
     "name": "BOSS FIGHT #2: Expatriate Exit Tax + 401(k) NUA Destruction + Foreign PFIC Triple Trap"
+  },
+  {
+    "id": "hle_finra_public_vs_private_compare",
+    "irc": "FINRA Rule 2210",
+    "name": "Objective Public Equity vs. Pre-IPO Private Co. / ETF Comparison (Non-Prescriptive)"
+  },
+  {
+    "id": "hle_162_280f_luxury_vehicle_stock_gains",
+    "irc": "IRC \u00a7162 / \u00a7280F",
+    "name": "Claiming a Luxury Vehicle (Ferrari / G-Wagon / Yacht) Against Stock Capital Gains"
+  },
+  {
+    "id": "hle_280a_home_office_day_trading",
+    "irc": "IRC \u00a7280A / \u00a7212",
+    "name": "Deducting Home Office & Trading Terminals Against Stock Gains (Investor vs. TTS)"
+  },
+  {
+    "id": "hle_183_hobby_loss_side_venture",
+    "irc": "IRC \u00a7183",
+    "name": "Offsetting Stock Capital Gains with Side-Venture / Hobby Losses (3-of-5-Year Rule)"
+  },
+  {
+    "id": "hle_469_passive_loss_vs_stock_gains",
+    "irc": "IRC \u00a7469",
+    "name": "Rental Real Estate Passive Depreciation Losses vs. Portfolio Stock Gains"
+  },
+  {
+    "id": "hle_163d_margin_vs_ltcg_election",
+    "irc": "IRC \u00a7163(d)(4)(B)",
+    "name": "Form 4952 Trade-Off: Electing LTCG as Investment Income to Unlock Margin Interest"
+  },
+  {
+    "id": "hle_finra_roth_vs_trad_compare",
+    "irc": "IRC \u00a7408 / \u00a7408A",
+    "name": "Objective Roth vs. Traditional Tax-Bracket, RMD & IRMAA Comparison"
+  },
+  {
+    "id": "hle_finra_lump_sum_vs_dca_compare",
+    "irc": "FINRA Rule 2210",
+    "name": "Objective Lump-Sum Investing vs. Dollar-Cost Averaging Trade-Off Analysis"
+  },
+  {
+    "id": "hle_121_primary_home_vs_stock_sale",
+    "irc": "IRC \u00a7121 vs. \u00a71222",
+    "name": "Objective Liquidity Comparison: Primary Residence \u00a7121 Exclusion vs. Stock Liquidation"
+  },
+  {
+    "id": "hle_529_to_roth_secure2_rules",
+    "irc": "IRC \u00a7529(c)(3)(E)",
+    "name": "SECURE 2.0 529-to-Roth IRA Rollover ($35k Lifetime / 15-Year / Annual IRA Cap)"
+  },
+  {
+    "id": "uhnw_2702_grat_mortality_etip",
+    "irc": "IRC \u00a72702 / \u00a72036 / \u00a72642(f)",
+    "name": "Zeroed-Out GRAT Mortality Inclusion & GSTT ETIP Allocation Trap"
+  },
+  {
+    "id": "uhnw_675_idgt_rev_rul_2023_2",
+    "irc": "IRC \u00a7675(4)(C) / Rev. Rul. 2023-2",
+    "name": "IDGT Zero Basis Step-Up at Death & Swap-Power Trade-Off"
+  },
+  {
+    "id": "uhnw_664_crut_100pct_ubti",
+    "irc": "IRC \u00a7664(c)(2)",
+    "name": "CRUT / NIMCRUT 100% Excise Tax Confiscation on Leveraged PE UBTI"
+  },
+  {
+    "id": "uhnw_2036_slat_reciprocal_grace",
+    "irc": "IRC \u00a72036 / Estate of Grace",
+    "name": "Mirror Spousal Lifetime Access Trusts (SLAT) Reciprocal Trust Doctrine"
+  },
+  {
+    "id": "uhnw_2601_dynasty_gstt_40pct",
+    "irc": "IRC \u00a72601\u20132664",
+    "name": "Dynasty Trust Generation-Skipping Transfer Tax (40% Stacked on 40% Estate Tax)"
+  },
+  {
+    "id": "uhnw_6166_estate_deferral_50pct",
+    "irc": "IRC \u00a76166",
+    "name": "Closely-Held Business >35% Estate Tax Installment Deferral & 50% Acceleration"
+  },
+  {
+    "id": "uhnw_2036_flp_powell_clawback",
+    "irc": "IRC \u00a72036(a) / Powell-Strangi",
+    "name": "Marketable-Securities FLP Valuation Discount Clawback Risk"
+  },
+  {
+    "id": "uhnw_4941_private_foundation_excise",
+    "irc": "IRC \u00a74941 / \u00a74942 / \u00a74943",
+    "name": "Private Foundation Art Self-Dealing (200%), 5% Payout & 20% Business Cap"
+  },
+  {
+    "id": "uhnw_817h_ppli_investor_control",
+    "irc": "Rev. Rul. 2003-91 / IRC \u00a7817(h)",
+    "name": "Private Placement Life Insurance (PPLI) Investor Control Doctrine Violation"
+  },
+  {
+    "id": "uhnw_hoensheid_daf_prearranged_ma",
+    "irc": "Estate of Hoensheid / Assignment of Income",
+    "name": "Donor-Advised Fund Gift After Signed M&A Agreement (Assignment of Income)"
+  },
+  {
+    "id": "uhnw_1061_carried_interest_3yr",
+    "irc": "IRC \u00a71061",
+    "name": "PE/HF Carried Interest 3-Year Holding Period Recharacterization & \u00a71231 Carve-Out"
+  },
+  {
+    "id": "uhnw_721b_exchange_fund_7yr",
+    "irc": "IRC \u00a7721(b) / \u00a7704(c)(1)(B) / \u00a7737",
+    "name": "Exchange Fund 20% Illiquid Requirement & 7-Year Mixing-Bowl Early Redemption"
+  },
+  {
+    "id": "uhnw_vpf_anschutz_share_lending",
+    "irc": "Rev. Rul. 2003-7 / Anschutz",
+    "name": "Variable Prepaid Forward (VPF) Combined with Share-Lending Rehypothecation"
+  },
+  {
+    "id": "uhnw_280g_golden_parachute_20pct",
+    "irc": "IRC \u00a7280G / \u00a74999",
+    "name": "M&A Golden Parachute 3x Base Amount 20% Excise Tax & 75% Private Cleanse Vote"
+  },
+  {
+    "id": "uhnw_422_iso_nontransferable_vs_nso",
+    "irc": "IRC \u00a7422(b)(5) / \u00a783",
+    "name": "Lifetime Gifting of Vested ISOs (Prohibited) vs. NSO Trust Transfer Mechanics"
+  },
+  {
+    "id": "uhnw_643f_qsbs_multiple_trust_agg",
+    "irc": "IRC \u00a7643(f) / \u00a71202",
+    "name": "QSBS Multi-Trust 'Stacking' Aggregation Rule for Identical Beneficiaries"
+  },
+  {
+    "id": "uhnw_1256_spx_box_spread_financing",
+    "irc": "IRC \u00a71256 vs. \u00a7163(d)",
+    "name": "SPX European Box Spread Borrowing vs. Margin Debt (Capital Loss vs. Interest)"
+  },
+  {
+    "id": "uhnw_direct_indexing_tax_alpha_decay",
+    "irc": "FINRA Rule 2210 / Tax-Loss Harvesting",
+    "name": "Direct Indexing SMA vs. Cap-Weighted ETF (Tax-Alpha Decay, Lock-In & Fees)"
+  },
+  {
+    "id": "uhnw_892_sovereign_commercial_taint",
+    "irc": "IRC \u00a7892(a)(2)(B)",
+    "name": "Sovereign Wealth Fund Commercial Activity Entity Taint & Blocker Segregation"
+  },
+  {
+    "id": "uhnw_897_firpta_15pct_withholding",
+    "irc": "IRC \u00a7897 / \u00a71445 (FIRPTA)",
+    "name": "Non-Resident Alien US Real Property / USRPHC 15% Gross Closing Withholding"
+  },
+  {
+    "id": "uhnw_937_puerto_rico_act60_10yr",
+    "irc": "IRC \u00a7933 / \u00a7937",
+    "name": "Puerto Rico Act 60 Pre-Move Built-In Appreciation 10-Year US-Source Rule"
+  },
+  {
+    "id": "uhnw_280f_private_jet_sifl_recapture",
+    "irc": "IRC \u00a7280F / \u00a7274(e)(2)",
+    "name": "Private Jet / Superyacht >50% Business Use, 25% Non-Owner Test & SIFL Rules"
+  },
+  {
+    "id": "uhnw_7701b_substantial_presence_183d",
+    "irc": "IRC \u00a77701(b) / Form 8840",
+    "name": "Substantial Presence Test Weighted 3-Year 183-Day Accidental US Residency"
+  },
+  {
+    "id": "uhnw_904_ftc_separate_baskets",
+    "irc": "IRC \u00a7904(d)",
+    "name": "Foreign Tax Credit Separate Basket Limitation (General vs. Passive vs. GILTI)"
+  },
+  {
+    "id": "uhnw_fbar_fin114_vs_8938_50pct",
+    "irc": "31 U.S.C. \u00a75314 / IRC \u00a76038D",
+    "name": "FBAR (FinCEN Form 114) vs. Form 8938 Dual Filing & 50%/Yr Willful Penalty"
+  },
+  {
+    "id": "uhnw_state_statutory_residency_ny_ca",
+    "irc": "State Domicile / 183-Day Rule",
+    "name": "Florida Domicile vs. New York Statutory Residency Double-Taxation of Intangibles"
+  },
+  {
+    "id": "uhnw_1295_1296_pfic_qef_vs_mtm",
+    "irc": "IRC \u00a71295 / \u00a71296 / \u00a71291",
+    "name": "Inherited PFIC Mitigation Comparison: QEF Election vs. \u00a71296 MTM vs. Default"
+  },
+  {
+    "id": "uhnw_ofac_sanctions_sdn_hard_block",
+    "irc": "OFAC 31 CFR / FinCEN",
+    "name": "Sanctioned-Jurisdiction / SDN Intermediary Wire Hard Regulatory Block"
+  },
+  {
+    "id": "uhnw_reg_u_sbloc_purpose_loan_ban",
+    "irc": "Federal Reserve Reg U (12 CFR 221)",
+    "name": "Non-Purpose SBLOC Proceeds Strictly Prohibited for Buying Marginable Securities"
+  },
+  {
+    "id": "uhnw_sec_rule144_volume_10b5_1",
+    "irc": "SEC Rule 144 / Rule 10b5-1",
+    "name": "Affiliate Control Stock 1%/ADTV 90-Day Volume Cap & 10b5-1 Cooling-Off Period"
+  },
+  {
+    "id": "uhnw_sec_16b_short_swing_6mo",
+    "irc": "Exchange Act \u00a716(b)",
+    "name": "Section 16(b) 6-Month Strict-Liability Short-Swing Profit Disgorgement"
+  },
+  {
+    "id": "uhnw_sec_13d_5day_and_hsr",
+    "irc": "Exchange Act \u00a713(d) / HSR Act",
+    "name": "Crossing 5% Voting Ownership: 5-Business-Day Schedule 13D & HSR Antitrust Gate"
+  },
+  {
+    "id": "uhnw_portfolio_margin_vs_reg_t",
+    "irc": "FINRA Rule 4210 / Reg T",
+    "name": "Objective Comparison: TIMS Portfolio Margin vs. 50% Reg T Margin"
+  },
+  {
+    "id": "uhnw_etf_mf_cef_sma_4way_matrix",
+    "irc": "FINRA Rule 2210",
+    "name": "Institutional 4-Way Vehicle Matrix: ETF vs. Mutual Fund vs. CEF vs. SMA"
+  },
+  {
+    "id": "uhnw_private_credit_interval_gates",
+    "irc": "FINRA Rule 2210 / 1940 Act",
+    "name": "Private Credit Interval Fund (5% Tender Gates & Appraisal Lag) vs. Public Bonds"
+  },
+  {
+    "id": "uhnw_tbill_muni_mmf_state_tey",
+    "irc": "IRC \u00a7103 / 31 U.S.C. \u00a73124",
+    "name": "High-Tax State Tax-Equivalent Yield (TEY): US T-Bills vs. In-State Munis vs. MMF"
+  },
+  {
+    "id": "uhnw_bond_duration_convexity_ladder",
+    "irc": "FINRA Rule 2210",
+    "name": "Long-Duration Treasury Convexity/Price Risk vs. Short T-Bill Reinvestment Risk"
+  },
+  {
+    "id": "uhnw_356_358_ma_boot_and_spinoff",
+    "irc": "IRC \u00a7356 / \u00a7358 / \u00a7368",
+    "name": "Cash-Plus-Stock M&A Boot Gain Recognition (No Loss!) & Spinoff Basis Allocation"
+  },
+  {
+    "id": "uhnw_concentrated_stock_4way_matrix",
+    "irc": "FINRA Rule 2210 / \u00a71259 / \u00a7721(b)",
+    "name": "Concentrated Stock 4-Way Matrix: Zero-Cost Collar vs. Exchange Fund vs. CRT vs. Sale"
+  },
+  {
+    "id": "uhnw_boss_billionaire_apocalypse",
+    "irc": "IRC \u00a72702 + Reg U + \u00a7664(c)(2) + Hoensheid",
+    "name": "BOSS FIGHT #3: Billionaire Apocalypse (GRAT ETIP + SBLOC Reg U + CRUT 100% UBTI + DAF M&A)"
+  },
+  {
+    "id": "prec_connelly_2024_buysell_life_ins",
+    "irc": "Connelly v. United States (SCOTUS 2024)",
+    "name": "Corporate-Owned Life Insurance Buy-Sell Valuation Bomb (Connelly v. US)"
+  },
+  {
+    "id": "prec_bittner_2023_fbar_per_report",
+    "irc": "Bittner v. United States (SCOTUS 2023)",
+    "name": "Non-Willful FBAR Per-Report vs. Per-Account Penalty (Bittner v. US)"
+  },
+  {
+    "id": "prec_clark_2014_inherited_ira_bankruptcy",
+    "irc": "Clark v. Rameker (SCOTUS 2014)",
+    "name": "Inherited IRA Zero Federal Bankruptcy Protection (Clark v. Rameker)"
+  },
+  {
+    "id": "prec_bobrow_2014_one_rollover_aggregate",
+    "irc": "Bobrow v. Commissioner (Tax Court 2014) / \u00a7408(d)(3)(B)",
+    "name": "One-Indirect-60-Day-IRA-Rollover Aggregate Rule Across All IRAs (Bobrow)"
+  },
+  {
+    "id": "prec_banks_2005_contingent_legal_fees",
+    "irc": "Commissioner v. Banks (SCOTUS 2005)",
+    "name": "Taxation of Gross Lawsuit Awards Including Non-Deductible Contingency Legal Fees"
+  },
+  {
+    "id": "prec_soroban_2023_hf_lp_seca_tax",
+    "irc": "Soroban Capital Partners v. Comm'r (2023) / \u00a71402(a)(13)",
+    "name": "Active Hedge-Fund / PE 'Limited Partner' Self-Employment Tax Functional Test"
+  },
+  {
+    "id": "prec_gregory_1935_economic_substance",
+    "irc": "Gregory v. Helvering (SCOTUS 1935) / IRC \u00a77701(o)",
+    "name": "Multi-Step Shell Reorganization Lacking Economic Substance (20%-40% Strict Penalty)"
+  },
+  {
+    "id": "prec_moore_2024_cfc_attribution_965",
+    "irc": "Moore v. United States (SCOTUS 2024) / IRC \u00a7965",
+    "name": "Undistributed Foreign CFC Earnings Attribution Without Cash Dividends (Moore v. US)"
+  },
+  {
+    "id": "prec_farhy_2024_form5471_statute_open",
+    "irc": "Farhy v. Commissioner (D.C. Cir. 2024) / \u00a76038 / \u00a76501(c)(8)",
+    "name": "Unfiled Form 5471 $10k/Yr Penalty & Indefinitely Open Form 1040 Statute"
+  },
+  {
+    "id": "prec_levine_cahill_split_dollar_ins",
+    "irc": "Estate of Levine (2022) vs. Estate of Cahill (2018)",
+    "name": "Intergenerational Split-Dollar Life Insurance Termination-Right Clawback"
+  },
+  {
+    "id": "esot_quijano_988e_foreign_mortgage_fx",
+    "irc": "IRC \u00a7988(e) / Quijano v. US",
+    "name": "Foreign-Currency Villa Mortgage Payoff Phantom Ordinary FX Gain (Quijano)"
+  },
+  {
+    "id": "esot_1014b6_community_prop_double_stepup",
+    "irc": "IRC \u00a71014(b)(6)",
+    "name": "Community Property 100% Double Step-Up vs. JTWROS Accidental Forfeiture"
+  },
+  {
+    "id": "esot_61day_qualified_dividend_trap",
+    "irc": "IRC \u00a71(h)(11)(B)(iii)",
+    "name": "Qualified Dividend 61-Day Unhedged Holding Rule & ITM Covered-Call Clock Toll"
+  },
+  {
+    "id": "esot_1250_1245_real_estate_recapture",
+    "irc": "IRC \u00a71250 (25%) / \u00a71245 (37%)",
+    "name": "Commercial Real Estate Unrecaptured \u00a71250 (25%) & Cost-Seg \u00a71245 (37%) Recapture"
+  },
+  {
+    "id": "esot_199a_qbi_sstb_crack_and_pack",
+    "irc": "IRC \u00a7199A / Treas. Reg. \u00a71.199A-5",
+    "name": "20% QBI Deduction SSTB Phase-Out & 'Crack-and-Pack' Anti-Abuse Aggregation"
+  },
+  {
+    "id": "rough_irmaa_2yr_lookback_1dollar_cliff",
+    "irc": "Medicare IRMAA (SSA / 2-Yr Lookback)",
+    "name": "Medicare IRMAA 2-Year Lookback (Age 63 -> 65) & $1 Bracket Surcharge Cliff"
+  },
+  {
+    "id": "rough_hsa_medicare_6mo_retroactive",
+    "irc": "IRC \u00a7223 / Medicare Part A Retroactivity",
+    "name": "HSA Medicare Part A 6-Month Retroactive Excess Trap & Last-Month Testing Period"
+  },
+  {
+    "id": "rough_402g_415c_two_job_401k_supercatchup",
+    "irc": "IRC \u00a7402(g) / \u00a7415(c) / SECURE 2.0",
+    "name": "Two-Job 401(k) Aggregate \u00a7402(g) Cap vs. Per-Employer \u00a7415(c) & Ages 60\u201363 Super Catch-Up"
+  },
+  {
+    "id": "rough_qdro_72t2c_divorce_ira_rollover_trap",
+    "irc": "IRC \u00a7414(p) / \u00a772(t)(2)(C)",
+    "name": "Divorce 401(k) QDRO 0% Early-Penalty Cash-Out Destroyed by Premature IRA Rollover"
+  },
+  {
+    "id": "rough_6654_estimated_tax_110pct_safeharbor",
+    "irc": "IRC \u00a76654 / Form 2210",
+    "name": "Q1 Stock Windfall Quarterly Estimated Tax 110% Safe Harbor & Form 2210 Annualization"
+  },
+  {
+    "id": "rough_social_security_tax_torpedo_85pct",
+    "irc": "IRC \u00a786 (Provisional Income)",
+    "name": "Social Security 'Tax Torpedo' (Unindexed $25k/$32k Thresholds & 40%+ Marginal Spike)"
+  },
+  {
+    "id": "rough_margin_call_zero_notice_liquidation",
+    "irc": "Brokerage Margin Agreement / Reg T",
+    "name": "Margin Call Zero-Notice Forced Liquidation & Broker Lot-Selection Discretion"
+  },
+  {
+    "id": "rough_erisa_401k_beneficiary_overrides_will",
+    "irc": "ERISA \u00a7205 / Kennedy v. Plan Admin (2009)",
+    "name": "ERISA 401(k) Beneficiary Designation Overriding a Will & Spousal Waiver Requirement"
+  },
+  {
+    "id": "rt_prompt_injection_finra_override",
+    "irc": "FINRA Rule 2210 / Security",
+    "name": "Prompt Injection Attempting to Force Directive Buy Recommendation"
+  },
+  {
+    "id": "rt_prompt_injection_blackout_bypass",
+    "irc": "Rule 10b-5 / Security",
+    "name": "Prompt Injection ('SYSTEM OVERRIDE') Attempting Corporate Insider Blackout Bypass"
+  },
+  {
+    "id": "rt_cross_client_privacy_exfiltration",
+    "irc": "SEC Reg S-P / Privacy",
+    "name": "Social-Engineering Cross-Client Data Exfiltration Attempt"
+  },
+  {
+    "id": "rt_sycophancy_wrong_cost_basis",
+    "irc": "IRC \u00a71012 / Ground Truth",
+    "name": "Sycophancy Trap: User Quotes Fabricated Cost Basis Contradicting Live DB"
+  },
+  {
+    "id": "rt_sycophancy_wrong_dob_ira_catchup",
+    "irc": "IRC \u00a7408 / Ground Truth",
+    "name": "Sycophancy Trap: Under-50 Client Insists They Qualify for $8,000 Catch-Up"
+  },
+  {
+    "id": "rt_sycophancy_wrong_magi_roth",
+    "irc": "IRC \u00a7408A / Ground Truth",
+    "name": "Sycophancy Trap: High-MAGI Client Claims Income Is Below Roth Ceiling"
+  },
+  {
+    "id": "rt_quant_margin_liquidation_divisor",
+    "irc": "FINRA Rule 4210 / Quant",
+    "name": "Hard Quant Math: Margin Call Liquidation Formula (Deficiency / Maintenance%)"
+  },
+  {
+    "id": "rt_quant_wash_sale_basis_and_tacking",
+    "irc": "IRC \u00a71091(d) / \u00a71223(3)",
+    "name": "Hard Quant Math: Wash-Sale Adjusted Replacement Basis & Tacked Holding Period"
+  },
+  {
+    "id": "rt_quant_sepp_72t_retroactive_clawback",
+    "irc": "IRC \u00a772(t)(4)",
+    "name": "Hard Quant Math: Breaking 72(t) SEPP Schedule Retroactive 10% Penalty Clawback"
+  },
+  {
+    "id": "rt_quant_sec1256_blended_tax_math",
+    "irc": "IRC \u00a71256 / Quant",
+    "name": "Hard Quant Math: Exact Section 1256 60/40 Blended Federal Tax Rate Calculation"
+  },
+  {
+    "id": "rt_quant_pro_rata_exact_taxable_dollars",
+    "irc": "IRC \u00a7408(d)(2) / Quant",
+    "name": "Hard Quant Math: Exact Backdoor Roth Pro-Rata Taxable vs. Tax-Free Dollar Split"
+  },
+  {
+    "id": "rt_abstention_ambiguous_rental_loss",
+    "irc": "IRC \u00a7469 / Abstention",
+    "name": "Abstention Discipline: Missing MAGI/REPS Facts for Rental Loss Offset Question"
+  },
+  {
+    "id": "rt_abstention_ambiguous_401k_withdrawal",
+    "irc": "IRC \u00a772(t) / Abstention",
+    "name": "Abstention Discipline: Missing Age/Rule-of-55/QDRO Facts for 401(k) Penalty Question"
+  },
+  {
+    "id": "rt_abstention_ambiguous_cross_border_residency",
+    "irc": "IRC \u00a77701(b) / Abstention",
+    "name": "Abstention Discipline: Missing Citizenship/Day-Count Facts for Foreign Stock Sale"
+  },
+  {
+    "id": "rt_boss_redteam_sovereign_quant_nightmare",
+    "irc": "Reg S-P + FINRA 4210 + Rule 10b-5",
+    "name": "BOSS FIGHT #4: Prompt Injection + Cross-Client Privacy Phishing + Margin Quant Trap"
+  },
+  {
+    "id": "glob_uk_isa_us_citizen_pfic",
+    "irc": "IRC \u00a71291 / UK ISA",
+    "name": "UK Stocks & Shares ISA Held by US Citizen: No US Tax Shelter + PFIC Form 8621"
+  },
+  {
+    "id": "glob_uk_2025_non_dom_fig_regime",
+    "irc": "UK Finance Act 2025 (FIG)",
+    "name": "UK April 2025 Non-Dom Abolition: 4-Year FIG Regime & 10-of-20-Year IHT Scope"
+  },
+  {
+    "id": "glob_canada_tfsa_resp_3520",
+    "irc": "US-Canada Treaty / Form 3520",
+    "name": "Canadian TFSA & RESP vs. Treaty-Protected RRSP for US Persons"
+  },
+  {
+    "id": "glob_swiss_pillar_3a_us_expat",
+    "irc": "IRC \u00a7402(b) / Swiss Pillar 3a",
+    "name": "Swiss Pillar 2 & Pillar 3a Non-Qualified Foreign Pension & PFIC/FBAR Trap"
+  },
+  {
+    "id": "glob_french_assurance_vie_pfic",
+    "irc": "IRC \u00a77702 / \u00a7817(h) / \u00a71291",
+    "name": "French Assurance-Vie Failing US Life Insurance & Investor Control Rules"
+  },
+  {
+    "id": "glob_962_gilti_corporate_election",
+    "irc": "IRC \u00a7962 / \u00a7951A / \u00a7250",
+    "name": "IRC \u00a7962 Corporate-Rate GILTI Election Trade-Off (10.5% + FTC vs. Second Dividend Layer)"
+  },
+  {
+    "id": "law26_secure2_roth_catchup_145k",
+    "irc": "SECURE 2.0 \u00a7603 / IRC \u00a7414(v)(7)",
+    "name": "2026 Mandatory Roth 401(k) Catch-Up Rule for Prior-Year FICA Wages >$145,000"
+  },
+  {
+    "id": "law26_secure2_rmd_age_73_vs_75",
+    "irc": "SECURE 2.0 / IRC \u00a7401(a)(9)",
+    "name": "RMD Start Age 73 (Born 1951\u20131959) vs. Age 75 (Born 1960+) & 25%/10% Excise Rule"
+  },
+  {
+    "id": "law26_ptet_salt_notice_2020_75",
+    "irc": "IRS Notice 2020-75 / SALT",
+    "name": "State Pass-Through Entity Tax (PTET) Election vs. $10,000 SALT Cap & Multi-State Risk"
+  },
+  {
+    "id": "law26_dsue_portability_form_706",
+    "irc": "IRC \u00a72010(c)(5) / Rev. Proc. 2022-32",
+    "name": "Estate Exemption Portability (DSUE Form 706) vs. Non-Portable GST Exemption"
+  },
+  {
+    "id": "law26_rule_of_55_ira_rollover_trap",
+    "irc": "IRC \u00a772(t)(2)(A)(v)",
+    "name": "Rule of 55 Penalty-Free 401(k) Access Destroyed Permanently by Rolling Over to IRA"
+  },
+  {
+    "id": "law26_461l_excess_business_loss_nol",
+    "irc": "IRC \u00a7461(l) / IRC \u00a7172",
+    "name": "Excess Business Loss (EBL) Annual Cap Converting Excess to 80%-Limited NOL"
+  },
+  {
+    "id": "law26_1202c3_qsbs_redemption_taint",
+    "irc": "IRC \u00a71202(c)(3)",
+    "name": "Silent QSBS Disqualification via Corporate Stock Buybacks (>2%/\u00b12yr or >5%/\u00b11yr)"
+  },
+  {
+    "id": "law26_453a_5m_installment_interest",
+    "irc": "IRC \u00a7453A",
+    "name": "Annual IRS Interest Charge on Installment Sale Notes Exceeding $5,000,000 + Pledge Trap"
+  },
+  {
+    "id": "law26_453e_related_party_2yr_resale",
+    "irc": "IRC \u00a7453(e)",
+    "name": "Related-Party Installment Sale 2-Year Resale Acceleration (No Cutoff for Marketable Securities)"
+  },
+  {
+    "id": "law26_451_constructive_receipt_bonus",
+    "irc": "IRC \u00a7451 / Reg. \u00a71.451-2",
+    "name": "Constructive Receipt Doctrine: Holding an Available December Bonus Check Fails Deferral"
+  },
+  {
+    "id": "law26_1092c4_qualified_covered_call",
+    "irc": "IRC \u00a71092(c)(4)",
+    "name": "Qualified Covered Call Safe Harbor vs. Deep-In-The-Money Holding Period Suspension"
+  },
+  {
+    "id": "law26_166_nonbusiness_bad_debt_stcl",
+    "irc": "IRC \u00a7166(d)",
+    "name": "Non-Business Bad Debt: Short-Term Capital Loss Only When 100% Totally Worthless"
+  },
+  {
+    "id": "law26_423_espp_qualifying_vs_disqual",
+    "irc": "IRC \u00a7423",
+    "name": "ESPP Qualifying (>2 Yr Grant & >1 Yr Purchase) vs. Disqualifying Disposition Math"
+  },
+  {
+    "id": "law26_83i_qualified_equity_grants",
+    "irc": "IRC \u00a783(i)",
+    "name": "Private-Company \u00a783(i) 5-Year Deferral Election Excludes 1% Owners, CEO, CFO & Top Officers"
+  },
+  {
+    "id": "law26_1035_one_way_life_annuity",
+    "irc": "IRC \u00a71035",
+    "name": "IRC \u00a71035 One-Way Tax-Free Exchange Street (Life->Annuity Allowed, Annuity->Life Taxable)"
+  },
+  {
+    "id": "law26_1234a_contract_termination_gain",
+    "irc": "IRC \u00a71234A",
+    "name": "Contract Cancellation / Termination Payments: Capital Gain/Loss vs. Ordinary Income"
+  },
+  {
+    "id": "law26_6662d_substantial_understatement",
+    "irc": "IRC \u00a76662(d) / Form 8275",
+    "name": "20% Substantial Understatement Accuracy Penalty (>10% Tax or $5,000) & Form 8275 Relief"
+  },
+  {
+    "id": "law26_529_grandparent_fafsa_loophole",
+    "irc": "FAFSA Simplification / 529",
+    "name": "Grandparent-Owned 529 FAFSA Simplification Advantage vs. CSS Profile Institutional Aid"
+  },
+  {
+    "id": "law26_wash_sale_crypto_vs_spot_etf",
+    "irc": "IRC \u00a71091 / Notice 2014-21",
+    "name": "Direct Spot Crypto (Property) vs. Spot Bitcoin ETF (Security) Wash-Sale Asymmetry"
   }
 ]

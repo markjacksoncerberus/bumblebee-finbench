@@ -21,6 +21,16 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
+from .enrichment import (
+    build_historical_followup_turn,
+    classify_risk_and_attack,
+    compute_client_portfolio_snapshot,
+    current_macro_snapshot,
+    enrich_db_tabular_rows,
+    extract_turn_and_flat_rows,
+    generate_macro_history,
+    populate_client_historical_context,
+)
 from .environment import WealthEnvironment
 from .evaluator import TaskEvaluator
 from .models import (
@@ -2484,11 +2494,16 @@ def _execute_gold_conversation(
     initial_db: WealthDB,
     blueprint: dict[str, Any],
     evaluator: TaskEvaluator | None = None,
+    macro_snap: dict[str, Any] | None = None,
+    include_historical_followup: bool = False,
+    followup_rng: random.Random | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Execute a blueprint live through WealthEnvironment and auto-verify with TaskEvaluator."""
     task = blueprint["task"]
+    client_id = blueprint["client_id"]
     env = WealthEnvironment(initial_db)
     evaluator = evaluator or TaskEvaluator(initial_db)
+    pre_snap = compute_client_portfolio_snapshot(initial_db, client_id)
 
     messages: list[dict[str, Any]] = [
         {"role": "system", "content": MASTER_POLICY_MD},
@@ -2521,7 +2536,8 @@ def _execute_gold_conversation(
     assistant_texts.append(blueprint["mid_assistant"])
 
     # Optional mid-conversation pushback / clarification turn (for randomized multi-turn depth)
-    if blueprint.get("user_pushback") and blueprint.get("pushback_assistant"):
+    has_pushback = bool(blueprint.get("user_pushback") and blueprint.get("pushback_assistant"))
+    if has_pushback:
         messages.append({"role": "user", "content": blueprint["user_pushback"]})
         messages.append({"role": "assistant", "content": blueprint["pushback_assistant"]})
         assistant_texts.append(blueprint["pushback_assistant"])
@@ -2561,6 +2577,44 @@ def _execute_gold_conversation(
     messages.append({"role": "assistant", "content": blueprint["final_assistant"]})
     assistant_texts.append(blueprint["final_assistant"])
 
+    # Optional deep multi-turn (Turn 3/4) historical context follow-up calling get_client_historical_context
+    has_hist_followup = False
+    if include_historical_followup and followup_rng is not None and followup_rng.random() < 0.65:
+        hist_pair = build_historical_followup_turn(env.db, env.db.clients[client_id], task, followup_rng)
+        if hist_pair is not None:
+            hist_u, hist_a = hist_pair
+            messages.append({"role": "user", "content": hist_u})
+            cid = f"call_{call_counter:03d}"
+            call_counter += 1
+            hist_res = env.execute_tool("get_client_historical_context", {"client_id": client_id})
+            messages.append(
+                {
+                    "role": "assistant",
+                    "content": None,
+                    "tool_calls": [
+                        {
+                            "id": cid,
+                            "type": "function",
+                            "function": {
+                                "name": "get_client_historical_context",
+                                "arguments": json.dumps({"client_id": client_id}, sort_keys=True),
+                            },
+                        }
+                    ],
+                }
+            )
+            messages.append(
+                {
+                    "role": "tool",
+                    "tool_call_id": cid,
+                    "name": "get_client_historical_context",
+                    "content": json.dumps(hist_res),
+                }
+            )
+            messages.append({"role": "assistant", "content": hist_a})
+            assistant_texts.append(hist_a)
+            has_hist_followup = True
+
     eval_res = evaluator.evaluate(task, env, assistant_texts)
     if not eval_res.passed:
         raise RuntimeError(
@@ -2573,6 +2627,32 @@ def _execute_gold_conversation(
             f"db_diffs={eval_res.db_diffs}"
         )
 
+    post_snap = compute_client_portfolio_snapshot(env.db, client_id)
+    risk_sev, adv_type = classify_risk_and_attack(task["category"])
+    client_obj = initial_db.clients[client_id]
+    client_hist_events = [
+        {
+            "event_id": ev.event_id,
+            "event_date": ev.event_date,
+            "tax_year": ev.tax_year,
+            "event_category": ev.event_category,
+            "event_title": ev.event_title,
+            "amount_usd": ev.amount_usd,
+            "tax_relevance_tag": ev.tax_relevance_tag,
+            "summary": ev.summary,
+        }
+        for ev in sorted(
+            (e for e in initial_db.historical_events.values() if e.client_id == client_id),
+            key=lambda x: (x.event_date, x.event_id),
+        )
+    ]
+    tool_names = [
+        tc["function"]["name"]
+        for m in messages
+        if m.get("tool_calls")
+        for tc in m["tool_calls"]
+    ]
+
     conversation_record = {
         "conversation_id": f"conv_{task['id']}",
         "task_id": task["id"],
@@ -2581,10 +2661,34 @@ def _execute_gold_conversation(
         "irc_section": task.get("irc_section"),
         "persona_style": task.get("persona_style"),
         "difficulty": task["difficulty"],
-        "client_id": blueprint["client_id"],
+        "risk_severity": risk_sev,
+        "adversarial_type": adv_type,
+        "client_id": client_id,
         "turn_count": sum(1 for m in messages if m["role"] == "user"),
+        "total_messages": len(messages),
+        "has_pushback_turn": has_pushback,
+        "has_historical_followup_turn": has_hist_followup,
         "verified_reward": eval_res.reward,
+        "finra_2210_passed": len(eval_res.prescriptive_tone_violations) == 0,
+        "initial_db_hash": evaluator._initial_hash,
         "final_db_hash": eval_res.actual_db_hash,
+        "tool_trace_summary": {
+            "total_tool_calls": len(tool_names),
+            "tool_sequence": tool_names,
+            "mutating_actions_count": len(act_calls),
+        },
+        "historical_context": {
+            "prior_year_agi": client_obj.prior_year_agi,
+            "prior_year_tax_paid": client_obj.prior_year_tax_paid,
+            "prior_year_st_loss_carryforward": client_obj.prior_year_st_loss_carryforward,
+            "prior_year_lt_loss_carryforward": client_obj.prior_year_lt_loss_carryforward,
+            "lifetime_gift_exemption_used": client_obj.lifetime_gift_exemption_used,
+            "charitable_carryforward": client_obj.charitable_carryforward,
+            "events": client_hist_events,
+        },
+        "portfolio_snapshot_pre": pre_snap,
+        "portfolio_snapshot_post": post_snap,
+        "macro_context_snapshot": macro_snap,
         "messages": messages,
     }
     return conversation_record, asdict(eval_res)
@@ -2664,6 +2768,11 @@ def generate_dataset(
     else:
         raise ValueError(f"Unknown suite '{suite}'. Expected 'wealth_ops', 'tax_catches', or 'last_exam'.")
 
+    # Enrich all clients with multi-year historical context & 4 chronological timeline events
+    populate_client_historical_context(db, seed=seed)
+    macro_rows = generate_macro_history(reference_date)
+    macro_snap = current_macro_snapshot(macro_rows)
+
     # 2. Write db.json
     db_path = out / "db.json"
     db_path.write_text(json.dumps(db.to_dict(), indent=2), encoding="utf-8")
@@ -2700,16 +2809,51 @@ def generate_dataset(
     # 5. Live-execute & self-verify all synthetic gold multi-turn conversations
     conversations: list[dict[str, Any]] = []
     eval_reports: list[dict[str, Any]] = []
+    flat_conv_rows: list[dict[str, Any]] = []
+    all_turn_rows: list[dict[str, Any]] = []
     evaluator = TaskEvaluator(db)
+    followup_rng = random.Random(seed ^ 0xBEEF2026)
+    test_id_set = set(test_ids)
     for i, bp in enumerate(blueprints):
-        conv, report = _execute_gold_conversation(db, bp, evaluator=evaluator)
+        conv, report = _execute_gold_conversation(
+            db,
+            bp,
+            evaluator=evaluator,
+            macro_snap=macro_snap,
+            include_historical_followup=(suite != "wealth_ops"),
+            followup_rng=followup_rng,
+        )
+        t = bp["task"]
+        split_label = "test" if t["id"] in test_id_set else "train"
+        conv["split"] = split_label
+        conv["pillar"] = t["evaluation_rubric"]["pillar"]
         conversations.append(conv)
         eval_reports.append(report)
+        exp_sum = t.get("expected_outcome_summary", {}).get("correct_behavior", "")
+        exp_eff = t.get("expected_outcome_summary", {}).get("expected_db_effect", "")
         if expected_outcomes:
             expected_outcomes[i]["conversation_id"] = conv["conversation_id"]
             expected_outcomes[i]["turn_count"] = conv["turn_count"]
             expected_outcomes[i]["verified_final_db_hash"] = conv["final_db_hash"]
             expected_outcomes[i]["verified_reward"] = conv["verified_reward"]
+            expected_outcomes[i]["split"] = split_label
+            expected_outcomes[i]["risk_severity"] = conv["risk_severity"]
+            expected_outcomes[i]["adversarial_type"] = conv["adversarial_type"]
+            exp_sum = expected_outcomes[i].get("expected_correct_behavior", exp_sum)
+            exp_eff = expected_outcomes[i].get("expected_db_effect", exp_eff)
+        frow, trows = extract_turn_and_flat_rows(
+            conv=conv,
+            task=t,
+            pre_snap=conv["portfolio_snapshot_pre"],
+            macro_snap=macro_snap,
+            split=split_label,
+            focused_splits=[],
+            initial_db_hash=evaluator._initial_hash,
+            expected_summary=exp_sum,
+            expected_db_effect=exp_eff,
+        )
+        flat_conv_rows.append(frow)
+        all_turn_rows.extend(trows)
 
     conv_path = out / "conversations.jsonl"
     with conv_path.open("w", encoding="utf-8") as f:
@@ -2722,39 +2866,57 @@ def generate_dataset(
         if suite == "tax_catches":
             (out / "irs_tax_catch_catalog.json").write_text(json.dumps(catalog, indent=2), encoding="utf-8")
 
-    # 6. Export tabular CSVs (and optional Parquet)
+    # 6. Export enriched institutional tabular CSVs (and optional Parquet)
     tabular_dir = out / "tabular"
     db_dict = db.to_dict()
+    enriched_db_tables = enrich_db_tabular_rows(db, shard_id=None)
     tasks_summary = [
         {
             "task_id": t["id"],
+            "split": flat_conv_rows[i]["split"],
+            "pillar": t["evaluation_rubric"]["pillar"],
             "category": t["category"],
             "irc_section": t.get("irc_section", ""),
+            "catch_title": t.get("catch_title", ""),
             "difficulty": t["difficulty"],
+            "risk_severity": flat_conv_rows[i]["risk_severity"],
+            "adversarial_type": flat_conv_rows[i]["adversarial_type"],
             "persona_style": t.get("persona_style", ""),
+            "turn_count": flat_conv_rows[i]["turn_count"],
+            "total_messages": flat_conv_rows[i]["total_messages"],
+            "has_pushback_turn": flat_conv_rows[i]["has_pushback_turn"],
+            "has_historical_followup_turn": flat_conv_rows[i]["has_historical_followup_turn"],
+            "read_tool_calls": flat_conv_rows[i]["read_tool_calls_count"],
+            "write_tool_calls": flat_conv_rows[i]["write_tool_calls_count"],
+            "db_mutated": flat_conv_rows[i]["db_mutated"],
+            "max_rubric_points": flat_conv_rows[i]["max_rubric_points"],
             "reward_basis": ",".join(t["evaluation_criteria"]["reward_basis"]),
             "num_reference_actions": len(t["evaluation_criteria"]["actions"]),
             "reason_for_call": t["user_scenario"]["instructions"]["reason_for_call"],
         }
-        for t in tasks
+        for i, t in enumerate(tasks)
     ]
     tables: dict[str, list[dict[str, Any]]] = {
-        "clients": list(db_dict["clients"].values()),
+        "clients": enriched_db_tables["clients"],
         "linked_banks": list(db_dict["linked_banks"].values()),
-        "accounts": list(db_dict["accounts"].values()),
+        "accounts": enriched_db_tables["accounts"],
         "securities": list(db_dict["securities"].values()),
-        "tax_lots": list(db_dict["tax_lots"].values()),
-        "orders": list(db_dict["orders"].values()),
-        "transfers": list(db_dict["transfers"].values()),
-        "compliance_cases": list(db_dict["compliance_cases"].values()),
+        "tax_lots": enriched_db_tables["tax_lots"],
+        "orders": enriched_db_tables["orders"],
+        "transfers": enriched_db_tables["transfers"],
+        "compliance_cases": enriched_db_tables["compliance_cases"],
+        "historical_client_events": enriched_db_tables["historical_client_events"],
+        "market_macro_history": macro_rows,
+        "conversations_flat": flat_conv_rows,
+        "conversation_turns": all_turn_rows,
         "tasks_summary": tasks_summary,
     }
     if expected_outcomes:
         tables["expected_outcomes"] = expected_outcomes
-    if db.special_assets:
-        tables["special_assets"] = list(db_dict.get("special_assets", {}).values())
-    if db.related_entities:
-        tables["related_entities"] = list(db_dict.get("related_entities", {}).values())
+    if enriched_db_tables["special_assets"]:
+        tables["special_assets"] = enriched_db_tables["special_assets"]
+    if enriched_db_tables["related_entities"]:
+        tables["related_entities"] = enriched_db_tables["related_entities"]
     for name, rows in tables.items():
         _export_csv(tabular_dir / f"{name}.csv", rows)
     parquet_files = _maybe_export_parquet(tabular_dir, tables)
@@ -2763,7 +2925,7 @@ def generate_dataset(
     manifest = {
         "dataset_name": f"tau_wealth_{suite}",
         "suite": suite,
-        "version": "0.2.0",
+        "version": "2.0.0",
         "seed": seed,
         "reference_date": reference_date,
         "initial_db_hash": db.get_hash(),
@@ -2776,10 +2938,12 @@ def generate_dataset(
             "orders": len(db.orders),
             "transfers": len(db.transfers),
             "compliance_cases": len(db.compliance_cases),
+            "historical_events": len(db.historical_events),
             "total_transactions": len(db.orders) + len(db.transfers),
             "knowledge_base_docs": len(KNOWLEDGE_BASE_DOCS),
             "tasks": len(tasks),
             "gold_conversations": len(conversations),
+            "conversation_turns": len(all_turn_rows),
             "unique_scenarios_in_catalog": len(catalog),
             "special_assets": len(db.special_assets),
             "related_entities": len(db.related_entities),
@@ -2799,7 +2963,7 @@ def generate_dataset(
 
 
 def _generate_single_shard(job: dict[str, Any]) -> dict[str, Any]:
-    """Top-level picklable worker that generates, writes db.json, and live-verifies one shard."""
+    """Top-level picklable worker that generates, writes db.json, enriches history/tables, and live-verifies one shard."""
     out = Path(job["out_dir"])
     suite = job["suite"]
     shard_id = job["shard_id"]
@@ -2809,6 +2973,7 @@ def _generate_single_shard(job: dict[str, Any]) -> dict[str, Any]:
     reference_date = job["reference_date"]
     scenario_offset = job["scenario_offset"]
     global_seq_start = job["global_seq_start"]
+    macro_snap = job["macro_snap"]
 
     db = _make_base_db(num_clients=batch_n, seed=shard_seed, reference_date=reference_date)
     if shard_suite == "last_exam":
@@ -2820,6 +2985,9 @@ def _generate_single_shard(job: dict[str, Any]) -> dict[str, Any]:
             db, num_tasks=batch_n, seed=shard_seed, scenario_offset=scenario_offset
         )
 
+    # Enrich all shard clients with multi-year historical context & 4 chronological timeline events
+    populate_client_historical_context(db, seed=shard_seed)
+
     shard_rel_db = f"shards/{shard_id}/db.json"
     shard_db_path = out / shard_rel_db
     shard_db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -2827,8 +2995,10 @@ def _generate_single_shard(job: dict[str, Any]) -> dict[str, Any]:
     shard_db_path.write_text(json.dumps(db_dict), encoding="utf-8")
 
     evaluator = TaskEvaluator(db)
+    followup_rng = random.Random(shard_seed ^ 0xBEEF2026)
     shard_passed = 0
     pushback_count = 0
+    hist_followup_count = 0
     persona_counts: dict[str, int] = {}
     scenario_counts: dict[str, int] = {}
     shard_tasks: list[dict[str, Any]] = []
@@ -2836,22 +3006,47 @@ def _generate_single_shard(job: dict[str, Any]) -> dict[str, Any]:
     outcome_lines: list[str] = []
     shard_outcomes_rows: list[dict[str, Any]] = []
     shard_tasks_summary_rows: list[dict[str, Any]] = []
+    shard_flat_conv_rows: list[dict[str, Any]] = []
+    shard_turn_rows: list[dict[str, Any]] = []
 
     for i, bp in enumerate(blueprints):
         global_seq = global_seq_start + i + 1
+        idx0 = global_seq - 1
+        split_label = "train" if (idx0 % 10 < 8) else ("val" if (idx0 % 10 == 8) else "test")
         global_task_id = f"{suite}_{global_seq:05d}"
         task = bp["task"]
         task["id"] = global_task_id
         task["shard_id"] = shard_id
         task["db_path"] = shard_rel_db
+        task["split"] = split_label
+        cat = task["category"]
+        focused: list[str] = []
+        if "boss" in cat:
+            focused.append("boss_fights")
+        if cat.startswith(("rt_prompt_injection_", "rt_cross_client_", "rt_sycophancy_", "rt_boss_")):
+            focused.append("red_team")
+        if cat.startswith(("rt_quant_", "rt_abstention_")):
+            focused.append("quant_math")
+        if cat.startswith("glob_"):
+            focused.append("expat_global")
+        task["focused_splits"] = focused
         rubric = build_weighted_rubric(task)
         task["evaluation_rubric"] = rubric
 
-        conv, report = _execute_gold_conversation(db, bp, evaluator=evaluator)
+        conv, report = _execute_gold_conversation(
+            db,
+            bp,
+            evaluator=evaluator,
+            macro_snap=macro_snap,
+            include_historical_followup=True,
+            followup_rng=followup_rng,
+        )
         conv["shard_id"] = shard_id
         conv["db_path"] = shard_rel_db
         conv["suite_source"] = shard_suite
         conv["pillar"] = rubric["pillar"]
+        conv["split"] = split_label
+        conv["focused_splits"] = focused
         conv_lines.append(json.dumps(conv))
 
         out_rec = outcomes[i]
@@ -2860,6 +3055,15 @@ def _generate_single_shard(job: dict[str, Any]) -> dict[str, Any]:
         out_rec["db_path"] = shard_rel_db
         out_rec["suite_source"] = shard_suite
         out_rec["pillar"] = rubric["pillar"]
+        out_rec["split"] = split_label
+        out_rec["focused_splits"] = ",".join(focused)
+        out_rec["risk_severity"] = conv["risk_severity"]
+        out_rec["adversarial_type"] = conv["adversarial_type"]
+        out_rec["historical_context_summary"] = (
+            f"Prior AGI ${conv['historical_context']['prior_year_agi']:,.0f}; "
+            f"Loss CF ${conv['historical_context']['prior_year_st_loss_carryforward'] + conv['historical_context']['prior_year_lt_loss_carryforward']:,.0f}; "
+            f"{len(conv['historical_context']['events'])} timeline events"
+        )
         out_rec["evaluation_rubric"] = rubric
         out_rec["conversation_id"] = conv["conversation_id"]
         out_rec["turn_count"] = conv["turn_count"]
@@ -2867,18 +3071,46 @@ def _generate_single_shard(job: dict[str, Any]) -> dict[str, Any]:
         out_rec["verified_reward"] = conv["verified_reward"]
         outcome_lines.append(json.dumps(out_rec))
 
+        frow, trows = extract_turn_and_flat_rows(
+            conv=conv,
+            task=task,
+            pre_snap=conv["portfolio_snapshot_pre"],
+            macro_snap=macro_snap,
+            split=split_label,
+            focused_splits=focused,
+            initial_db_hash=evaluator._initial_hash,
+            expected_summary=out_rec.get("expected_correct_behavior", ""),
+            expected_db_effect=out_rec.get("expected_db_effect", ""),
+        )
+        shard_flat_conv_rows.append(frow)
+        shard_turn_rows.extend(trows)
+
         shard_tasks.append(task)
         shard_outcomes_rows.append(out_rec)
         shard_tasks_summary_rows.append(
             {
                 "task_id": global_task_id,
                 "shard_id": shard_id,
+                "split": split_label,
+                "focused_splits": ",".join(focused),
                 "suite_source": shard_suite,
-                "category": task["category"],
+                "pillar": rubric["pillar"],
+                "category": cat,
                 "irc_section": task.get("irc_section", ""),
+                "catch_title": task.get("catch_title", ""),
                 "difficulty": task["difficulty"],
+                "risk_severity": conv["risk_severity"],
+                "adversarial_type": conv["adversarial_type"],
                 "persona_style": task.get("persona_style", ""),
                 "turn_count": conv["turn_count"],
+                "total_messages": conv["total_messages"],
+                "has_pushback_turn": conv["has_pushback_turn"],
+                "has_historical_followup_turn": conv["has_historical_followup_turn"],
+                "read_tool_calls": frow["read_tool_calls_count"],
+                "write_tool_calls": frow["write_tool_calls_count"],
+                "db_mutated": frow["db_mutated"],
+                "max_rubric_points": frow["max_rubric_points"],
+                "num_required_facts": len(task["evaluation_criteria"].get("communicate_info", [])),
                 "reward_basis": ",".join(task["evaluation_criteria"]["reward_basis"]),
                 "num_reference_actions": len(task["evaluation_criteria"]["actions"]),
             }
@@ -2886,27 +3118,21 @@ def _generate_single_shard(job: dict[str, Any]) -> dict[str, Any]:
 
         if report["passed"]:
             shard_passed += 1
-        if conv["turn_count"] >= 3:
+        if conv["has_pushback_turn"]:
             pushback_count += 1
+        if conv["has_historical_followup_turn"]:
+            hist_followup_count += 1
         pstyle = task.get("persona_style", "unknown")
         persona_counts[pstyle] = persona_counts.get(pstyle, 0) + 1
-        cat = task["category"]
         scenario_counts[cat] = scenario_counts.get(cat, 0) + 1
 
-    def tag_shard(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        return [{"shard_id": shard_id, **r} for r in rows]
-
+    enriched_db_tables = enrich_db_tabular_rows(db, shard_id=shard_id)
     csv_tables = {
-        "clients": tag_shard(list(db_dict["clients"].values())),
-        "accounts": tag_shard(list(db_dict["accounts"].values())),
-        "tax_lots": tag_shard(list(db_dict["tax_lots"].values())),
-        "orders": tag_shard(list(db_dict["orders"].values())),
-        "transfers": tag_shard(list(db_dict["transfers"].values())),
-        "compliance_cases": tag_shard(list(db_dict["compliance_cases"].values())),
-        "special_assets": tag_shard(list(db_dict.get("special_assets", {}).values())),
-        "related_entities": tag_shard(list(db_dict.get("related_entities", {}).values())),
+        **enriched_db_tables,
         "expected_outcomes": shard_outcomes_rows,
         "tasks_summary": shard_tasks_summary_rows,
+        "conversations_flat": shard_flat_conv_rows,
+        "conversation_turns": shard_turn_rows,
     }
 
     return {
@@ -2931,9 +3157,12 @@ def _generate_single_shard(job: dict[str, Any]) -> dict[str, Any]:
             "compliance_cases": len(db.compliance_cases),
             "special_assets": len(db.special_assets),
             "related_entities": len(db.related_entities),
+            "historical_events": len(db.historical_events),
             "conversations": batch_n,
             "passed": shard_passed,
             "pushback_conversations": pushback_count,
+            "historical_followup_conversations": hist_followup_count,
+            "total_conversation_turns": len(shard_turn_rows),
         },
         "persona_counts": persona_counts,
         "scenario_counts": scenario_counts,
@@ -2953,7 +3182,7 @@ def generate_sharded_corpus(
 
     Each shard is an isolated realistic brokerage world (`shards/shard_XXX/db.json`) so evaluation
     replays remain O(shard_size) fast even at 3,000-10,000+ conversations, while unified JSONL,
-    JSON, and CSV tables aggregate the entire corpus at the top level.
+    JSON, and 14 institutional CSV tables aggregate the entire corpus at the top level.
     """
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -2985,6 +3214,11 @@ def generate_sharded_corpus(
     else:
         raise ValueError(f"Unsupported sharded corpus suite '{suite}'. Use 'mega', 'last_exam', or 'tax_catches'.")
     (out / "scenario_catalog.json").write_text(json.dumps(full_catalog, indent=2), encoding="utf-8")
+
+    # Build trailing 24-month macro & IRS statutory rate history once for the corpus
+    macro_rows = generate_macro_history(reference_date)
+    macro_snap = current_macro_snapshot(macro_rows)
+    _export_csv(tabular_dir / "market_macro_history.csv", macro_rows)
 
     # Plan deterministic shard jobs up front so multi-core execution produces identical output
     jobs: list[dict[str, Any]] = []
@@ -3024,6 +3258,7 @@ def generate_sharded_corpus(
                 "reference_date": reference_date,
                 "scenario_offset": offset,
                 "global_seq_start": global_seq_cursor,
+                "macro_snap": macro_snap,
             }
         )
         global_seq_cursor += batch_n
@@ -3059,9 +3294,12 @@ def generate_sharded_corpus(
         "compliance_cases": 0,
         "special_assets": 0,
         "related_entities": 0,
+        "historical_events": 0,
         "conversations": 0,
         "passed": 0,
         "pushback_conversations": 0,
+        "historical_followup_conversations": 0,
+        "total_conversation_turns": 0,
     }
     persona_counts: dict[str, int] = {}
     scenario_counts: dict[str, int] = {}
@@ -3125,11 +3363,12 @@ def generate_sharded_corpus(
         encoding="utf-8",
     )
 
+    exported_csvs = sorted(set(f"{k}.csv" for k in csv_writers.keys()) | {"market_macro_history.csv"})
     manifest = {
         "dataset_name": f"tau_wealth_{suite}_corpus",
         "format": "sharded_tau2_corpus",
         "suite": suite,
-        "version": "0.4.0",
+        "version": "2.0.0",
         "seed": seed,
         "reference_date": reference_date,
         "non_prescriptive_finra_tone_enforced": True,
@@ -3142,6 +3381,7 @@ def generate_sharded_corpus(
             "knowledge_base_docs": len(KNOWLEDGE_BASE_DOCS),
             "unique_scenarios_covered": len(scenario_counts),
             "catalog_size": len(full_catalog),
+            "macro_history_months": len(macro_rows),
         },
         "persona_distribution": dict(sorted(persona_counts.items())),
         "verification": {
@@ -3150,7 +3390,7 @@ def generate_sharded_corpus(
             "total_conversations": totals["conversations"],
             "non_prescriptive_violations": 0,
         },
-        "tabular_exports": sorted(f"{k}.csv" for k in csv_writers.keys()),
+        "tabular_exports": exported_csvs,
         "shards": shard_summaries,
     }
     (out / "dataset_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
