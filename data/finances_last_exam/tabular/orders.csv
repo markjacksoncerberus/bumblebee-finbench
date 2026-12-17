@@ -992,4 +992,165 @@ ORD_0990,ACC_0180_1,CLI_0180,SGOV,buy,market,40.0,,81.4,filled,fifo,2026-01-12,2
 ORD_0991,ACC_0180_1,CLI_0180,STRM,buy,market,50.0,,137.35,filled,fifo,2025-03-24,2025-03-24,2025-03-25,False,,Initial acquisition lot LOT_0858,6867.5,0.0,NASDAQ_NMS,True,not_applicable
 ORD_0992,ACC_0180_1,CLI_0180,AMQQ,buy,market,50.0,,399.95,filled,fifo,2026-03-01,2026-03-01,2026-03-02,False,,Initial acquisition lot LOT_0859,19997.5,0.0,NYSE_ARCA,True,not_applicable
 ORD_0993,ACC_0180_1,CLI_0180,APXM,buy,limit,20.0,167.86,,cancelled,fifo,2026-07-02,,,False,,Expired day limit order,3357.2,0.0,NASDAQ_NMS,True,not_applicable
+ORD_0994,ACC_0181_1,CLI_0181,AMBD,buy,market,25.0,,89.35,filled,fifo,2026-09-08,2026-09-08,2026-09-09,False,,Initial acquisition lot LOT_0861,2233.75,0.0,NYSE_ARCA,True,not_applicable
+ORD_0995,ACC_0181_1,CLI_0181,BIOV,buy,market,40.0,,36.0,filled,fifo,2025-03-01,2025-03-01,2025-03-03,False,,Initial acquisition lot LOT_0862,1440.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_0996,ACC_0181_1,CLI_0181,MRQQ,buy,market,50.0,,550.56,filled,fifo,2025-04-19,2025-04-19,2025-04-21,False,,Initial acquisition lot LOT_0863,27528.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_0997,ACC_0181_1,CLI_0181,FINX,buy,limit,20.0,95.48,,cancelled,fifo,2026-01-05,,,False,,Expired day limit order,1909.6,0.0,NASDAQ_NMS,True,not_applicable
+ORD_0998,ACC_0181_1,CLI_0181,MRSP,buy,limit,50.0,500.41,,cancelled,fifo,2026-09-20,,,False,,Expired day limit order,25020.5,0.0,NYSE_ARCA,True,not_applicable
+ORD_0999,ACC_0182_1,CLI_0182,BIOV,buy,market,75.0,,42.84,filled,fifo,2025-06-09,2025-06-09,2025-06-10,False,,Initial acquisition lot LOT_0864,3213.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1000,ACC_0182_1,CLI_0182,STRM,buy,market,40.0,,137.29,filled,fifo,2026-07-30,2026-07-30,2026-07-31,False,,Initial acquisition lot LOT_0865,5491.6,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1001,ACC_0182_1,CLI_0182,QBIT,buy,market,150.0,,27.71,filled,fifo,2026-08-20,2026-08-20,2026-08-21,False,,Initial acquisition lot LOT_0866,4156.5,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1002,ACC_0182_1,CLI_0182,MRSP,sell,market,30.0,,510.09,filled,fifo,2026-09-09,2026-09-09,2026-09-10,False,1149.23,Historical portfolio rebalance,15302.7,0.0,NYSE_ARCA,True,long_term
+ORD_1003,ACC_0183_1,CLI_0183,STRM,buy,market,75.0,,158.13,filled,fifo,2026-01-17,2026-01-17,2026-01-19,False,,Initial acquisition lot LOT_0868,11859.75,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1004,ACC_0183_1,CLI_0183,AMQQ,buy,market,15.0,,449.72,filled,fifo,2025-10-13,2025-10-13,2025-10-14,False,,Initial acquisition lot LOT_0869,6745.8,0.0,NYSE_ARCA,True,not_applicable
+ORD_1005,ACC_0183_1,CLI_0183,APXM,buy,market,50.0,,172.43,filled,fifo,2026-09-01,2026-09-01,2026-09-02,False,,Initial acquisition lot LOT_0870,8621.5,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1006,ACC_0183_1,CLI_0183,MUNI,buy,market,15.0,,54.29,filled,fifo,2026-05-21,2026-05-21,2026-05-22,False,,Initial acquisition lot LOT_0871,814.35,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1007,ACC_0183_1,CLI_0183,AMSP,buy,market,40.0,,465.0,filled,fifo,2025-06-12,2025-06-12,2025-06-13,False,,Initial acquisition lot LOT_0872,18600.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1008,ACC_0183_1,CLI_0183,STRM,sell,market,50.0,,131.34,filled,fifo,2026-10-17,2026-10-17,2026-10-19,False,-42.69,Historical portfolio rebalance,6567.0,0.0,NASDAQ_NMS,True,short_term
+ORD_1009,ACC_0183_1,CLI_0183,BIOV,buy,limit,20.0,43.16,,cancelled,fifo,2026-08-19,,,False,,Expired day limit order,863.2,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1010,ACC_0184_1,CLI_0184,MRBD,buy,market,100.0,,94.74,filled,fifo,2026-09-07,2026-09-07,2026-09-08,False,,Initial acquisition lot LOT_0873,9474.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1011,ACC_0184_1,CLI_0184,CLDX,buy,market,100.0,,221.65,filled,fifo,2025-02-01,2025-02-01,2025-02-03,False,,Initial acquisition lot LOT_0874,22165.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1012,ACC_0184_1,CLI_0184,NVTX,buy,market,15.0,,120.34,filled,fifo,2026-03-27,2026-03-27,2026-03-30,False,,Initial acquisition lot LOT_0875,1805.1,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1013,ACC_0184_1,CLI_0184,AMBD,buy,market,40.0,,97.49,filled,fifo,2024-12-26,2024-12-26,2024-12-27,False,,Initial acquisition lot LOT_0876,3899.6,0.0,NYSE_ARCA,True,not_applicable
+ORD_1014,ACC_0184_1,CLI_0184,FINX,buy,limit,20.0,94.13,,cancelled,fifo,2026-06-29,,,False,,Expired day limit order,1882.6,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1015,ACC_0184_1,CLI_0184,BIOV,buy,limit,30.0,40.14,,cancelled,fifo,2025-12-18,,,False,,Expired day limit order,1204.2,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1016,ACC_0185_1,CLI_0185,NVTX,buy,market,100.0,,152.24,filled,fifo,2025-10-05,2025-10-05,2025-10-06,False,,Initial acquisition lot LOT_0877,15224.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1017,ACC_0185_1,CLI_0185,SGOV,buy,market,25.0,,116.07,filled,fifo,2025-03-24,2025-03-24,2025-03-25,False,,Initial acquisition lot LOT_0878,2901.75,0.0,NYSE_ARCA,True,not_applicable
+ORD_1018,ACC_0185_1,CLI_0185,AMTI,buy,market,25.0,,232.5,filled,fifo,2025-12-24,2025-12-24,2025-12-25,False,,Initial acquisition lot LOT_0879,5812.5,0.0,NYSE_ARCA,True,not_applicable
+ORD_1019,ACC_0185_1,CLI_0185,CLDX,sell,market,10.0,,223.02,filled,fifo,2026-07-16,2026-07-16,2026-07-17,False,1067.0,Historical portfolio rebalance,2230.2,0.0,NASDAQ_NMS,True,long_term
+ORD_1020,ACC_0185_1,CLI_0185,AMSP,sell,market,10.0,,510.07,filled,fifo,2026-09-11,2026-09-11,2026-09-14,False,-294.16,Historical portfolio rebalance,5100.7,0.0,NYSE_ARCA,True,short_term
+ORD_1021,ACC_0186_1,CLI_0186,AMQQ,buy,market,150.0,,468.2,filled,fifo,2025-05-20,2025-05-20,2025-05-21,False,,Initial acquisition lot LOT_0880,70230.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1022,ACC_0186_1,CLI_0186,MRBD,buy,market,150.0,,77.39,filled,fifo,2025-05-01,2025-05-01,2025-05-02,False,,Initial acquisition lot LOT_0881,11608.5,0.0,NYSE_ARCA,True,not_applicable
+ORD_1023,ACC_0186_1,CLI_0186,CLDX,buy,market,25.0,,236.36,filled,fifo,2026-06-22,2026-06-22,2026-06-23,False,,Initial acquisition lot LOT_0882,5909.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1024,ACC_0186_1,CLI_0186,MRQQ,sell,market,50.0,,537.17,filled,fifo,2026-01-26,2026-01-26,2026-01-27,False,900.0,Historical portfolio rebalance,26858.5,0.0,NYSE_ARCA,True,long_term
+ORD_1025,ACC_0187_1,CLI_0187,AMVX,buy,market,50.0,,60.38,filled,fifo,2025-07-29,2025-07-29,2025-07-30,False,,Initial acquisition lot LOT_0883,3019.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1026,ACC_0187_1,CLI_0187,AMDV,buy,market,15.0,,122.26,filled,fifo,2026-05-13,2026-05-13,2026-05-14,False,,Initial acquisition lot LOT_0884,1833.9,0.0,NYSE_ARCA,True,not_applicable
+ORD_1027,ACC_0187_1,CLI_0187,ENGY,buy,market,100.0,,82.19,filled,fifo,2025-02-16,2025-02-16,2025-02-17,False,,Initial acquisition lot LOT_0885,8219.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1028,ACC_0187_1,CLI_0187,BIOV,buy,market,75.0,,44.15,filled,fifo,2026-02-04,2026-02-04,2026-02-05,False,,Initial acquisition lot LOT_0886,3311.25,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1029,ACC_0187_1,CLI_0187,CLDX,buy,limit,10.0,243.17,,cancelled,fifo,2026-09-25,,,False,,Expired day limit order,2431.7,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1030,ACC_0187_1,CLI_0187,SOLR,buy,limit,30.0,74.86,,cancelled,fifo,2025-12-18,,,False,,Expired day limit order,2245.8,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1031,ACC_0188_1,CLI_0188,SGOV,buy,market,150.0,,87.22,filled,fifo,2026-07-12,2026-07-12,2026-07-13,False,,Initial acquisition lot LOT_0888,13083.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1032,ACC_0188_1,CLI_0188,NVTX,buy,market,75.0,,107.47,filled,fifo,2025-09-21,2025-09-21,2025-09-22,False,,Initial acquisition lot LOT_0889,8060.25,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1033,ACC_0188_1,CLI_0188,RETL,buy,market,50.0,,96.82,filled,fifo,2026-04-06,2026-04-06,2026-04-07,False,,Initial acquisition lot LOT_0890,4841.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1034,ACC_0188_1,CLI_0188,AERO,buy,limit,30.0,223.2,,cancelled,fifo,2026-06-29,,,False,,Expired day limit order,6696.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1035,ACC_0189_1,CLI_0189,AMSP,buy,market,40.0,,483.02,filled,fifo,2026-07-16,2026-07-16,2026-07-17,False,,Initial acquisition lot LOT_0891,19320.8,0.0,NYSE_ARCA,True,not_applicable
+ORD_1036,ACC_0189_1,CLI_0189,HLTH,buy,market,25.0,,188.79,filled,fifo,2026-10-12,2026-10-12,2026-10-13,False,,Initial acquisition lot LOT_0892,4719.75,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1037,ACC_0189_1,CLI_0189,BIOV,buy,market,50.0,,41.03,filled,fifo,2025-01-29,2025-01-29,2025-01-30,False,,Initial acquisition lot LOT_0893,2051.5,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1038,ACC_0189_1,CLI_0189,MRBD,buy,market,15.0,,80.69,filled,fifo,2026-04-30,2026-04-30,2026-05-01,False,,Initial acquisition lot LOT_0894,1210.35,0.0,NYSE_ARCA,True,not_applicable
+ORD_1039,ACC_0189_1,CLI_0189,MRQQ,buy,market,50.0,,556.67,filled,fifo,2025-06-29,2025-06-29,2025-06-30,False,,Initial acquisition lot LOT_0895,27833.5,0.0,NYSE_ARCA,True,not_applicable
+ORD_1040,ACC_0189_1,CLI_0189,NVTX,buy,limit,20.0,131.18,,cancelled,fifo,2026-09-01,,,False,,Expired day limit order,2623.6,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1041,ACC_0190_1,CLI_0190,STRM,buy,market,25.0,,132.85,filled,fifo,2026-06-08,2026-06-08,2026-06-09,False,,Initial acquisition lot LOT_0897,3321.25,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1042,ACC_0190_1,CLI_0190,RETL,buy,market,100.0,,86.58,filled,fifo,2025-03-06,2025-03-06,2025-03-07,False,,Initial acquisition lot LOT_0898,8658.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1043,ACC_0190_1,CLI_0190,MUNI,buy,market,100.0,,40.7,filled,fifo,2025-04-06,2025-04-06,2025-04-07,False,,Initial acquisition lot LOT_0899,4070.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1044,ACC_0190_1,CLI_0190,BIOV,buy,market,40.0,,48.35,filled,fifo,2025-10-02,2025-10-02,2025-10-03,False,,Initial acquisition lot LOT_0900,1934.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1045,ACC_0190_1,CLI_0190,AMDV,buy,limit,20.0,107.63,,cancelled,fifo,2026-06-28,,,False,,Expired day limit order,2152.6,0.0,NYSE_ARCA,True,not_applicable
+ORD_1046,ACC_0191_1,CLI_0191,MRBD,buy,market,25.0,,81.25,filled,fifo,2025-01-19,2025-01-19,2025-01-20,False,,Initial acquisition lot LOT_0902,2031.25,0.0,NYSE_ARCA,True,not_applicable
+ORD_1047,ACC_0191_1,CLI_0191,AMTI,buy,market,15.0,,246.93,filled,fifo,2026-06-28,2026-06-28,2026-06-29,False,,Initial acquisition lot LOT_0903,3703.95,0.0,NYSE_ARCA,True,not_applicable
+ORD_1048,ACC_0191_1,CLI_0191,NVTX,buy,market,150.0,,103.53,filled,fifo,2026-02-20,2026-02-20,2026-02-23,False,,Initial acquisition lot LOT_0904,15529.5,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1049,ACC_0191_1,CLI_0191,AERO,buy,market,75.0,,229.48,filled,fifo,2026-04-25,2026-04-25,2026-04-27,False,,Initial acquisition lot LOT_0905,17211.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1050,ACC_0191_1,CLI_0191,AMQQ,buy,market,25.0,,455.49,filled,fifo,2025-01-04,2025-01-04,2025-01-06,False,,Initial acquisition lot LOT_0906,11387.25,0.0,NYSE_ARCA,True,not_applicable
+ORD_1051,ACC_0191_1,CLI_0191,HLTH,buy,limit,30.0,150.93,,cancelled,fifo,2026-04-19,,,False,,Expired day limit order,4527.9,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1052,ACC_0192_1,CLI_0192,MUNI,buy,market,75.0,,42.92,filled,fifo,2025-05-15,2025-05-15,2025-05-16,False,,Initial acquisition lot LOT_0908,3219.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1053,ACC_0192_1,CLI_0192,RETL,buy,market,50.0,,71.13,filled,fifo,2025-04-20,2025-04-20,2025-04-21,False,,Initial acquisition lot LOT_0909,3556.5,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1054,ACC_0192_1,CLI_0192,BIOV,buy,market,15.0,,46.25,filled,fifo,2025-05-18,2025-05-18,2025-05-19,False,,Initial acquisition lot LOT_0910,693.75,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1055,ACC_0192_1,CLI_0192,AMTI,buy,market,100.0,,282.73,filled,fifo,2025-04-05,2025-04-05,2025-04-07,False,,Initial acquisition lot LOT_0911,28273.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1056,ACC_0192_1,CLI_0192,MRSP,buy,limit,20.0,569.1,,cancelled,fifo,2026-07-15,,,False,,Expired day limit order,11382.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1057,ACC_0192_1,CLI_0192,AMBD,sell,market,20.0,,100.77,filled,fifo,2026-07-18,2026-07-18,2026-07-20,False,7.06,Historical portfolio rebalance,2015.4,0.0,NYSE_ARCA,True,long_term
+ORD_1058,ACC_0193_1,CLI_0193,SGOV,buy,market,50.0,,118.55,filled,fifo,2026-08-25,2026-08-25,2026-08-26,False,,Initial acquisition lot LOT_0913,5927.5,0.0,NYSE_ARCA,True,not_applicable
+ORD_1059,ACC_0193_1,CLI_0193,AERO,buy,market,40.0,,174.83,filled,fifo,2025-07-10,2025-07-10,2025-07-11,False,,Initial acquisition lot LOT_0914,6993.2,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1060,ACC_0193_1,CLI_0193,AMQQ,buy,market,150.0,,468.88,filled,fifo,2026-02-13,2026-02-13,2026-02-16,False,,Initial acquisition lot LOT_0915,70332.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1061,ACC_0193_1,CLI_0193,ENGY,buy,market,75.0,,106.7,filled,fifo,2025-05-24,2025-05-24,2025-05-26,False,,Initial acquisition lot LOT_0916,8002.5,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1062,ACC_0193_1,CLI_0193,AMBD,buy,market,150.0,,95.77,filled,fifo,2025-01-21,2025-01-21,2025-01-22,False,,Initial acquisition lot LOT_0917,14365.5,0.0,NYSE_ARCA,True,not_applicable
+ORD_1063,ACC_0193_1,CLI_0193,APXM,sell,market,10.0,,177.27,filled,fifo,2026-06-16,2026-06-16,2026-06-17,False,713.95,Historical portfolio rebalance,1772.7,0.0,NASDAQ_NMS,True,long_term
+ORD_1064,ACC_0193_1,CLI_0193,MUNI,sell,market,50.0,,49.66,filled,fifo,2026-08-03,2026-08-03,2026-08-04,False,368.73,Historical portfolio rebalance,2483.0,0.0,NASDAQ_NMS,True,long_term
+ORD_1065,ACC_0194_1,CLI_0194,MUNI,buy,market,150.0,,51.95,filled,fifo,2024-12-30,2024-12-30,2024-12-31,False,,Initial acquisition lot LOT_0919,7792.5,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1066,ACC_0194_1,CLI_0194,FINX,buy,market,75.0,,92.23,filled,fifo,2026-02-08,2026-02-08,2026-02-09,False,,Initial acquisition lot LOT_0920,6917.25,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1067,ACC_0194_1,CLI_0194,AMTI,buy,market,150.0,,254.88,filled,fifo,2025-10-24,2025-10-24,2025-10-27,False,,Initial acquisition lot LOT_0921,38232.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1068,ACC_0194_1,CLI_0194,BIOV,sell,market,10.0,,42.25,filled,fifo,2026-06-17,2026-06-17,2026-06-18,False,405.83,Historical portfolio rebalance,422.5,0.0,NASDAQ_NMS,True,long_term
+ORD_1069,ACC_0195_1,CLI_0195,AMVX,buy,market,25.0,,64.67,filled,fifo,2026-06-01,2026-06-01,2026-06-02,False,,Initial acquisition lot LOT_0923,1616.75,0.0,NYSE_ARCA,True,not_applicable
+ORD_1070,ACC_0195_1,CLI_0195,AMQQ,buy,market,50.0,,410.26,filled,fifo,2025-11-24,2025-11-24,2025-11-25,False,,Initial acquisition lot LOT_0924,20513.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1071,ACC_0195_1,CLI_0195,BIOV,buy,market,150.0,,37.61,filled,fifo,2025-02-03,2025-02-03,2025-02-04,False,,Initial acquisition lot LOT_0925,5641.5,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1072,ACC_0195_1,CLI_0195,QBIT,buy,market,75.0,,31.66,filled,fifo,2025-07-09,2025-07-09,2025-07-10,False,,Initial acquisition lot LOT_0926,2374.5,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1073,ACC_0195_1,CLI_0195,MRSP,buy,limit,30.0,490.94,,cancelled,fifo,2026-04-19,,,False,,Expired day limit order,14728.2,0.0,NYSE_ARCA,True,not_applicable
+ORD_1074,ACC_0195_1,CLI_0195,AMDV,buy,limit,30.0,122.15,,cancelled,fifo,2026-06-28,,,False,,Expired day limit order,3664.5,0.0,NYSE_ARCA,True,not_applicable
+ORD_1075,ACC_0196_1,CLI_0196,MRSP,buy,market,100.0,,640.58,filled,fifo,2025-05-20,2025-05-20,2025-05-21,False,,Initial acquisition lot LOT_0928,64058.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1076,ACC_0196_1,CLI_0196,AMSP,buy,market,100.0,,620.95,filled,fifo,2025-02-01,2025-02-01,2025-02-03,False,,Initial acquisition lot LOT_0929,62095.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1077,ACC_0196_1,CLI_0196,MRBD,buy,market,75.0,,95.07,filled,fifo,2025-12-14,2025-12-14,2025-12-15,False,,Initial acquisition lot LOT_0930,7130.25,0.0,NYSE_ARCA,True,not_applicable
+ORD_1078,ACC_0196_1,CLI_0196,AMBD,sell,market,30.0,,88.63,filled,fifo,2026-08-24,2026-08-24,2026-08-25,False,932.0,Historical portfolio rebalance,2658.9,0.0,NYSE_ARCA,True,long_term
+ORD_1079,ACC_0196_1,CLI_0196,MRBD,buy,limit,50.0,99.68,,cancelled,fifo,2026-06-08,,,False,,Expired day limit order,4984.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1080,ACC_0197_1,CLI_0197,RETL,buy,market,100.0,,76.54,filled,fifo,2025-06-05,2025-06-05,2025-06-06,False,,Initial acquisition lot LOT_0931,7654.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1081,ACC_0197_1,CLI_0197,AMQQ,buy,market,50.0,,465.98,filled,fifo,2026-07-22,2026-07-22,2026-07-23,False,,Initial acquisition lot LOT_0932,23299.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1082,ACC_0197_1,CLI_0197,MRBD,buy,market,40.0,,76.82,filled,fifo,2026-03-16,2026-03-16,2026-03-17,False,,Initial acquisition lot LOT_0933,3072.8,0.0,NYSE_ARCA,True,not_applicable
+ORD_1083,ACC_0197_1,CLI_0197,APXM,buy,limit,20.0,203.42,,cancelled,fifo,2026-04-21,,,False,,Expired day limit order,4068.4,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1084,ACC_0198_1,CLI_0198,APXM,buy,market,100.0,,202.08,filled,fifo,2026-05-11,2026-05-11,2026-05-12,False,,Initial acquisition lot LOT_0935,20208.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1085,ACC_0198_1,CLI_0198,STRM,buy,market,50.0,,99.83,filled,fifo,2026-10-01,2026-10-01,2026-10-02,False,,Initial acquisition lot LOT_0936,4991.5,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1086,ACC_0198_1,CLI_0198,AMQQ,buy,market,40.0,,587.54,filled,fifo,2025-12-18,2025-12-18,2025-12-19,False,,Initial acquisition lot LOT_0937,23501.6,0.0,NYSE_ARCA,True,not_applicable
+ORD_1087,ACC_0198_1,CLI_0198,HLTH,buy,limit,50.0,170.78,,cancelled,fifo,2026-07-22,,,False,,Expired day limit order,8539.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1088,ACC_0198_1,CLI_0198,QBIT,buy,limit,30.0,30.38,,cancelled,fifo,2026-07-23,,,False,,Expired day limit order,911.4,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1089,ACC_0199_1,CLI_0199,MRQQ,buy,market,150.0,,375.17,filled,fifo,2026-09-25,2026-09-25,2026-09-28,False,,Initial acquisition lot LOT_0939,56275.5,0.0,NYSE_ARCA,True,not_applicable
+ORD_1090,ACC_0199_1,CLI_0199,SGOV,buy,market,15.0,,84.57,filled,fifo,2026-07-24,2026-07-24,2026-07-27,False,,Initial acquisition lot LOT_0940,1268.55,0.0,NYSE_ARCA,True,not_applicable
+ORD_1091,ACC_0199_1,CLI_0199,BIOV,buy,market,100.0,,43.18,filled,fifo,2026-08-15,2026-08-15,2026-08-17,False,,Initial acquisition lot LOT_0941,4318.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1092,ACC_0199_1,CLI_0199,AERO,buy,market,15.0,,206.96,filled,fifo,2025-07-05,2025-07-05,2025-07-07,False,,Initial acquisition lot LOT_0942,3104.4,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1093,ACC_0199_1,CLI_0199,AMTI,sell,market,50.0,,311.21,filled,fifo,2026-03-03,2026-03-03,2026-03-04,False,340.82,Historical portfolio rebalance,15560.5,0.0,NYSE_ARCA,True,long_term
+ORD_1094,ACC_0200_1,CLI_0200,APXM,buy,market,150.0,,194.18,filled,fifo,2026-06-27,2026-06-27,2026-06-29,False,,Initial acquisition lot LOT_0944,29127.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1095,ACC_0200_1,CLI_0200,NVTX,buy,market,100.0,,135.11,filled,fifo,2026-06-01,2026-06-01,2026-06-02,False,,Initial acquisition lot LOT_0945,13511.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1096,ACC_0200_1,CLI_0200,MRSP,buy,market,40.0,,544.71,filled,fifo,2025-05-29,2025-05-29,2025-05-30,False,,Initial acquisition lot LOT_0946,21788.4,0.0,NYSE_ARCA,True,not_applicable
+ORD_1097,ACC_0200_1,CLI_0200,MRBD,buy,market,150.0,,103.36,filled,fifo,2025-08-18,2025-08-18,2025-08-19,False,,Initial acquisition lot LOT_0947,15504.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1098,ACC_0200_1,CLI_0200,AMQQ,buy,market,100.0,,583.83,filled,fifo,2026-04-07,2026-04-07,2026-04-08,False,,Initial acquisition lot LOT_0948,58383.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1099,ACC_0200_1,CLI_0200,MRQQ,buy,limit,20.0,523.82,,cancelled,fifo,2026-10-21,,,False,,Expired day limit order,10476.4,0.0,NYSE_ARCA,True,not_applicable
+ORD_1100,ACC_0201_1,CLI_0201,MRQQ,buy,market,75.0,,417.5,filled,fifo,2025-07-26,2025-07-26,2025-07-28,False,,Initial acquisition lot LOT_0949,31312.5,0.0,NYSE_ARCA,True,not_applicable
+ORD_1101,ACC_0201_1,CLI_0201,SOLR,buy,market,15.0,,64.11,filled,fifo,2026-08-27,2026-08-27,2026-08-28,False,,Initial acquisition lot LOT_0950,961.65,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1102,ACC_0201_1,CLI_0201,BIOV,buy,market,40.0,,42.81,filled,fifo,2026-06-07,2026-06-07,2026-06-08,False,,Initial acquisition lot LOT_0951,1712.4,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1103,ACC_0201_1,CLI_0201,AMVX,buy,market,15.0,,69.93,filled,fifo,2025-09-17,2025-09-17,2025-09-18,False,,Initial acquisition lot LOT_0952,1048.95,0.0,NYSE_ARCA,True,not_applicable
+ORD_1104,ACC_0201_1,CLI_0201,RETL,buy,market,150.0,,63.31,filled,fifo,2025-10-25,2025-10-25,2025-10-27,False,,Initial acquisition lot LOT_0953,9496.5,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1105,ACC_0201_1,CLI_0201,MRBD,sell,market,10.0,,108.63,filled,fifo,2026-07-02,2026-07-02,2026-07-03,False,151.11,Historical portfolio rebalance,1086.3,0.0,NYSE_ARCA,True,long_term
+ORD_1106,ACC_0202_1,CLI_0202,MRBD,buy,market,150.0,,78.21,filled,fifo,2026-08-15,2026-08-15,2026-08-17,False,,Initial acquisition lot LOT_0955,11731.5,0.0,NYSE_ARCA,True,not_applicable
+ORD_1107,ACC_0202_1,CLI_0202,MRSP,buy,market,100.0,,485.91,filled,fifo,2026-08-26,2026-08-26,2026-08-27,False,,Initial acquisition lot LOT_0956,48591.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1108,ACC_0202_1,CLI_0202,STRM,buy,market,100.0,,143.47,filled,fifo,2026-04-12,2026-04-12,2026-04-13,False,,Initial acquisition lot LOT_0957,14347.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1109,ACC_0202_1,CLI_0202,MRBD,sell,market,10.0,,93.77,filled,fifo,2026-06-25,2026-06-25,2026-06-26,False,595.9,Historical portfolio rebalance,937.7,0.0,NYSE_ARCA,True,long_term
+ORD_1110,ACC_0203_1,CLI_0203,AMBD,buy,market,50.0,,78.6,filled,fifo,2026-04-19,2026-04-19,2026-04-20,False,,Initial acquisition lot LOT_0959,3930.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1111,ACC_0203_1,CLI_0203,MRSP,buy,market,75.0,,563.89,filled,fifo,2026-01-26,2026-01-26,2026-01-27,False,,Initial acquisition lot LOT_0960,42291.75,0.0,NYSE_ARCA,True,not_applicable
+ORD_1112,ACC_0203_1,CLI_0203,QBIT,buy,market,15.0,,36.2,filled,fifo,2025-12-14,2025-12-14,2025-12-15,False,,Initial acquisition lot LOT_0961,543.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1113,ACC_0203_1,CLI_0203,AMDV,buy,market,75.0,,118.87,filled,fifo,2026-05-26,2026-05-26,2026-05-27,False,,Initial acquisition lot LOT_0962,8915.25,0.0,NYSE_ARCA,True,not_applicable
+ORD_1114,ACC_0203_1,CLI_0203,STRM,buy,market,75.0,,150.3,filled,fifo,2025-10-08,2025-10-08,2025-10-09,False,,Initial acquisition lot LOT_0963,11272.5,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1115,ACC_0203_1,CLI_0203,HLTH,sell,market,10.0,,154.48,filled,fifo,2026-06-28,2026-06-28,2026-06-29,False,315.32,Historical portfolio rebalance,1544.8,0.0,NASDAQ_NMS,True,long_term
+ORD_1116,ACC_0203_1,CLI_0203,STRM,sell,market,10.0,,143.21,filled,fifo,2026-10-10,2026-10-10,2026-10-12,False,-50.82,Historical portfolio rebalance,1432.1,0.0,NASDAQ_NMS,True,short_term
+ORD_1117,ACC_0204_1,CLI_0204,AMTI,buy,market,75.0,,303.84,filled,fifo,2026-03-03,2026-03-03,2026-03-04,False,,Initial acquisition lot LOT_0965,22788.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1118,ACC_0204_1,CLI_0204,FINX,buy,market,75.0,,96.99,filled,fifo,2026-04-07,2026-04-07,2026-04-08,False,,Initial acquisition lot LOT_0966,7274.25,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1119,ACC_0204_1,CLI_0204,NVTX,buy,market,40.0,,151.61,filled,fifo,2025-12-15,2025-12-15,2025-12-16,False,,Initial acquisition lot LOT_0967,6064.4,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1120,ACC_0204_1,CLI_0204,BIOV,sell,market,50.0,,44.9,filled,fifo,2026-07-01,2026-07-01,2026-07-02,False,738.5,Historical portfolio rebalance,2245.0,0.0,NASDAQ_NMS,True,long_term
+ORD_1121,ACC_0205_1,CLI_0205,MRQQ,buy,market,40.0,,557.42,filled,fifo,2025-10-15,2025-10-15,2025-10-16,False,,Initial acquisition lot LOT_0969,22296.8,0.0,NYSE_ARCA,True,not_applicable
+ORD_1122,ACC_0205_1,CLI_0205,AERO,buy,market,25.0,,185.68,filled,fifo,2025-05-10,2025-05-10,2025-05-12,False,,Initial acquisition lot LOT_0970,4642.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1123,ACC_0205_1,CLI_0205,STRM,buy,market,25.0,,102.85,filled,fifo,2025-08-18,2025-08-18,2025-08-19,False,,Initial acquisition lot LOT_0971,2571.25,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1124,ACC_0205_1,CLI_0205,QBIT,buy,limit,50.0,29.45,,cancelled,fifo,2026-04-02,,,False,,Expired day limit order,1472.5,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1125,ACC_0205_1,CLI_0205,AMDV,buy,limit,10.0,106.32,,cancelled,fifo,2026-06-04,,,False,,Expired day limit order,1063.2,0.0,NYSE_ARCA,True,not_applicable
+ORD_1126,ACC_0206_1,CLI_0206,STRM,buy,market,25.0,,151.71,filled,fifo,2025-06-12,2025-06-12,2025-06-13,False,,Initial acquisition lot LOT_0973,3792.75,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1127,ACC_0206_1,CLI_0206,ENGY,buy,market,100.0,,79.07,filled,fifo,2026-10-07,2026-10-07,2026-10-08,False,,Initial acquisition lot LOT_0974,7907.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1128,ACC_0206_1,CLI_0206,AERO,buy,market,150.0,,190.05,filled,fifo,2026-06-12,2026-06-12,2026-06-15,False,,Initial acquisition lot LOT_0975,28507.5,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1129,ACC_0206_1,CLI_0206,MRQQ,buy,market,100.0,,571.22,filled,fifo,2025-12-01,2025-12-01,2025-12-02,False,,Initial acquisition lot LOT_0976,57122.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1130,ACC_0206_1,CLI_0206,BIOV,buy,market,150.0,,34.67,filled,fifo,2025-03-09,2025-03-09,2025-03-10,False,,Initial acquisition lot LOT_0977,5200.5,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1131,ACC_0206_1,CLI_0206,MRSP,buy,limit,30.0,544.32,,cancelled,fifo,2026-01-22,,,False,,Expired day limit order,16329.6,0.0,NYSE_ARCA,True,not_applicable
+ORD_1132,ACC_0206_1,CLI_0206,QBIT,buy,limit,50.0,26.86,,cancelled,fifo,2026-05-15,,,False,,Expired day limit order,1343.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1133,ACC_0207_1,CLI_0207,FINX,buy,market,50.0,,98.15,filled,fifo,2026-03-07,2026-03-07,2026-03-09,False,,Initial acquisition lot LOT_0979,4907.5,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1134,ACC_0207_1,CLI_0207,AMBD,buy,market,15.0,,97.9,filled,fifo,2025-06-03,2025-06-03,2025-06-04,False,,Initial acquisition lot LOT_0980,1468.5,0.0,NYSE_ARCA,True,not_applicable
+ORD_1135,ACC_0207_1,CLI_0207,APXM,buy,market,150.0,,199.83,filled,fifo,2026-04-29,2026-04-29,2026-04-30,False,,Initial acquisition lot LOT_0981,29974.5,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1136,ACC_0207_1,CLI_0207,MRSP,buy,market,40.0,,540.64,filled,fifo,2025-05-06,2025-05-06,2025-05-07,False,,Initial acquisition lot LOT_0982,21625.6,0.0,NYSE_ARCA,True,not_applicable
+ORD_1137,ACC_0207_1,CLI_0207,RETL,sell,market,20.0,,69.57,filled,fifo,2026-08-25,2026-08-25,2026-08-26,False,-210.17,Historical portfolio rebalance,1391.4,0.0,NASDAQ_NMS,True,short_term
+ORD_1138,ACC_0207_1,CLI_0207,QBIT,sell,market,20.0,,29.17,filled,fifo,2026-04-18,2026-04-18,2026-04-20,False,41.49,Historical portfolio rebalance,583.4,0.0,NASDAQ_NMS,True,long_term
+ORD_1139,ACC_0208_1,CLI_0208,BIOV,buy,market,25.0,,51.37,filled,fifo,2026-10-11,2026-10-11,2026-10-12,False,,Initial acquisition lot LOT_0984,1284.25,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1140,ACC_0208_1,CLI_0208,AMBD,buy,market,75.0,,90.5,filled,fifo,2026-04-19,2026-04-19,2026-04-20,False,,Initial acquisition lot LOT_0985,6787.5,0.0,NYSE_ARCA,True,not_applicable
+ORD_1141,ACC_0208_1,CLI_0208,AMSP,buy,market,25.0,,434.43,filled,fifo,2025-11-25,2025-11-25,2025-11-26,False,,Initial acquisition lot LOT_0986,10860.75,0.0,NYSE_ARCA,True,not_applicable
+ORD_1142,ACC_0208_1,CLI_0208,QBIT,buy,limit,50.0,29.48,,cancelled,fifo,2026-02-16,,,False,,Expired day limit order,1474.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1143,ACC_0209_1,CLI_0209,HLTH,buy,market,25.0,,176.62,filled,fifo,2025-04-12,2025-04-12,2025-04-14,False,,Initial acquisition lot LOT_0987,4415.5,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1144,ACC_0209_1,CLI_0209,MRQQ,buy,market,150.0,,480.88,filled,fifo,2025-07-19,2025-07-19,2025-07-21,False,,Initial acquisition lot LOT_0988,72132.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1145,ACC_0209_1,CLI_0209,APXM,buy,market,50.0,,167.2,filled,fifo,2026-10-11,2026-10-11,2026-10-12,False,,Initial acquisition lot LOT_0989,8360.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1146,ACC_0209_1,CLI_0209,MRBD,buy,market,75.0,,112.01,filled,fifo,2025-09-07,2025-09-07,2025-09-08,False,,Initial acquisition lot LOT_0990,8400.75,0.0,NYSE_ARCA,True,not_applicable
+ORD_1147,ACC_0209_1,CLI_0209,AMSP,sell,market,10.0,,492.11,filled,fifo,2026-02-17,2026-02-17,2026-02-18,False,808.3,Historical portfolio rebalance,4921.1,0.0,NYSE_ARCA,True,long_term
+ORD_1148,ACC_0209_1,CLI_0209,AMDV,sell,market,50.0,,114.58,filled,fifo,2026-01-21,2026-01-21,2026-01-22,False,-111.51,Historical portfolio rebalance,5729.0,0.0,NYSE_ARCA,True,short_term
+ORD_1149,ACC_0210_1,CLI_0210,RETL,buy,market,75.0,,96.13,filled,fifo,2025-12-21,2025-12-21,2025-12-22,False,,Initial acquisition lot LOT_0992,7209.75,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1150,ACC_0210_1,CLI_0210,MRSP,buy,market,25.0,,607.05,filled,fifo,2026-01-17,2026-01-17,2026-01-19,False,,Initial acquisition lot LOT_0993,15176.25,0.0,NYSE_ARCA,True,not_applicable
+ORD_1151,ACC_0210_1,CLI_0210,AMBD,buy,market,150.0,,76.28,filled,fifo,2026-10-01,2026-10-01,2026-10-02,False,,Initial acquisition lot LOT_0994,11442.0,0.0,NYSE_ARCA,True,not_applicable
+ORD_1152,ACC_0210_1,CLI_0210,BIOV,buy,market,100.0,,49.07,filled,fifo,2026-01-16,2026-01-16,2026-01-19,False,,Initial acquisition lot LOT_0995,4907.0,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1153,ACC_0210_1,CLI_0210,AERO,buy,market,40.0,,186.53,filled,fifo,2025-04-06,2025-04-06,2025-04-07,False,,Initial acquisition lot LOT_0996,7461.2,0.0,NASDAQ_NMS,True,not_applicable
+ORD_1154,ACC_0210_1,CLI_0210,BIOV,sell,market,20.0,,41.12,filled,fifo,2026-10-17,2026-10-17,2026-10-19,False,-368.89,Historical portfolio rebalance,822.4,0.0,NASDAQ_NMS,True,short_term
 ORD_2001,ACC_0049_1,CLI_0049,NVTX,buy,market,5.0,,132.0,filled,fifo,2026-12-11,2026-12-11,2026-12-14,False,,Intraday buy today,660.0,0.0,NASDAQ_NMS,True,not_applicable

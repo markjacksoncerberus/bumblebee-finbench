@@ -56,6 +56,15 @@ class Client:
     prior_year_lt_loss_carryforward: float = 0.0
     lifetime_gift_exemption_used: float = 0.0
     charitable_carryforward: float = 0.0
+    charitable_carryforward_expiry_year: int | None = None
+    amt_credit_carryforward: float = 0.0  # Form 8801 Minimum Tax Credit
+    suspended_passive_loss_carryforward: float = 0.0  # Form 8582 §469 PAL
+    investment_interest_carryforward: float = 0.0  # Form 4952 §163(d)
+    ftc_passive_carryforward: float = 0.0  # Form 1116 Passive Basket
+    ftc_general_carryforward: float = 0.0  # Form 1116 General Basket
+    sec1231_nonrecaptured_loss_5yr: float = 0.0  # §1231(c) 5-year lookback
+    state_residency_days_ytd: int = 0  # Statutory residency day-count log
+    last_indirect_ira_rollover_date: str | None = None  # Bobrow 12-month log
 
 
 @dataclass

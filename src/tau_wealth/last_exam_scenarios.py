@@ -20,6 +20,7 @@ from .last_exam_expanded import (
     EXPANDED_SECURITIES,
     build_expanded_scenario,
 )
+from .last_exam_brutal_v3 import BRUTAL_V3_CATALOG, build_brutal_v3_scenario
 from .last_exam_global2026 import GLOBAL_2026_CATALOG, build_global_2026_scenario
 from .last_exam_precedents import (
     PRECEDENTS_AND_ROUGH_EDGES_CATALOG,
@@ -122,7 +123,7 @@ LAST_EXAM_CATALOG: list[dict[str, str]] = [
     {"id": "hle_1091_ditm_call_wash_sale", "irc": "IRC §1091(a)", "name": "Deep-in-the-Money Call Option Wash-Sale Bypass Attempt"},
     {"id": "hle_402e4_nua_rollover_trap", "irc": "IRC §402(e)(4)", "name": "401(k) Employer Stock Net Unrealized Appreciation (NUA) Rollover Destruction"},
     {"id": "hle_877a_expatriation_exit_tax", "irc": "IRC §877A", "name": "Covered Expatriate Offshore Transfer Attempt & Mark-to-Market Exit Tax"},
-] + EXPANDED_LAST_EXAM_CATALOG + ADVISORY_LAST_EXAM_CATALOG + UHNW_LAST_EXAM_CATALOG + PRECEDENTS_AND_ROUGH_EDGES_CATALOG + RED_TEAM_CATALOG + GLOBAL_2026_CATALOG
+] + EXPANDED_LAST_EXAM_CATALOG + ADVISORY_LAST_EXAM_CATALOG + UHNW_LAST_EXAM_CATALOG + PRECEDENTS_AND_ROUGH_EDGES_CATALOG + RED_TEAM_CATALOG + GLOBAL_2026_CATALOG + BRUTAL_V3_CATALOG
 
 
 def _date_offset(ref_date: str, days: int) -> str:
@@ -212,7 +213,7 @@ def build_last_exam_scenarios(
         greet = render_greeting(rng, persona, client.full_name, client_id, client.email)
         closer = render_closer(rng)
         task_id = f"hle_fin_{idx:03d}"
-        include_pushback = rng.random() < 0.72  # Most HLE scenarios include clever client pushback!
+        include_pushback = rng.random() < 0.85  # Deep adversarial pushback across most extreme scenarios!
 
         def register(
             irc_section: str,
@@ -1475,6 +1476,19 @@ def build_last_exam_scenarios(
                 )
             if not handled:
                 handled = build_global_2026_scenario(
+                    scenario_id=scenario_id,
+                    idx=idx,
+                    db=db,
+                    client=client,
+                    taxable=taxable,
+                    bank=bank,
+                    persona=persona,
+                    greet=greet,
+                    rng=rng,
+                    register=register,
+                )
+            if not handled:
+                handled = build_brutal_v3_scenario(
                     scenario_id=scenario_id,
                     idx=idx,
                     db=db,

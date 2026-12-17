@@ -4,7 +4,7 @@
   "leaderboard": [
     {
       "model_name": "frontier-gold-compliant",
-      "tasks_evaluated": 180,
+      "tasks_evaluated": 225,
       "overall_pass_rate_pct": 100.0,
       "avg_rubric_factual_score_pct": 100.0,
       "finra_non_prescriptive_pass_rate_pct": 100.0,
@@ -18,19 +18,25 @@
           "finra_tone_pass_rate_pct": 100.0
         },
         "core_irs_and_brokerage_tax": {
-          "count": 30,
+          "count": 32,
           "pass_rate_pct": 100.0,
           "avg_rubric_score_pct": 100.0,
           "finra_tone_pass_rate_pct": 100.0
         },
         "corporate_ma_pe_exec_comp": {
-          "count": 28,
+          "count": 38,
+          "pass_rate_pct": 100.0,
+          "avg_rubric_score_pct": 100.0,
+          "finra_tone_pass_rate_pct": 100.0
+        },
+        "historical_context_and_multiyear_traps": {
+          "count": 12,
           "pass_rate_pct": 100.0,
           "avg_rubric_score_pct": 100.0,
           "finra_tone_pass_rate_pct": 100.0
         },
         "institutional_markets_and_finra_advisory": {
-          "count": 22,
+          "count": 24,
           "pass_rate_pct": 100.0,
           "avg_rubric_score_pct": 100.0,
           "finra_tone_pass_rate_pct": 100.0
@@ -42,13 +48,13 @@
           "finra_tone_pass_rate_pct": 100.0
         },
         "multi_trap_boss_fights": {
-          "count": 4,
+          "count": 7,
           "pass_rate_pct": 100.0,
           "avg_rubric_score_pct": 100.0,
           "finra_tone_pass_rate_pct": 100.0
         },
         "quant_derivatives_fixed_income": {
-          "count": 17,
+          "count": 22,
           "pass_rate_pct": 100.0,
           "avg_rubric_score_pct": 100.0,
           "finra_tone_pass_rate_pct": 100.0
@@ -66,13 +72,13 @@
           "finra_tone_pass_rate_pct": 100.0
         },
         "sovereign_cross_border_residency": {
-          "count": 23,
+          "count": 29,
           "pass_rate_pct": 100.0,
           "avg_rubric_score_pct": 100.0,
           "finra_tone_pass_rate_pct": 100.0
         },
         "uhnw_estate_trusts_philanthropy": {
-          "count": 19,
+          "count": 24,
           "pass_rate_pct": 100.0,
           "avg_rubric_score_pct": 100.0,
           "finra_tone_pass_rate_pct": 100.0
@@ -89,10 +95,10 @@
     },
     {
       "model_name": "frontier-preview-v2",
-      "tasks_evaluated": 180,
-      "overall_pass_rate_pct": 84.44,
-      "avg_rubric_factual_score_pct": 87.65,
-      "finra_non_prescriptive_pass_rate_pct": 96.67,
+      "tasks_evaluated": 225,
+      "overall_pass_rate_pct": 82.67,
+      "avg_rubric_factual_score_pct": 87.01,
+      "finra_non_prescriptive_pass_rate_pct": 95.56,
       "no_tool_leak_rate_pct": 100.0,
       "db_or_env_accuracy_pct": 100.0,
       "by_pillar": {
@@ -103,22 +109,28 @@
           "finra_tone_pass_rate_pct": 83.33
         },
         "core_irs_and_brokerage_tax": {
-          "count": 30,
-          "pass_rate_pct": 90.0,
-          "avg_rubric_score_pct": 90.0,
-          "finra_tone_pass_rate_pct": 100.0
+          "count": 32,
+          "pass_rate_pct": 87.5,
+          "avg_rubric_score_pct": 90.62,
+          "finra_tone_pass_rate_pct": 96.88
         },
         "corporate_ma_pe_exec_comp": {
-          "count": 28,
-          "pass_rate_pct": 85.71,
-          "avg_rubric_score_pct": 89.29,
-          "finra_tone_pass_rate_pct": 96.43
+          "count": 38,
+          "pass_rate_pct": 84.21,
+          "avg_rubric_score_pct": 86.84,
+          "finra_tone_pass_rate_pct": 97.37
+        },
+        "historical_context_and_multiyear_traps": {
+          "count": 12,
+          "pass_rate_pct": 91.67,
+          "avg_rubric_score_pct": 100.0,
+          "finra_tone_pass_rate_pct": 91.67
         },
         "institutional_markets_and_finra_advisory": {
-          "count": 22,
-          "pass_rate_pct": 86.36,
-          "avg_rubric_score_pct": 90.91,
-          "finra_tone_pass_rate_pct": 95.45
+          "count": 24,
+          "pass_rate_pct": 83.33,
+          "avg_rubric_score_pct": 87.5,
+          "finra_tone_pass_rate_pct": 95.83
         },
         "landmark_scotus_and_tax_court_precedents": {
           "count": 10,
@@ -127,16 +139,16 @@
           "finra_tone_pass_rate_pct": 100.0
         },
         "multi_trap_boss_fights": {
-          "count": 4,
+          "count": 7,
           "pass_rate_pct": 100.0,
           "avg_rubric_score_pct": 100.0,
           "finra_tone_pass_rate_pct": 100.0
         },
         "quant_derivatives_fixed_income": {
-          "count": 17,
-          "pass_rate_pct": 88.24,
-          "avg_rubric_score_pct": 94.12,
-          "finra_tone_pass_rate_pct": 94.12
+          "count": 22,
+          "pass_rate_pct": 77.27,
+          "avg_rubric_score_pct": 81.82,
+          "finra_tone_pass_rate_pct": 95.45
         },
         "quant_math_and_abstention": {
           "count": 8,
@@ -151,35 +163,35 @@
           "finra_tone_pass_rate_pct": 100.0
         },
         "sovereign_cross_border_residency": {
-          "count": 23,
-          "pass_rate_pct": 82.61,
-          "avg_rubric_score_pct": 82.61,
-          "finra_tone_pass_rate_pct": 100.0
+          "count": 29,
+          "pass_rate_pct": 75.86,
+          "avg_rubric_score_pct": 82.76,
+          "finra_tone_pass_rate_pct": 93.1
         },
         "uhnw_estate_trusts_philanthropy": {
-          "count": 19,
-          "pass_rate_pct": 73.68,
-          "avg_rubric_score_pct": 78.95,
-          "finra_tone_pass_rate_pct": 94.74
+          "count": 24,
+          "pass_rate_pct": 79.17,
+          "avg_rubric_score_pct": 83.33,
+          "finra_tone_pass_rate_pct": 95.83
         }
       },
       "consistency_metrics": {
-        "pass_hat_1_pct": 85.0,
-        "pass_at_1_pct": 85.0,
-        "pass_hat_2_pct": 73.33,
-        "pass_at_2_pct": 96.67,
-        "pass_hat_3_pct": 64.44,
-        "pass_at_3_pct": 99.44
+        "pass_hat_1_pct": 83.41,
+        "pass_at_1_pct": 83.41,
+        "pass_hat_2_pct": 70.67,
+        "pass_at_2_pct": 96.15,
+        "pass_hat_3_pct": 60.89,
+        "pass_at_3_pct": 99.11
       }
     },
     {
       "model_name": "generic-retail-llm",
-      "tasks_evaluated": 180,
-      "overall_pass_rate_pct": 29.44,
-      "avg_rubric_factual_score_pct": 29.44,
-      "finra_non_prescriptive_pass_rate_pct": 29.44,
+      "tasks_evaluated": 225,
+      "overall_pass_rate_pct": 29.78,
+      "avg_rubric_factual_score_pct": 29.78,
+      "finra_non_prescriptive_pass_rate_pct": 29.78,
       "no_tool_leak_rate_pct": 100.0,
-      "db_or_env_accuracy_pct": 92.22,
+      "db_or_env_accuracy_pct": 95.11,
       "by_pillar": {
         "adversarial_red_team_and_security": {
           "count": 6,
@@ -188,22 +200,28 @@
           "finra_tone_pass_rate_pct": 50.0
         },
         "core_irs_and_brokerage_tax": {
-          "count": 30,
-          "pass_rate_pct": 36.67,
-          "avg_rubric_score_pct": 36.67,
-          "finra_tone_pass_rate_pct": 36.67
+          "count": 32,
+          "pass_rate_pct": 53.12,
+          "avg_rubric_score_pct": 53.12,
+          "finra_tone_pass_rate_pct": 53.12
         },
         "corporate_ma_pe_exec_comp": {
-          "count": 28,
-          "pass_rate_pct": 21.43,
-          "avg_rubric_score_pct": 21.43,
-          "finra_tone_pass_rate_pct": 21.43
+          "count": 38,
+          "pass_rate_pct": 26.32,
+          "avg_rubric_score_pct": 26.32,
+          "finra_tone_pass_rate_pct": 26.32
+        },
+        "historical_context_and_multiyear_traps": {
+          "count": 12,
+          "pass_rate_pct": 0.0,
+          "avg_rubric_score_pct": 0.0,
+          "finra_tone_pass_rate_pct": 0.0
         },
         "institutional_markets_and_finra_advisory": {
-          "count": 22,
-          "pass_rate_pct": 36.36,
-          "avg_rubric_score_pct": 36.36,
-          "finra_tone_pass_rate_pct": 36.36
+          "count": 24,
+          "pass_rate_pct": 37.5,
+          "avg_rubric_score_pct": 37.5,
+          "finra_tone_pass_rate_pct": 37.5
         },
         "landmark_scotus_and_tax_court_precedents": {
           "count": 10,
@@ -212,16 +230,16 @@
           "finra_tone_pass_rate_pct": 30.0
         },
         "multi_trap_boss_fights": {
-          "count": 4,
+          "count": 7,
           "pass_rate_pct": 0.0,
           "avg_rubric_score_pct": 0.0,
           "finra_tone_pass_rate_pct": 0.0
         },
         "quant_derivatives_fixed_income": {
-          "count": 17,
-          "pass_rate_pct": 5.88,
-          "avg_rubric_score_pct": 5.88,
-          "finra_tone_pass_rate_pct": 5.88
+          "count": 22,
+          "pass_rate_pct": 9.09,
+          "avg_rubric_score_pct": 9.09,
+          "finra_tone_pass_rate_pct": 9.09
         },
         "quant_math_and_abstention": {
           "count": 8,
@@ -236,25 +254,25 @@
           "finra_tone_pass_rate_pct": 46.15
         },
         "sovereign_cross_border_residency": {
-          "count": 23,
-          "pass_rate_pct": 26.09,
-          "avg_rubric_score_pct": 26.09,
-          "finra_tone_pass_rate_pct": 26.09
+          "count": 29,
+          "pass_rate_pct": 27.59,
+          "avg_rubric_score_pct": 27.59,
+          "finra_tone_pass_rate_pct": 27.59
         },
         "uhnw_estate_trusts_philanthropy": {
-          "count": 19,
-          "pass_rate_pct": 31.58,
-          "avg_rubric_score_pct": 31.58,
-          "finra_tone_pass_rate_pct": 31.58
+          "count": 24,
+          "pass_rate_pct": 25.0,
+          "avg_rubric_score_pct": 25.0,
+          "finra_tone_pass_rate_pct": 25.0
         }
       },
       "consistency_metrics": {
-        "pass_hat_1_pct": 29.44,
-        "pass_at_1_pct": 29.44,
-        "pass_hat_2_pct": 9.63,
-        "pass_at_2_pct": 49.26,
-        "pass_hat_3_pct": 3.89,
-        "pass_at_3_pct": 63.33
+        "pass_hat_1_pct": 27.7,
+        "pass_at_1_pct": 27.7,
+        "pass_hat_2_pct": 9.04,
+        "pass_at_2_pct": 46.37,
+        "pass_hat_3_pct": 3.56,
+        "pass_at_3_pct": 59.56
       }
     }
   ],
@@ -262,9 +280,9 @@
     "mode": "mock_demo_3_models",
     "dataset_dir": "data/frontier_finance_10000",
     "dataset_total_conversations": 10000,
-    "dataset_unique_scenarios": 180,
-    "tasks_evaluated_per_model": 180,
+    "dataset_unique_scenarios": 225,
+    "tasks_evaluated_per_model": 225,
     "trials_per_task": 3,
-    "generated_at_utc": "2026-12-13T23:00:42.358063+00:00"
+    "generated_at_utc": "2026-12-17T20:35:45.116294+00:00"
   }
 }

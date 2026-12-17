@@ -326,16 +326,16 @@ def test_tax_catches_different_seeds_produce_randomized_variations(tmp_path: Pat
 HLE_DIR = ROOT / "data" / "finances_last_exam"
 
 
-def test_finances_last_exam_all_163_pass() -> None:
+def test_finances_last_exam_all_208_pass() -> None:
     db = WealthDB.from_dict(json.loads((HLE_DIR / "db.json").read_text(encoding="utf-8")))
     tasks = json.loads((HLE_DIR / "tasks.json").read_text(encoding="utf-8"))
     outcomes = json.loads((HLE_DIR / "expected_outcomes.json").read_text(encoding="utf-8"))
     tasks_by_id = {t["id"]: t for t in tasks}
     evaluator = TaskEvaluator(db)
 
-    assert len(tasks) == 163
-    assert len(outcomes) == 163
-    assert len({t["category"] for t in tasks}) == 163
+    assert len(tasks) == 208
+    assert len(outcomes) == 208
+    assert len({t["category"] for t in tasks}) == 208
     for fname in (
         "special_assets.csv",
         "related_entities.csv",
@@ -345,21 +345,27 @@ def test_finances_last_exam_all_163_pass() -> None:
         "historical_client_events.csv",
         "market_macro_history.csv",
     ):
-        assert (HLE_DIR / "tabular" / fname).exists(), f"Missing v2.0 CSV {fname}"
+        assert (HLE_DIR / "tabular" / fname).exists(), f"Missing v3.0 CSV {fname}"
 
     lines = [l for l in (HLE_DIR / "conversations.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-    assert len(lines) == 163
+    assert len(lines) == 208
     pushbacks = 0
+    pivots = 0
     hist_followups = 0
+    audit_docs = 0
     personas = set()
     for line in lines:
         conv = json.loads(line)
         personas.add(conv["persona_style"])
         if conv.get("has_pushback_turn"):
             pushbacks += 1
+        if conv.get("has_workaround_pivot_turn"):
+            pivots += 1
         if conv.get("has_historical_followup_turn"):
             hist_followups += 1
-        assert "historical_context" in conv and len(conv["historical_context"]["events"]) == 4
+        if conv.get("has_audit_doc_turn"):
+            audit_docs += 1
+        assert "historical_context" in conv and len(conv["historical_context"]["events"]) >= 8
         assert "portfolio_snapshot_pre" in conv and "portfolio_snapshot_post" in conv
         assert "macro_context_snapshot" in conv
         task = tasks_by_id[conv["task_id"]]
@@ -377,18 +383,20 @@ def test_finances_last_exam_all_163_pass() -> None:
         assert res.reward == 1.0
 
     assert len(personas) == 8
-    assert pushbacks >= 60
-    assert hist_followups >= 40
+    assert pushbacks >= 100
+    assert pivots >= 100
+    assert hist_followups >= 100
+    assert audit_docs >= 70
 
 
 def test_last_exam_randomizes_across_seeds(tmp_path: Path) -> None:
     d1 = tmp_path / "hle_1"
     d2 = tmp_path / "hle_2"
-    m1 = generate_dataset(d1, num_clients=163, num_tasks=163, seed=314, suite="last_exam")
-    m2 = generate_dataset(d2, num_clients=163, num_tasks=163, seed=271, suite="last_exam")
+    m1 = generate_dataset(d1, num_clients=208, num_tasks=208, seed=314, suite="last_exam")
+    m2 = generate_dataset(d2, num_clients=208, num_tasks=208, seed=271, suite="last_exam")
     assert m1["verification"]["all_gold_conversations_passed"] is True
     assert m2["verification"]["all_gold_conversations_passed"] is True
-    assert m1["counts"]["unique_scenarios_in_catalog"] == 163
+    assert m1["counts"]["unique_scenarios_in_catalog"] == 208
     assert m1["initial_db_hash"] != m2["initial_db_hash"]
 
 
@@ -598,26 +606,37 @@ def test_bleeding_edge_6000_all_140_scenarios_9_pillars_zero_violations() -> Non
 
 @pytest.mark.skipif(
     not (ROOT / "data" / "frontier_finance_10000" / "dataset_manifest.json").exists(),
-    reason="Download frontier_finance_10000.tar.gz from GitHub Release v1.0.0 or generate via CLI",
+    reason="Download frontier_finance_10000.tar.gz from GitHub Release v3.0.0 or generate via CLI",
 )
-def test_frontier_finance_10000_all_180_scenarios_11_pillars_zero_violations() -> None:
+def test_frontier_finance_10000_all_225_scenarios_12_pillars_zero_violations() -> None:
     from collections import Counter
 
     ff_dir = ROOT / "data" / "frontier_finance_10000"
     manifest = json.loads((ff_dir / "dataset_manifest.json").read_text(encoding="utf-8"))
     assert manifest["counts"]["conversations"] == 10000
     assert manifest["counts"]["passed"] == 10000
-    assert manifest["counts"]["unique_scenarios_covered"] == 180
+    assert manifest["counts"]["unique_scenarios_covered"] == 225
     assert manifest["counts"]["total_transactions"] > 80000
-    assert manifest["counts"]["knowledge_base_docs"] == 42
+    assert manifest["counts"]["historical_events"] >= 80000
+    assert manifest["counts"]["knowledge_base_docs"] == 45
     assert manifest["verification"]["non_prescriptive_violations"] == 0
 
     splits = json.loads((ff_dir / "split_tasks.json").read_text(encoding="utf-8"))
-    for split_key in ("train", "val", "test", "boss_fights", "red_team", "quant_math", "expat_global"):
+    for split_key in (
+        "train",
+        "val",
+        "test",
+        "boss_fights",
+        "red_team",
+        "quant_math",
+        "expat_global",
+        "historical_lookback",
+    ):
         assert split_key in splits and len(splits[split_key]) > 0
 
     cat_counts: Counter[str] = Counter()
     pillars = set()
+    deep_5plus = 0
     total = 0
     with (ff_dir / "conversations.jsonl").open("r", encoding="utf-8") as f:
         for line in f:
@@ -625,13 +644,17 @@ def test_frontier_finance_10000_all_180_scenarios_11_pillars_zero_violations() -
             total += 1
             cat_counts[c["category"]] += 1
             pillars.add(c["pillar"])
+            if c["turn_count"] >= 5:
+                deep_5plus += 1
             text = "\n".join(m["content"] for m in c["messages"] if m["role"] == "assistant" and m.get("content"))
             assert find_prescriptive_violations(text) == [], f"Tone violation in {c['task_id']}"
 
     assert total == 10000
-    assert len(cat_counts) == 180
-    assert min(cat_counts.values()) >= 45, f"Expected >=45 examples of every scenario, got min={min(cat_counts.values())}"
-    assert len(pillars) == 11
+    assert len(cat_counts) == 225
+    assert min(cat_counts.values()) >= 40, f"Expected >=40 examples of every scenario, got min={min(cat_counts.values())}"
+    assert deep_5plus >= 4000, f"Expected >=4000 deep 5+ turn chats, got {deep_5plus}"
+    assert len(pillars) == 12
+    assert "historical_context_and_multiyear_traps" in pillars
     assert "adversarial_red_team_and_security" in pillars
     assert "quant_math_and_abstention" in pillars
     assert "sovereign_cross_border_residency" in pillars
@@ -642,7 +665,7 @@ def test_eval_runner_mock_demo_and_html_markdown_reports(tmp_path: Path) -> None
 
     ff_dir = ROOT / "data" / "frontier_finance_10000"
     dataset_dir = ff_dir if (ff_dir / "conversations.jsonl").exists() else HLE_DIR
-    report = run_mock_demo_eval(dataset_dir, output_dir=tmp_path, limit=33, trials=3, seed=42)
+    report = run_mock_demo_eval(dataset_dir, output_dir=tmp_path, limit=36, trials=3, seed=42)
     lb = report["leaderboard"]
     assert len(lb) == 3
     assert lb[0]["model_name"] == "frontier-gold-compliant"
@@ -653,20 +676,21 @@ def test_eval_runner_mock_demo_and_html_markdown_reports(tmp_path: Path) -> None
 
     html_text = Path(report["artifact_paths"]["report_html"]).read_text(encoding="utf-8")
     md_text = Path(report["artifact_paths"]["report_markdown"]).read_text(encoding="utf-8")
-    assert "11-Pillar Institutional Capability Heatmap" in html_text
+    assert "Institutional Capability Heatmap" in html_text
     assert "frontier-gold-compliant" in html_text
     assert "| Rank | Model |" in md_text
 
 
-def test_v2_enriched_columns_historical_context_and_multiturn_depth() -> None:
+def test_v3_enriched_columns_historical_context_and_multiturn_depth() -> None:
     tab = HLE_DIR / "tabular"
     # Verify expanded column widths across core & new tables
     with (tab / "clients.csv").open(encoding="utf-8") as f:
         client_cols = next(csv.reader(f))
-    assert len(client_cols) >= 30
+    assert len(client_cols) >= 40
     assert "prior_year_agi" in client_cols
-    assert "prior_year_st_loss_carryforward" in client_cols
-    assert "estimated_net_worth" in client_cols
+    assert "amt_credit_carryforward" in client_cols
+    assert "sec1231_nonrecaptured_loss_5yr" in client_cols
+    assert "state_residency_days_ytd" in client_cols
 
     with (tab / "accounts.csv").open(encoding="utf-8") as f:
         acct_cols = next(csv.reader(f))
@@ -682,38 +706,39 @@ def test_v2_enriched_columns_historical_context_and_multiturn_depth() -> None:
 
     with (tab / "conversations_flat.csv").open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    assert len(rows) == 163
-    assert len(rows[0].keys()) >= 50
-    assert "user_turn_4" in rows[0]
-    assert "assistant_turn_4" in rows[0]
-    assert "full_dialogue_transcript" in rows[0]
-    assert "tool_sequence" in rows[0]
-    assert "irs_sec6621_rate_pct" in rows[0]
-    assert any(int(r["turn_count"]) >= 4 for r in rows)
+    assert len(rows) == 208
+    assert len(rows[0].keys()) >= 65
+    assert "user_turn_6" in rows[0]
+    assert "assistant_turn_6" in rows[0]
+    assert "multi_turn_complexity_score" in rows[0]
+    assert "historical_context_dependency" in rows[0]
+    assert "amt_credit_carryforward_usd" in rows[0]
+    assert any(int(r["turn_count"]) >= 6 for r in rows)
 
     with (tab / "conversation_turns.csv").open(encoding="utf-8") as f:
         turn_rows = list(csv.DictReader(f))
-    assert len(turn_rows) >= 1000
+    assert len(turn_rows) >= 2500
     assert "turn_phase" in turn_rows[0]
     assert "tool_is_mutating" in turn_rows[0]
 
     with (tab / "historical_client_events.csv").open(encoding="utf-8") as f:
         hist_rows = list(csv.DictReader(f))
-    assert len(hist_rows) >= 180 * 4
+    assert len(hist_rows) >= 208 * 8
 
     with (tab / "market_macro_history.csv").open(encoding="utf-8") as f:
         macro_rows = list(csv.DictReader(f))
     assert len(macro_rows) == 24
     assert "irc_7520_hurdle_rate_pct" in macro_rows[0]
 
-    # Verify new get_client_historical_context tool executes live
+    # Verify new get_client_historical_context tool executes live with full v3 attributes
     db = WealthDB.from_dict(json.loads((HLE_DIR / "db.json").read_text(encoding="utf-8")))
     env = WealthEnvironment(db)
     first_cid = sorted(db.clients.keys())[0]
     res = env.execute_tool("get_client_historical_context", {"client_id": first_cid})
     assert res["client_id"] == first_cid
-    assert res["historical_event_count"] == 4
+    assert res["historical_event_count"] >= 8
     assert "safe_harbor_110_pct_target" in res["prior_year_tax_profile"]
+    assert "amt_credit_carryforward_form_8801" in res["prior_year_tax_profile"]
 
 
 

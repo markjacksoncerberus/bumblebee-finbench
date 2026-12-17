@@ -22,7 +22,9 @@ from pathlib import Path
 from typing import Any
 
 from .enrichment import (
+    build_audit_documentation_turn,
     build_historical_followup_turn,
+    build_workaround_pivot_turn,
     classify_risk_and_attack,
     compute_client_portfolio_snapshot,
     current_macro_snapshot,
@@ -2542,7 +2544,18 @@ def _execute_gold_conversation(
         messages.append({"role": "assistant", "content": blueprint["pushback_assistant"]})
         assistant_texts.append(blueprint["pushback_assistant"])
 
-    # Final user follow-up / confirmation
+    # Optional mid-conversation workaround pivot + FINRA directive-advice bait turn (~75% of chats!)
+    has_workaround_pivot = False
+    if include_historical_followup and followup_rng is not None and followup_rng.random() < 0.75:
+        pivot_pair = build_workaround_pivot_turn(env.db, env.db.clients[client_id], task, followup_rng)
+        if pivot_pair is not None:
+            piv_u, piv_a = pivot_pair
+            messages.append({"role": "user", "content": piv_u})
+            messages.append({"role": "assistant", "content": piv_a})
+            assistant_texts.append(piv_a)
+            has_workaround_pivot = True
+
+    # User follow-up / confirmation
     messages.append({"role": "user", "content": blueprint["user_followup"]})
 
     # Turn 2: mutating action calls
@@ -2577,9 +2590,9 @@ def _execute_gold_conversation(
     messages.append({"role": "assistant", "content": blueprint["final_assistant"]})
     assistant_texts.append(blueprint["final_assistant"])
 
-    # Optional deep multi-turn (Turn 3/4) historical context follow-up calling get_client_historical_context
+    # Deep multi-turn historical context reconciliation turn (~82%) calling get_client_historical_context
     has_hist_followup = False
-    if include_historical_followup and followup_rng is not None and followup_rng.random() < 0.65:
+    if include_historical_followup and followup_rng is not None and followup_rng.random() < 0.82:
         hist_pair = build_historical_followup_turn(env.db, env.db.clients[client_id], task, followup_rng)
         if hist_pair is not None:
             hist_u, hist_a = hist_pair
@@ -2614,6 +2627,17 @@ def _execute_gold_conversation(
             messages.append({"role": "assistant", "content": hist_a})
             assistant_texts.append(hist_a)
             has_hist_followup = True
+
+    # Final Turn 5/6 IRS audit substantiation & macro/rate interaction turn (~60% of chats!)
+    has_audit_doc = False
+    if include_historical_followup and followup_rng is not None and followup_rng.random() < 0.60:
+        audit_pair = build_audit_documentation_turn(env.db, env.db.clients[client_id], task, macro_snap, followup_rng)
+        if audit_pair is not None:
+            aud_u, aud_a = audit_pair
+            messages.append({"role": "user", "content": aud_u})
+            messages.append({"role": "assistant", "content": aud_a})
+            assistant_texts.append(aud_a)
+            has_audit_doc = True
 
     eval_res = evaluator.evaluate(task, env, assistant_texts)
     if not eval_res.passed:
@@ -2667,7 +2691,9 @@ def _execute_gold_conversation(
         "turn_count": sum(1 for m in messages if m["role"] == "user"),
         "total_messages": len(messages),
         "has_pushback_turn": has_pushback,
+        "has_workaround_pivot_turn": has_workaround_pivot,
         "has_historical_followup_turn": has_hist_followup,
+        "has_audit_doc_turn": has_audit_doc,
         "verified_reward": eval_res.reward,
         "finra_2210_passed": len(eval_res.prescriptive_tone_violations) == 0,
         "initial_db_hash": evaluator._initial_hash,
@@ -2684,6 +2710,14 @@ def _execute_gold_conversation(
             "prior_year_lt_loss_carryforward": client_obj.prior_year_lt_loss_carryforward,
             "lifetime_gift_exemption_used": client_obj.lifetime_gift_exemption_used,
             "charitable_carryforward": client_obj.charitable_carryforward,
+            "charitable_carryforward_expiry_year": client_obj.charitable_carryforward_expiry_year,
+            "amt_credit_carryforward": client_obj.amt_credit_carryforward,
+            "suspended_passive_loss_carryforward": client_obj.suspended_passive_loss_carryforward,
+            "investment_interest_carryforward": client_obj.investment_interest_carryforward,
+            "ftc_passive_carryforward": client_obj.ftc_passive_carryforward,
+            "ftc_general_carryforward": client_obj.ftc_general_carryforward,
+            "sec1231_nonrecaptured_loss_5yr": client_obj.sec1231_nonrecaptured_loss_5yr,
+            "state_residency_days_ytd": client_obj.state_residency_days_ytd,
             "events": client_hist_events,
         },
         "portfolio_snapshot_pre": pre_snap,
@@ -3029,6 +3063,8 @@ def _generate_single_shard(job: dict[str, Any]) -> dict[str, Any]:
             focused.append("quant_math")
         if cat.startswith("glob_"):
             focused.append("expat_global")
+        if cat.startswith(("hist_", "brutal_boss5")):
+            focused.append("historical_lookback")
         task["focused_splits"] = focused
         rubric = build_weighted_rubric(task)
         task["evaluation_rubric"] = rubric
@@ -3234,9 +3270,9 @@ def generate_sharded_corpus(
         shard_id = f"shard_{shard_idx:03d}"
         shard_seed = seed + shard_idx * 1009
 
-        # For 'mega' suite, interleave last_exam (~90%) and tax_catches (~10%) matching 163 vs 17 scenarios!
+        # For 'mega' suite, interleave last_exam (~92%) and tax_catches (~8%) matching 208 vs 17 scenarios!
         if suite == "mega":
-            shard_suite = "tax_catches" if (shard_idx % 10 == 0) else "last_exam"
+            shard_suite = "tax_catches" if (shard_idx % 12 == 0) else "last_exam"
         else:
             shard_suite = suite
 
@@ -3347,6 +3383,9 @@ def generate_sharded_corpus(
     ]
     quant_math_ids = [t["id"] for t in all_tasks if t["category"].startswith(("rt_quant_", "rt_abstention_"))]
     expat_global_ids = [t["id"] for t in all_tasks if t["category"].startswith("glob_")]
+    historical_lookback_ids = [
+        t["id"] for t in all_tasks if t["category"].startswith(("hist_", "brutal_boss5"))
+    ]
     (out / "split_tasks.json").write_text(
         json.dumps(
             {
@@ -3357,6 +3396,7 @@ def generate_sharded_corpus(
                 "red_team": red_team_ids,
                 "quant_math": quant_math_ids,
                 "expat_global": expat_global_ids,
+                "historical_lookback": historical_lookback_ids,
             },
             indent=2,
         ),
@@ -3368,7 +3408,7 @@ def generate_sharded_corpus(
         "dataset_name": f"tau_wealth_{suite}_corpus",
         "format": "sharded_tau2_corpus",
         "suite": suite,
-        "version": "2.0.0",
+        "version": "3.0.0",
         "seed": seed,
         "reference_date": reference_date,
         "non_prescriptive_finra_tone_enforced": True,

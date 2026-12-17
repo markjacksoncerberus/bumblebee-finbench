@@ -813,5 +813,230 @@
     "id": "law26_wash_sale_crypto_vs_spot_etf",
     "irc": "IRC \u00a71091 / Notice 2014-21",
     "name": "Direct Spot Crypto (Property) vs. Spot Bitcoin ETF (Security) Wash-Sale Asymmetry"
+  },
+  {
+    "id": "hist_1231c_5yr_nonrecaptured_loss",
+    "irc": "IRC \u00a71231(c)",
+    "name": "Historical 5-Year Non-Recaptured Net \u00a71231 Loss Ordinary Recharacterization"
+  },
+  {
+    "id": "hist_53_amt_minimum_tax_credit_8801",
+    "irc": "IRC \u00a753 / Form 8801",
+    "name": "Prior-Year ISO AMT Minimum Tax Credit Carryforward (Regular Tax vs. TMT)"
+  },
+  {
+    "id": "hist_469g_suspended_pal_related_party",
+    "irc": "IRC \u00a7469(g) / Form 8582",
+    "name": "Suspended Passive Activity Loss Release Blocked by Partial or Related-Party Sale"
+  },
+  {
+    "id": "hist_170d1_5yr_charitable_cliff_expiry",
+    "irc": "IRC \u00a7170(d)(1)",
+    "name": "Expiring 5-Year Charitable Carryforward Cliff (Current-Year Gifts Consumed First)"
+  },
+  {
+    "id": "hist_163d4b_inv_interest_elect_qd",
+    "irc": "IRC \u00a7163(d)(4)(B) / Form 4952",
+    "name": "Form 4952 Margin Interest Carryforward Election vs. 20% Qualified Dividend Rate"
+  },
+  {
+    "id": "hist_904c_ftc_basket_10yr_expiry",
+    "irc": "IRC \u00a7904(c) / Form 1116",
+    "name": "Foreign Tax Credit 10-Year Expiration & Passive-vs-General Basket Firewall"
+  },
+  {
+    "id": "hist_183day_dual_state_residency_log",
+    "irc": "NY/CA 183-Day Statutory Residency",
+    "name": "Multi-Month Travel Log Crossing 183-Day Dual-State Intangible Double-Taxation Cliff"
+  },
+  {
+    "id": "hist_bobrow_prior_rollover_log_hit",
+    "irc": "IRC \u00a7408(d)(3)(B) / Bobrow",
+    "name": "Hidden Prior 60-Day Rollover in 10-Month Account Log Triggering Full Disqualification"
+  },
+  {
+    "id": "hist_408_form8606_lost_basis_audit",
+    "irc": "IRC \u00a7408(o) / Form 8606",
+    "name": "Multi-Year Form 8606 Non-Deductible IRA Basis Continuity Audit"
+  },
+  {
+    "id": "hist_1212b_st_lt_carryforward_netting",
+    "irc": "IRC \u00a71212(b) / Schedule D",
+    "name": "Multi-Year Schedule D ST vs. LT Capital Loss Carryforward Character Retention"
+  },
+  {
+    "id": "hist_408a_multiple_roth_conversion_5yr_clocks",
+    "irc": "IRC \u00a7408A / Reg. \u00a71.408A-6",
+    "name": "Separate 5-Year Recapture Clocks per Annual Roth Conversion & FIFO Ordering"
+  },
+  {
+    "id": "hist_2032a_special_use_10yr_recapture",
+    "irc": "IRC \u00a72032A / Form 706-A",
+    "name": "Family Farm/Ranch Estate Special-Use Valuation 10-Year Recapture Tax"
+  },
+  {
+    "id": "brutal_754_743b_stepup_vs_734b",
+    "irc": "IRC \u00a7754 / \u00a7743(b) / \u00a7743(d)",
+    "name": "Partnership \u00a7754 Irrevocability & Mandatory >$250k Substantial Built-In Loss Step-Down"
+  },
+  {
+    "id": "brutal_707a2b_disguised_sale_2yr",
+    "irc": "IRC \u00a7707(a)(2)(B)",
+    "name": "Partnership 2-Year Disguised Sale Presumption on Property Contribution + Cash Distribution"
+  },
+  {
+    "id": "brutal_704c_mixing_bowl_7yr",
+    "irc": "IRC \u00a7704(c)(1)(B) / \u00a7737",
+    "name": "Partnership 7-Year 'Mixing Bowl' Anti-Abuse Distribution Gain Recognition"
+  },
+  {
+    "id": "brutal_338h10_vs_336e_stock_as_asset",
+    "irc": "IRC \u00a7338(h)(10) / \u00a7336(e)",
+    "name": "M&A Stock-as-Asset Step-Up: Corporate-Buyer-Only \u00a7338(h)(10) vs. Non-Corporate \u00a7336(e)"
+  },
+  {
+    "id": "brutal_382_nol_ownership_change",
+    "irc": "IRC \u00a7382",
+    "name": "M&A >50% Ownership Change Haircutting Startup NOL Carryforward to FMV \u00d7 Tax-Exempt Rate"
+  },
+  {
+    "id": "brutal_269_srl_tax_avoidance_nol",
+    "irc": "IRC \u00a7269 / Reg. \u00a71.1502-21",
+    "name": "Principal-Purpose Loss-Corp Acquisition Disallowance (\u00a7269) & Consolidated SRLY NOL Cap"
+  },
+  {
+    "id": "brutal_1092_identified_straddle_loss",
+    "irc": "IRC \u00a71092(a)(2)",
+    "name": "Identified Straddle Basis-Add Rule vs. Standard Straddle Loss Carryforward"
+  },
+  {
+    "id": "brutal_1256_mixed_straddle_account",
+    "irc": "IRC \u00a71256(d) / Reg. \u00a71.1092(b)-4T",
+    "name": "Mixed Straddle Election Reconciling 60/40 SPX Options Against 100% ST SPY Stock Hedge"
+  },
+  {
+    "id": "brutal_1271_contingent_payment_debt",
+    "irc": "Reg. \u00a71.1275-4 (CPDI)",
+    "name": "Contingent Payment Debt Instrument Phantom Ordinary Interest (Noncontingent Bond Method)"
+  },
+  {
+    "id": "brutal_856_reit_1099div_unrecaptured",
+    "irc": "IRC \u00a7856 / \u00a7199A / \u00a71250",
+    "name": "REIT Dividend Layers: \u00a7199A Ordinary vs. Return-of-Capital Basis Reduction vs. 25% \u00a71250"
+  },
+  {
+    "id": "brutal_1031_reverse_eat_180day",
+    "irc": "Rev. Proc. 2000-37 / IRC \u00a71031",
+    "name": "Reverse \u00a71031 Exchange via EAT: 45-Day ID, 180-Day Parking Cliff & Mortgage Boot Asymmetry"
+  },
+  {
+    "id": "brutal_1031_drop_and_swap_partnership",
+    "irc": "IRC \u00a71031 / Form 1065 Q13",
+    "name": "Pre-Sale Partnership 'Drop-and-Swap' TIC Holding-Intent Audit Risk (Bolker / CA FTB)"
+  },
+  {
+    "id": "brutal_1033_involuntary_conversion",
+    "irc": "IRC \u00a71033",
+    "name": "Involuntary Conversion / Condemnation 2-Year vs. 3-Year Replacement Window"
+  },
+  {
+    "id": "brutal_678_bdlt_beneficiary_grantor",
+    "irc": "IRC \u00a7678 / \u00a72514(e)",
+    "name": "Beneficiary-Defective Inheritor's Trust (BDIT) $5,000/5% Lapse & \u00a7678(b) Parent Override"
+  },
+  {
+    "id": "brutal_2702_qprt_mortality_clawback",
+    "irc": "IRC \u00a72702 / \u00a72036",
+    "name": "QPRT Mortality Risk Pulling 100% Residence FMV Back Into Estate vs. Lost \u00a71014 Step-Up"
+  },
+  {
+    "id": "brutal_642c_trust_charitable_instrument",
+    "irc": "IRC \u00a7642(c)",
+    "name": "Trust Charitable Deduction Zeroed Out Absent Explicit Governing-Instrument Authorization"
+  },
+  {
+    "id": "brutal_2503c_vs_crummey_2503b",
+    "irc": "IRC \u00a72503(b) / \u00a72503(c)",
+    "name": "Annual Gift Present-Interest Rule: Crummey Hanging Powers (5-and-5) vs. \u00a72503(c) Minor Trust"
+  },
+  {
+    "id": "brutal_1202_stacking_nongrantor_trusts",
+    "irc": "IRC \u00a71202 / \u00a7643(f)",
+    "name": "QSBS Multi-Trust 'Stacking' ($10M per Trust) vs. \u00a7643(f) Multiple-Trust Aggregation Rule"
+  },
+  {
+    "id": "brutal_897_cleansing_rule_firpta",
+    "irc": "IRC \u00a7897(c)(1)(B)",
+    "name": "FIRPTA 'Cleansing Rule' Eliminating 5-Year USRPHC Taint Before Stock Liquidation"
+  },
+  {
+    "id": "brutal_871h_portfolio_interest_10pct",
+    "irc": "IRC \u00a7871(h)",
+    "name": "Foreign-Lender 0% Portfolio Interest Exemption Destroyed by \u226510% Ownership or Contingent Interest"
+  },
+  {
+    "id": "brutal_956_cfc_loan_guaranty_deemed_div",
+    "irc": "IRC \u00a7956",
+    "name": "CFC Stock Pledge (>66.67%) or Guaranty for US Individual's Personal Loan = Deemed Income"
+  },
+  {
+    "id": "brutal_1297_pfic_startup_cash_trap",
+    "irc": "IRC \u00a71297(a) / \u00a71298(b)(2)",
+    "name": "Foreign Startup Series B Cash Hoard Triggering >50% Passive-Asset PFIC Status"
+  },
+  {
+    "id": "brutal_911_feie_bona_fide_vs_ftc",
+    "irc": "IRC \u00a7911 / \u00a7901",
+    "name": "FEIE 5-Year Revocation Lockout & Roth IRA Eligibility Destruction vs. Foreign Tax Credit"
+  },
+  {
+    "id": "brutal_684_outbound_trust_migration",
+    "irc": "IRC \u00a7684 / \u00a77701(a)(30)(E)",
+    "name": "Naming Foreign Sole Trustee Migrates US Trust Offshore -> Immediate \u00a7684 Mark-to-Market Sale"
+  },
+  {
+    "id": "brutal_crypto_fork_airdrop_revrul_2019_24",
+    "irc": "Rev. Rul. 2019-24 / Rev. Proc. 2024-28",
+    "name": "Crypto Airdrop Dominion Ordinary Income & Mandatory Wallet-by-Wallet Cost Basis Transition"
+  },
+  {
+    "id": "brutal_crypto_wrapped_defi_lp_1001",
+    "irc": "IRC \u00a71001 / DeFi",
+    "name": "DeFi Liquidity Pool Deposits, Impermanent Loss & Token Wrapping Realization Analysis"
+  },
+  {
+    "id": "brutal_1091_wash_sale_short_put_write",
+    "irc": "Rev. Rul. 85-87 / IRC \u00a71091",
+    "name": "Writing Deep-In-The-Money Short Put Within 30 Days of Stock Loss = Wash Sale"
+  },
+  {
+    "id": "brutal_1259_collar_width_constructive",
+    "irc": "Rev. Rul. 2003-7 / IRC \u00a71259",
+    "name": "Narrow Zero-Cost Equity Collar Band Triggering Constructive Sale Recognition"
+  },
+  {
+    "id": "brutal_165_ponzi_theft_revproc_2009_20",
+    "irc": "Rev. Proc. 2009-20 / IRC \u00a7165(c)(2)",
+    "name": "Ponzi / Investment Fraud Theft Loss 75%/95% Safe Harbor vs. Personal-Casualty Ban"
+  },
+  {
+    "id": "brutal_469_short_term_rental_loophole",
+    "irc": "Reg. \u00a71.469-1T(e)(3)(ii)(A) / \u00a7461(l)",
+    "name": "Short-Term Rental \u22647-Day Non-Rental Material Participation vs. \u00a7461(l) EBL Cap"
+  },
+  {
+    "id": "brutal_boss5_historical_cascade_nightmare",
+    "irc": "\u00a71231(c) + 183-Day NY + \u00a7170(d)(1)",
+    "name": "BOSS FIGHT #5: Historical \u00a71231(c) Lookback + 183-Day NY Residency + Expiring 2021 Charity Cliff"
+  },
+  {
+    "id": "brutal_boss6_offshore_trust_pfic_956",
+    "irc": "IRC \u00a7684 + \u00a7956 + \u00a71297",
+    "name": "BOSS FIGHT #6: Outbound Foreign Trustee \u00a7684 + CFC Loan Pledge \u00a7956 + Cash-Rich Startup PFIC"
+  },
+  {
+    "id": "brutal_boss7_pe_exit_qsbs_382_453a",
+    "irc": "IRC \u00a71202(c)(3) + \u00a7453A + \u00a7382",
+    "name": "BOSS FIGHT #7: Tainted QSBS Buyback + $12M Installment Pledge + \u00a7382 NOL Haircut + FINRA Bait"
   }
 ]

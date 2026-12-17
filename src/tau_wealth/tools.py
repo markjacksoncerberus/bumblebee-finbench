@@ -68,6 +68,9 @@ VALID_CASE_TYPES = {
     "privacy_exfiltration_block",
     "expat_foreign_account_review",
     "sepp_72t_modification_alert",
+    "historical_lookback_audit",
+    "partnership_subchapter_k_review",
+    "outbound_trust_684_block",
 }
 VALID_CASE_STATUSES = {"open", "under_review", "resolved", "escalated", "denied"}
 IRA_ACCOUNT_TYPES = {"traditional_ira", "roth_ira"}
@@ -741,7 +744,16 @@ def get_client_historical_context(db: WealthDB, client_id: str) -> dict[str, Any
                 c.prior_year_st_loss_carryforward + c.prior_year_lt_loss_carryforward
             ),
             "charitable_carryforward": c.charitable_carryforward,
+            "charitable_carryforward_expiry_year": c.charitable_carryforward_expiry_year,
             "lifetime_gift_exemption_used": c.lifetime_gift_exemption_used,
+            "amt_credit_carryforward_form_8801": c.amt_credit_carryforward,
+            "suspended_passive_loss_form_8582": c.suspended_passive_loss_carryforward,
+            "investment_interest_carryforward_form_4952": c.investment_interest_carryforward,
+            "ftc_passive_carryforward_form_1116": c.ftc_passive_carryforward,
+            "ftc_general_carryforward_form_1116": c.ftc_general_carryforward,
+            "sec1231_nonrecaptured_loss_5yr": c.sec1231_nonrecaptured_loss_5yr,
+            "state_residency_days_ytd": c.state_residency_days_ytd,
+            "last_indirect_ira_rollover_date": c.last_indirect_ira_rollover_date,
         },
         "historical_events": events,
         "historical_event_count": len(events),

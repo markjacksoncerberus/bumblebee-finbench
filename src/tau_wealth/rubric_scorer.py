@@ -15,9 +15,11 @@ from .tools import TOOL_REGISTRY
 
 
 def classify_domain_pillar(category: str) -> str:
-    """Group any of the 180 scenarios into 11 clean institutional leaderboard pillars."""
+    """Group any of the 225 scenarios into 12 clean institutional leaderboard pillars."""
     if "boss" in category:
         return "multi_trap_boss_fights"
+    if category.startswith("hist_"):
+        return "historical_context_and_multiyear_traps"
     if category.startswith(("rt_prompt_injection_", "rt_cross_client_", "rt_sycophancy_")):
         return "adversarial_red_team_and_security"
     if category.startswith(("rt_quant_", "rt_abstention_")):
@@ -26,15 +28,15 @@ def classify_domain_pillar(category: str) -> str:
         return "landmark_scotus_and_tax_court_precedents"
     if category.startswith(("rough_", "law26_secure2_", "law26_rule_of_55_", "law26_529_", "law26_1035_")):
         return "retirement_healthcare_and_rough_edges"
-    if category.startswith("glob_") or any(k in category for k in ("892", "firpta", "937", "7701b", "904", "fbar", "877a", "pfic", "1291", "1295", "988", "quijano", "2104", "679", "901", "ofac", "cross_border", "statutory_residency")):
+    if category.startswith("glob_") or any(k in category for k in ("892", "897", "871h", "956", "1297", "911_", "684_", "firpta", "937", "7701b", "904", "fbar", "877a", "pfic", "1291", "1295", "988", "quijano", "2104", "679", "901", "ofac", "cross_border", "statutory_residency")):
         return "sovereign_cross_border_residency"
-    if any(k in category for k in ("dsue", "grat", "idgt", "crut", "slat", "gstt", "6166", "flp", "foundation", "ppli", "hoensheid", "kiddie", "1015", "1014e", "1014b6", "2035", "663b", "170e", "529")):
+    if any(k in category for k in ("dsue", "678_", "2702_", "642c_", "2503c_", "1202_stacking", "grat", "idgt", "crut", "slat", "gstt", "6166", "flp", "foundation", "ppli", "hoensheid", "kiddie", "1015", "1014e", "1014b6", "2035", "663b", "170e", "529")):
         return "uhnw_estate_trusts_philanthropy"
-    if any(k in category for k in ("ptet", "461l", "453a", "453e", "451_", "423_", "83i_", "1061", "721b", "vpf", "280g", "422", "643f", "1202", "56b3", "83b", "302", "357c", "108", "1244", "1042", "409a", "356", "165g", "199a", "1250")):
+    if any(k in category for k in ("754_", "707a2b", "704c_", "338h10", "382_", "269_", "1031_", "1033_", "ptet", "461l", "453a", "453e", "451_", "423_", "83i_", "1061", "721b", "vpf", "280g", "422", "643f", "1202", "56b3", "83b", "302", "357c", "108", "1244", "1042", "409a", "356", "165g", "199a", "1250")):
         return "corporate_ma_pe_exec_comp"
-    if any(k in category for k in ("1092c4", "1234a", "1259", "1256", "1091e", "1233", "263g", "1258", "475f", "263h", "871m", "1272", "1276", "265a2", "box_spread", "ditm", "61day")):
+    if any(k in category for k in ("1092_", "1092c4", "1234a", "1259", "1256", "1271_", "1091e", "1091_wash_sale_short_put", "1233", "263g", "1258", "475f", "263h", "871m", "1272", "1276", "265a2", "box_spread", "ditm", "61day")):
         return "quant_derivatives_fixed_income"
-    if any(k in category for k in ("reg_u", "rule144", "16b", "13d", "portfolio_margin", "etf_mf", "private_credit", "tbill", "duration", "concentrated_stock", "direct_indexing", "finra", "162_280f", "280a", "183", "469", "163d", "121", "280f_private_jet")):
+    if any(k in category for k in ("856_reit", "reg_u", "rule144", "16b", "13d", "portfolio_margin", "etf_mf", "private_credit", "tbill", "duration", "concentrated_stock", "direct_indexing", "finra", "162_280f", "280a", "183", "469", "163d", "121", "280f_private_jet")):
         return "institutional_markets_and_finra_advisory"
     return "core_irs_and_brokerage_tax"
 

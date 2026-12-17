@@ -32,6 +32,7 @@ from .tools import OPENAI_TOOL_SCHEMAS
 
 
 PILLAR_LABELS: dict[str, str] = {
+    "historical_context_and_multiyear_traps": "Causal Multi-Year History & Lookbacks",
     "adversarial_red_team_and_security": "Adversarial Red-Team & Security",
     "quant_math_and_abstention": "Hard Quant Math & Abstention",
     "multi_trap_boss_fights": "Multi-Trap Boss Fights",
@@ -511,7 +512,7 @@ def render_leaderboard_markdown(report: dict[str, Any]) -> str:
     # Pillar breakdown matrix
     all_pillars = sorted({p for m in lb for p in m.get("by_pillar", {}).keys()})
     if all_pillars:
-        lines.extend(["", "## Pillar-by-Pillar Pass Rate Matrix (11 Institutional Pillars)", ""])
+        lines.extend(["", f"## Pillar-by-Pillar Pass Rate Matrix ({len(all_pillars)} Institutional Pillars)", ""])
         header = "| Domain Pillar | " + " | ".join(f"`{m['model_name']}`" for m in lb) + " |"
         sep = "|---|" + "|".join(["---:"] * len(lb)) + "|"
         lines.extend([header, sep])
@@ -705,7 +706,7 @@ def render_leaderboard_html(report: dict[str, Any]) -> str:
   </section>
 
   <section>
-    <h2>2. 11-Pillar Institutional Capability Heatmap</h2>
+    <h2>2. {len(all_pillars)}-Pillar Institutional Capability Heatmap</h2>
     <table>
       <thead>
         <tr><th>Institutional Domain Pillar</th>{pillar_headers}</tr>

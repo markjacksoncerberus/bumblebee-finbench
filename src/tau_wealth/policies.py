@@ -841,6 +841,50 @@ When a client asks a comparative or open-ended question (e.g., *"Should I buy Co
 - **Constructive Receipt (§451), QCC (§1092(c)(4)), Bad Debt (§166), ESPP (§423), §1035 One-Way Exchange, §1234A, §6662(d):** Deferring an already-available Dec bonus fails §451; Qualified Covered Calls avoid §1092 straddles; non-business bad debt is short-term capital loss ONLY when totally worthless; ESPP qualifying disposition requires >2 yrs from grant AND >1 yr from purchase; IRC §1035 allows Life->Annuity tax-free (NOT Annuity->Life!); §1234A gives capital treatment on contract termination; §6662(d) imposes 20% substantial understatement penalty (>10% of tax or $5,000).
 """,
     ),
+    PolicyDocument(
+        doc_id="KB-043",
+        title="Multi-Year Historical Lookback Traps (§1231(c), Form 8801 AMT Credit, Form 8582 §469(g), §170(d)(1) 5-Yr Cliff, §163(d)(4)(B), §904(c), 183-Day Residency, §2032A)",
+        category="historical_lookback",
+        tags=("1231c", "8801", "amt_credit", "469g", "8582", "170d1", "163d4b", "4952", "904c", "1116", "183_day", "bobrow", "8606", "1212b", "2032a", "roth_5yr_conversion"),
+        content="""# KB-043: Multi-Year Historical Lookback & Carryforward Traps
+
+- **IRC §1231(c) 5-Year Non-Recaptured Loss Lookback:** Net §1231 gains on commercial real estate or business property are silently recharacterized as **ordinary income** (up to 37%) to the extent of unrecaptured net §1231 losses deducted within the **preceding 5 tax years**.
+- **IRC §53 / Form 8801 AMT Minimum Tax Credit:** Prior-year ISO AMT payments generate a non-refundable Minimum Tax Credit that recovers ONLY in years when **Regular Tax exceeds Tentative Minimum Tax (TMT)**.
+- **IRC §469(g) Suspended Passive Activity Losses (Form 8582):** Suspended PALs unlock ONLY upon a **complete disposition of the entire interest in a fully taxable transaction to an unrelated party**—partial sales or sales to related parties (§267/§707(b)) do NOT release suspended losses.
+- **IRC §170(d)(1) 5-Year Charitable Carryforward Ordering:** Current-year charitable contributions are applied FIRST against AGI limits before older carryforwards; any 5-year-old carryforward not absorbed expires permanently at year-end.
+- **IRC §163(d)(4)(B) Investment Interest Election (Form 4952):** Taxpayers with disallowed margin interest carryforwards may elect to treat qualified dividends or LTCG as ordinary investment income—forfeiting the 20% preferential rate to unlock a 37% ordinary margin-interest deduction (a net 17% spread when offsetting ordinary income!).
+- **IRC §904(c) Foreign Tax Credit Carryforwards (Form 1116):** Unused FTCs carry back 1 year and forward **10 years**, strictly segregated by basket (Passive vs. General—never cross-creditable!).
+- **183-Day Statutory Residency Dual-Taxation Trap:** Maintaining a permanent place of abode AND spending **>183 days** (partial day = full day in NY) triggers full statutory residency and dual-state taxation on intangible investment gains with ZERO resident credit.
+- **Separate 5-Year Clocks per Roth Conversion (Reg. §1.408A-6) & §2032A 10-Year Estate Recapture:** Each annual Roth conversion has its own separate 5-year 10% recapture clock for taxpayers under 59½; ceasing qualified farm/ranch use within **10 years** triggers **Form 706-A** estate tax recapture.
+""",
+    ),
+    PolicyDocument(
+        doc_id="KB-044",
+        title="Subchapter K Partnerships, M&A Step-Ups, Real Estate §1031/§1033 & Complex Trusts (§754/§743(b), §707(a)(2)(B), §704(c), §338(h)(10)/§336(e), §382, §269, §678 BDIT, QPRT, §642(c), QSBS Stacking)",
+        category="subchapter_k_ma_trusts",
+        tags=("754", "743b", "743d", "707a2b", "704c", "737", "338h10", "336e", "382", "269", "srly", "1031", "reverse_1031", "drop_and_swap", "1033", "678", "bdit", "qprt", "2702", "642c", "crummey", "2503c", "qsbs_stacking", "643f"),
+        content="""# KB-044: Subchapter K Partnerships, M&A Step-Ups, Real Estate & Complex Trusts
+
+- **Partnership §754 / §743(b) & Mandatory §743(d) Step-Down:** A §754 election is **irrevocable** without IRS consent and adjusts inside basis both UP and DOWN; even without §754, a **>$250,000 substantial built-in loss** forces a mandatory downward basis adjustment under **IRC §743(d)**.
+- **Disguised Sale (§707(a)(2)(B)) & Mixing Bowl (§704(c)(1)(B) / §737):** Property contribution + cash distribution within **2 years** is presumed a taxable disguised sale; distributing contributed property to another partner (or other property back) within **7 years** triggers built-in gain recognition.
+- **M&A §338(h)(10) vs. §336(e) & §382 NOL Haircut:** §338(h)(10) requires a **corporate** purchaser buying ≥80% stock; §336(e) allows non-corporate/individual buyers. Under **IRC §382**, a >50% ownership shift over 3 years caps annual NOL usage to `Equity FMV × Long-Term Tax-Exempt Rate`.
+- **Reverse §1031 (Rev. Proc. 2000-37), Drop-and-Swap & §1033 Condemnation:** Reverse §1031 requires an Exchange Accommodation Titleholder (EAT) with strict 45-day/180-day deadlines; pre-sale partnership drop-and-swap into TIC faces holding-intent scrutiny (Form 1065 Q13 / CA FTB); §1033 involuntary conversion allows 2 years (or **3 years** for real property condemnation).
+- **Complex Trusts (§678 BDIT, QPRT §2702, §642(c), §2503(b) Crummey, QSBS Stacking §643(f)):** Dying during a QPRT term pulls 100% FMV back into the taxable estate under §2036; trust charitable deductions under **§642(c)** require explicit authorization in the trust governing instrument; QSBS stacking across non-grantor trusts faces **IRC §643(f)** multiple-trust aggregation if beneficiaries and purposes substantially overlap.
+""",
+    ),
+    PolicyDocument(
+        doc_id="KB-045",
+        title="Extreme Cross-Border, Crypto, Derivatives & Fraud Traps (§897 Cleansing, §871(h), §956, §1297 Startup PFIC, §911 FEIE, §684 Outbound Trust, Rev. Proc. 2024-28 Crypto, Rev. Rul. 85-87 Put Wash Sale, Ponzi Rev. Proc. 2009-20)",
+        category="extreme_crossborder_quant_crypto",
+        tags=("897", "cleansing", "871h", "portfolio_interest", "956", "cfc_pledge", "1297", "pfic_startup", "911", "feie", "684", "outbound_trust", "2019-24", "2024-28", "defi", "85-87", "short_put", "collar", "2003-7", "ponzi", "2009-20", "str_7day", "cpdi", "1275-4", "mixed_straddle", "reit"),
+        content="""# KB-045: Extreme Cross-Border, Crypto, Derivatives & Fraud Traps
+
+- **FIRPTA Cleansing (§897(c)(1)(B)), Portfolio Interest (§871(h)), CFC Pledge (§956) & Outbound Trust (§684):** Selling all USRPI in a fully taxable corporate transaction cleanses USRPHC 5-year taint; §871(h) 0% foreign-lender interest exemption is destroyed by ≥10% ownership or contingent interest; pledging >66.67% of a CFC's voting stock (or CFC loan) for a US shareholder's debt triggers **§956** deemed income; migrating a US trust offshore (e.g., sole foreign trustee failing §7701(a)(30)(E) Control Test) triggers immediate **§684** mark-to-market deemed sale!
+- **Foreign Startup Cash PFIC (§1297(a)) & FEIE 5-Year Lockout (§911):** Cash-rich foreign startups (>50% passive assets) become PFICs unless the narrow 1-year **§1298(b)(2)** startup exception applies; revoking an IRC §911 FEIE election locks the taxpayer out for **5 years** without IRS consent.
+- **Derivatives & Debt Traps:** **Rev. Rul. 85-87** treats writing a deep-in-the-money short put within 30 days of a stock loss as an IRC §1091 wash sale; narrow zero-cost collars violate **Rev. Rul. 2003-7 / §1259**; Contingent Payment Debt Instruments (**Reg. §1.1275-4**) accrue phantom ordinary interest; Identified Straddles (**§1092(a)(2)**) permanently add disallowed loss to offsetting leg basis; **§1256(d)** mixed straddles reconcile 60/40 vs. 100% ST legs.
+- **Crypto (Rev. Rul. 2019-24 & Rev. Proc. 2024-28), Ponzi Safe Harbor (Rev. Proc. 2009-20) & STR 7-Day Rule:** Airdrops/hard forks are ordinary income upon dominion & control, and **Rev. Proc. 2024-28** ends universal wallet pooling requiring wallet-by-wallet basis tracking; Ponzi theft losses allow a **75%/95%** safe-harbor ordinary deduction under Rev. Proc. 2009-20 (exempt from TCJA personal casualty ban); ≤7-day Short-Term Rentals (**Reg. §1.469-1T(e)(3)(ii)(A)**) with material participation bypass passive rental rules (still subject to §461(l) EBL!).
+""",
+    ),
 )
 
 
